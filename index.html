@@ -52,7 +52,7 @@ const lessons=[
 const allWords=lessons.flatMap((l,i)=>l.words.map(w=>({...{de:w[0],fa:w[1]},lesson:i})));
 let state=JSON.parse(localStorage.getItem("floydA1")||'{"done":[],"seen":[],"started":"","activeDates":[],"daily":{},"quizScores":[]}');
 state.done=state.done||[];state.seen=state.seen||[];state.activeDates=state.activeDates||[];state.daily=state.daily||{};state.quizScores=state.quizScores||[];
-const todayKey=new Date().toISOString().slice(0,10);
+const nowDate=new Date();const todayKey=nowDate.getFullYear()+"-"+String(nowDate.getMonth()+1).padStart(2,"0")+"-"+String(nowDate.getDate()).padStart(2,"0");
 if(!state.started)state.started=todayKey;
 if(!state.activeDates.includes(todayKey))state.activeDates.push(todayKey);
 if(!state.daily[todayKey])state.daily[todayKey]=[false,false,false,false];
