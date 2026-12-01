@@ -54,7 +54,7 @@
 <section class="section-head"><h2>دیکشنری و مرور واژگان</h2><span class="tag">جست‌وجوی فارسی و آلمانی</span></section>
 <section class="card">
 <input class="lab-search" id="wordSearch" type="search" placeholder="مثلاً: خانه، سلام، Haus ..." oninput="searchWords(this.value)" aria-label="جست‌وجوی واژگان">
-<p class="lab-note">واژه را جست‌وجو کن، تلفظش را بشنو و برای مرور علامت بزن.</p>
+<p class="lab-note">واژه را جست‌وجو کن، تلفظش را بشنو و برای مرور علامت بزن.</p><p id="speechStatus" class="lab-note" aria-live="polite">برای شنیدن تلفظ، روی علامت بلندگو بزن.</p>
 <div id="wordResults"></div>
 </section>
 <footer class="footer">FLOY · AI Products & Digital Solutions<br>نسخه اولیه آموزشی · محتوای پایه آفلاین</footer>
@@ -143,7 +143,25 @@ const grammarNotes=[
 ];
 function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>گرامر با توضیح فارسی</h3><div class="grammar-box">'+grammarNotes[i]+'</div><h3>جمله‌های کاربردی</h3>'+l.examples.map(e=>'<p><b dir="ltr">'+e[0]+'</b><br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
-function speak(t){if(!("speechSynthesis"in window)){alert("پخش گفتار در این مرورگر پشتیبانی نمی‌شود.");return}let u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u)}
+function speak(t){
+ const status=document.getElementById("speechStatus");
+ const sayStatus=m=>{if(status)status.textContent=m};
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("این مرورگر قابلیت پخش گفتار را ندارد. لطفاً از Chrome یا مرورگر به‌روز استفاده کن.");return}
+ try{
+  const synth=window.speechSynthesis;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(String(t));
+  u.lang="de-DE";u.rate=.82;u.pitch=1;u.volume=1;
+  const voices=synth.getVoices();
+  const german=voices.find(v=>/^de([-_]|$)/i.test(v.lang))||voices.find(v=>/german|deutsch/i.test(v.name));
+  if(german)u.voice=german;
+  u.onstart=()=>sayStatus("در حال پخش تلفظ آلمانی…");
+  u.onend=()=>sayStatus("پخش تلفظ تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
+  u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). صدای گوشی، اینترنت و مجوزهای مرورگر را بررسی کن و دوباره بزن.");
+  synth.resume();synth.speak(u);
+  sayStatus(german?"در حال آماده‌سازی صدای آلمانی…":"در حال آماده‌سازی تلفظ آلمانی؛ اگر صدا پخش نشد، یک بار دیگر بزن.");
+ }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.")}
+}
 let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
 function markWord(){let id=allWords[wi%allWords.length].de;if(!state.seen.includes(id))state.seen.push(id);save();nextWord()}
 function nextWord(){wi++;renderVocab()}
