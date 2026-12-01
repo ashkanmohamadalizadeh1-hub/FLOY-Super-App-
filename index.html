@@ -54,6 +54,57 @@ let state=JSON.parse(localStorage.getItem("floydA1")||'{"done":[],"seen":[],"sta
 if(!state.started)state.started=new Date().toDateString();
 function save(){localStorage.setItem("floydA1",JSON.stringify(state));renderStats()}
 function fa(n){return new Intl.NumberFormat("fa-IR").format(n)}
+
+const lessonTests=[
+[
+["کدام عبارت برای سلام‌کردن در روز مناسب است؟",["Guten Tag","Gute Nacht","Auf Wiedersehen"],0,"Guten Tag یعنی روز بخیر."],
+["جای خالی را کامل کن: Ich ___ Ali.",["heiße","heißt","heißen"],0,"برای ich صرف فعل heißen به شکل heiße است."],
+["معنی Tschüss چیست؟",["لطفاً","خداحافظ","صبح بخیر"],1,"Tschüss شکل غیررسمی خداحافظی است."],
+["کدام ضمیر به معنی «شما» رسمی است؟",["du","ich","Sie"],2,"Sie با حرف بزرگ برای خطاب رسمی به کار می‌رود."],
+["پاسخ مناسب به Wie geht es dir? کدام است؟",["Mir geht es gut.","Ich heiße gut.","Danke schön Tag."],0,"Mir geht es gut یعنی حالم خوب است."]
+],
+[
+["برای گفتن «من اهل ایران هستم» کدام درست است؟",["Ich wohne aus dem Iran.","Ich komme aus dem Iran.","Ich heiße aus dem Iran."],1,"برای مبدأ از kommen aus استفاده می‌کنیم."],
+["کدام جمله یعنی «من در کاسل زندگی می‌کنم»؟",["Ich wohne in Kassel.","Ich komme Kassel.","Ich bin aus Kassel wohnen."],0,"wohnen in محل زندگی را بیان می‌کند."],
+["فعل صرف‌شده در جمله خبری ساده معمولاً کجاست؟",["جایگاه اول همیشه","جایگاه دوم","پایان جمله همیشه"],1,"در جمله خبری اصلی فعل صرف‌شده معمولاً جایگاه دوم است."],
+["معنی Ich spreche Persisch چیست؟",["من فارسی صحبت می‌کنم.","من فارسی می‌نویسم.","من اهل فارسی هستم."],0,"sprechen یعنی صحبت‌کردن."],
+["کدام گزینه سؤال «اهل کجا هستی؟» است؟",["Wie alt bist du?","Woher kommst du?","Wie heißt du?"],1,"Woher kommst du? درباره مبدأ یا زادگاه می‌پرسد."]
+],
+[
+["ترکیب sch در آلمانی معمولاً چه صدایی دارد؟",["ش","خ","تس"],0,"sch معمولاً مانند ش فارسی تلفظ می‌شود."],
+["کدام کلمه صدای ei دارد؟",["Liebe","mein","Schule"],1,"ei معمولاً شبیه «آی» تلفظ می‌شود."],
+["کدام ترکیب معمولاً صدای ای کشیده دارد؟",["ie","ei","sch"],0,"ie معمولاً صدای ای کشیده می‌دهد."],
+["کدام حرف آلمانی در Straße دیده می‌شود؟",["ö","ß","ä"],1,"ß نامش Eszett است و در Straße آمده است."],
+["کدام واژه به معنی مدرسه است؟",["Schule","Straße","Bücher"],0,"Schule یعنی مدرسه."]
+],
+[
+["صرف درست sein برای ich چیست؟",["bin","bist","ist"],0,"صرف sein برای ich برابر bin است."],
+["کدام جمله سن را درست بیان می‌کند؟",["Ich habe 20 Jahre.","Ich bin 20 Jahre alt.","Ich ist 20."],1,"برای بیان سن از sein استفاده می‌شود."],
+["معنی zwei چیست؟",["یک","دو","سه"],1,"zwei یعنی دو."],
+["کدام گزینه عدد ده است؟",["zehn","zwölf","zwanzig"],0,"zehn برابر ده است."],
+["پرسش درست برای سن کدام است؟",["Wie alt bist du?","Wo wohnst du?","Wie heißt du?"],0,"Wie alt bist du? یعنی چند سالته؟"]
+],
+[
+["کدام واژه به معنی آلمان است؟",["Deutschland","Deutsch","Deutscher"],0,"Deutschland نام کشور آلمان است."],
+["برای گفتن «من آلمانی یاد می‌گیرم» کدام درست است؟",["Ich lerne Deutsch.","Ich wohne Deutsch.","Ich komme Deutsch."],0,"lernen یعنی یادگرفتن."],
+["نام زبان‌ها در آلمانی چگونه نوشته می‌شود؟",["با حرف کوچک","با حرف بزرگ","همیشه با خط تیره"],1,"اسم زبان‌ها در آلمانی با حرف بزرگ نوشته می‌شوند."],
+["معنی Persisch چیست؟",["فارسی","آلمانی","انگلیسی"],0,"Persisch یعنی فارسی."],
+["کدام سؤال یعنی «آیا انگلیسی صحبت می‌کنی؟»؟",["Sprichst du Englisch?","Wohnst du Englisch?","Heißt du Englisch?"],0,"Sprichst از فعل sprechen برای du است."]
+],
+[
+["کدام گزینه به معنی مادر است؟",["der Vater","die Mutter","die Schwester"],1,"die Mutter یعنی مادر."],
+["حرف تعریف Vater چیست؟",["der","die","das"],0,"می‌گوییم der Vater."],
+["معنی Schwester چیست؟",["برادر","خواهر","فرزند"],1,"die Schwester یعنی خواهر."],
+["کدام عبارت یعنی «خانواده من»؟",["meine Familie","mein Familie","meinen Familie"],0,"Familie مؤنث است؛ در این ساختار meine می‌آید."],
+["کدام جمله یعنی «این پدر من است»؟",["Das ist mein Vater.","Das ist meine Vater.","Ich bin mein Vater."],0,"Vater مذکر است و در این جمله mein Vater درست است."]
+]
+];
+let activeLessonQuiz=0,activeLessonQuestion=0,lessonQuizScore=0,lessonQuizLocked=false;
+function renderLessonQuiz(i){activeLessonQuiz=i;activeLessonQuestion=0;lessonQuizScore=0;lessonQuizLocked=false;showLessonQuestion()}
+function showLessonQuestion(){let area=document.getElementById("lessonQuizArea");if(!area)return;let qs=lessonTests[activeLessonQuiz],q=qs[activeLessonQuestion];if(!q){area.innerHTML="<b>پایان آزمون: "+fa(lessonQuizScore)+" از "+fa(qs.length)+" پاسخ درست</b><p>برای مرور، درس را دوباره بخوان و آزمون را تکرار کن.</p><button class='btn secondary' onclick='renderLessonQuiz("+activeLessonQuiz+")'>تکرار آزمون</button>";return}lessonQuizLocked=false;area.innerHTML="<p>سؤال "+fa(activeLessonQuestion+1)+" از "+fa(qs.length)+"</p><b>"+q[0]+"</b>"+q[1].map((a,j)=>"<button class='quiz-option' onclick='answerLessonQuestion("+j+")'>"+a+"</button>").join("")+"<div class='feedback' id='lessonQuizFeedback'></div><button class='btn secondary' id='lessonQuizNext' style='display:none' onclick='advanceLessonQuestion()'>سؤال بعدی</button>"}
+function answerLessonQuestion(j){if(lessonQuizLocked)return;lessonQuizLocked=true;let q=lessonTests[activeLessonQuiz][activeLessonQuestion];let ok=j===q[2];if(ok)lessonQuizScore++;document.getElementById("lessonQuizFeedback").textContent=(ok?"آفرین! ":"پاسخ درست: "+q[1][q[2]]+". ")+q[3];document.getElementById("lessonQuizNext").style.display="inline-block"}
+function advanceLessonQuestion(){activeLessonQuestion++;showLessonQuestion()}
+
 function renderStats(){document.getElementById("doneCount").textContent=fa(state.done.length);document.getElementById("wordCount").textContent=fa(state.seen.length);let p=Math.round(state.done.length/lessons.length*100);document.getElementById("progressLabel").textContent=fa(p)+"٪ تکمیل";document.getElementById("overallProgress").style.width=p+"%"}
 function renderLessons(){document.getElementById("lessons").innerHTML=lessons.map((l,i)=>'<article class="card lesson"><div class="num">'+(i+1)+'</div><div><h3>'+l.title+'</h3><p>'+l.sub+'</p><span class="tag">'+(state.done.includes(i)?"تکمیل‌شده":"درس A1")+'</span></div><button class="btn secondary" onclick="openLesson('+i+')">باز کردن</button></article>').join("")}
 const grammarNotes=[
@@ -64,7 +115,7 @@ const grammarNotes=[
 '<h4>حروف تعریف و زبان‌ها</h4><p dir="ltr">Ich spreche Deutsch. Ich komme aus dem Iran.</p><p>نام زبان‌ها اسم‌اند و با حرف بزرگ نوشته می‌شوند. بعد از aus معمولاً حالت Dativ می‌آید؛ نام کشورها بسته به کشور ممکن است حرف تعریف داشته باشند.</p>',
 '<h4>حروف تعریف و مالکیت</h4><p dir="ltr">die Mutter · der Vater · das Kind</p><p>حرف تعریف را همراه اسم حفظ کن. برای «مادر من» می‌گوییم meine Mutter و برای «پدر من» meinen Vater در حالت مفعولی Akkusativ.</p>'
 ];
-function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>گرامر با توضیح فارسی</h3><div class="grammar-box">'+grammarNotes[i]+'</div><h3>جمله‌های کاربردی</h3>'+l.examples.map(e=>'<p><b dir="ltr">'+e[0]+'</b><br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button>';document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>گرامر با توضیح فارسی</h3><div class="grammar-box">'+grammarNotes[i]+'</div><h3>جمله‌های کاربردی</h3>'+l.examples.map(e=>'<p><b dir="ltr">'+e[0]+'</b><br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
 function speak(t){if(!("speechSynthesis"in window)){alert("پخش گفتار در این مرورگر پشتیبانی نمی‌شود.");return}let u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u)}
 let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
