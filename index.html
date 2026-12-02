@@ -225,7 +225,20 @@ function showLessonQuestion(){
  lessonQuizLocked=false;
  area.innerHTML="<p>سؤال "+fa(activeLessonQuestion+1)+" از "+fa(qs.length)+"</p><b>"+q[0]+"</b>"+q[1].map((x,j)=>"<button class='quiz-option' onclick='answerLessonQuestion("+j+")'>"+x+"</button>").join("")+"<div class='feedback' id='lessonQuizFeedback'></div><button class='btn secondary' id='lessonQuizNext' style='display:none' onclick='advanceLessonQuestion()'>سؤال بعدی</button>";
 }
-function answerLessonQuestion(j){if(lessonQuizLocked)return;lessonQuizLocked=true;let q=lessonTests[activeLessonQuiz][activeLessonQuestion],ok=j===q[2];if(ok)lessonQuizScore++;let area=document.getElementById("lessonQuizArea");area.querySelectorAll(".quiz-option").forEach((b,k)=>{if(k===q[2])b.classList.add("answer-correct");if(k===j&&!ok)b.classList.add("answer-wrong")});let f=document.getElementById("lessonQuizFeedback");f.className="feedback "+(ok?"correct":"incorrect");f.textContent=(ok?"آفرین! پاسخ درست است. ":"پاسخ اشتباه است؛ پاسخ صحیح: "+q[1][q[2]]+". ")+q[3];document.getElementById("lessonQuizNext").style.display="inline-block"}
+function answerLessonQuestion(j){
+ if(lessonQuizLocked)return;
+ lessonQuizLocked=true;
+ let q=lessonTests[activeLessonQuiz][activeLessonQuestion],ok=j===q[2];
+ if(ok)lessonQuizScore++;
+ let runningPct=Math.round(lessonQuizScore/(activeLessonQuestion+1)*100);
+ lessonQuizHigh=Math.max(lessonQuizHigh,runningPct);lessonQuizLow=Math.min(lessonQuizLow,runningPct);
+ let area=document.getElementById("lessonQuizArea");
+ area.querySelectorAll(".quiz-option").forEach((btn,k)=>{if(k===q[2])btn.classList.add("answer-correct");if(k===j&&!ok)btn.classList.add("answer-wrong")});
+ let f=document.getElementById("lessonQuizFeedback");
+ f.className="feedback "+(ok?"correct":"incorrect");
+ f.textContent=(ok?"آفرین! پاسخ درست است. ":"پاسخ اشتباه است؛ پاسخ صحیح: "+q[1][q[2]]+". ")+q[3];
+ document.getElementById("lessonQuizNext").style.display="inline-block";
+}
 function advanceLessonQuestion(){activeLessonQuestion++;showLessonQuestion()}
 
 function renderStats(){document.getElementById("doneCount").textContent=fa(state.done.length);document.getElementById("wordCount").textContent=fa(state.seen.length);document.getElementById("daysCount").textContent=fa(state.activeDates.length);let avg=state.quizScores.length?Math.round(state.quizScores.reduce((a,b)=>a+b,0)/state.quizScores.length):null;document.getElementById("averageScore").textContent=avg===null?"—":fa(avg)+"٪";let p=Math.round(state.done.length/lessons.length*100);document.getElementById("progressLabel").textContent=fa(p)+"٪ تکمیل";document.getElementById("overallProgress").style.width=p+"%";renderDailyPlan()}
