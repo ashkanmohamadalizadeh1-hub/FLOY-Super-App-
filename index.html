@@ -14,6 +14,7 @@
 
 /* FLOY v3 learning lab */
 .lab-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab-topic{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px}.lab-topic.active{background:var(--gold);color:#182438;font-weight:bold}.lab-example{background:#0d192b;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.lab-example b{color:var(--gold)}.lab-question{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:12px}.lab-answer{display:block;width:100%;text-align:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}.lab-answer:disabled{opacity:.8}.lab-search{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.lab-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lab-result strong{direction:ltr;unicode-bidi:plaintext}.lab-note{color:var(--muted);font-size:13px}.audio-btn{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;margin:3px 5px;border:1px solid #4774a0;border-radius:10px;background:linear-gradient(135deg,#294b70,#1b3454);color:#eaf4ff;font-size:16px;box-shadow:0 2px 8px #0003;vertical-align:middle}.audio-btn:active{transform:scale(.96)}.sentence-line{display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}.score-bars{display:flex;align-items:flex-end;gap:8px;min-height:150px;padding:12px 4px 4px;border-bottom:1px solid var(--line);overflow-x:auto}.score-bar-item{min-width:42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:138px}.score-bar-fill{width:24px;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,var(--mint),#318e77)}.score-bar-item small{font-size:10px;color:var(--muted)}.score-candles{overflow-x:auto;padding:8px 0}.score-candles svg{display:block;min-width:320px;width:100%;height:auto}.score-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:4px 0 12px}.score-legend span{display:inline-flex;align-items:center;gap:5px}.score-dot{width:9px;height:9px;border-radius:2px;display:inline-block}.lesson-teaching{margin:12px 0}.lesson-teaching h4{color:var(--gold);margin:12px 0 5px}.lesson-teaching table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.lesson-teaching td,.lesson-teaching th{border:1px solid var(--line);padding:7px;text-align:center}.lesson-teaching th{color:var(--gold);background:#17263d}.lesson-teaching .example-pair{background:#0d192b;border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0}
+.dict-entry{padding:13px 0;border-bottom:1px solid var(--line)}.dict-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.dict-head strong{display:block;color:var(--gold);font-size:19px}.dict-head small{display:block;color:var(--muted)}.dict-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.dict-forms>div{background:#0d192b;border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}.dict-forms b{display:block;color:var(--mint);font-size:11px}.dict-forms span{display:block;direction:ltr;text-align:left;font-size:13px;overflow-wrap:anywhere}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.bottom-nav button{border:1px solid #49698c;background:#1b3454;color:#fff;border-radius:14px;padding:8px 22px;display:flex;align-items:center;gap:9px;font-weight:bold}.bottom-nav button span:first-child{font-size:20px}.footer{padding-bottom:90px}@media(max-width:600px){.dict-forms{grid-template-columns:1fr}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">F</div><div><b>FLOY German AI</b><small>Deutsch lernen. Schritt für Schritt.</small></div></div><span class="pill">سطح A1 · مبتدی</span></header>
@@ -73,12 +74,13 @@
 <div class="feedback" id="grammarFeedback" aria-live="polite"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn secondary" onclick="nextGrammarQuestion()">سؤال بعدی</button><span class="tag" id="grammarScore">امتیاز: ۰</span></div>
 </section>
-<section class="section-head"><h2>دیکشنری و مرور واژگان</h2><span class="tag">جست‌وجوی فارسی و آلمانی</span></section>
+<section class="section-head" id="dictionarySection"><h2>دیکشنری کاربردی آلمانی A1</h2><span class="tag">جست‌وجوی فارسی و آلمانی</span></section>
 <section class="card">
 <input class="lab-search" id="wordSearch" type="search" placeholder="مثلاً: خانه، سلام، Haus ..." oninput="searchWords(this.value)" aria-label="جست‌وجوی واژگان">
-<p class="lab-note">واژه را جست‌وجو کن، تلفظش را بشنو و برای مرور علامت بزن.</p><p id="speechStatus" class="lab-note" aria-live="polite">برای شنیدن تلفظ، روی علامت بلندگو بزن.</p>
+<p class="lab-note">فعل‌ها را در زمان حال، گذشته ساده، گذشته کامل و آینده ببین. اسم‌ها همراه آرتیکل و جمع و صفت‌ها همراه شکل مقایسه نمایش داده می‌شوند.</p><p id="speechStatus" class="lab-note" aria-live="polite">برای شنیدن تلفظ، روی علامت بلندگو بزن.</p>
 <div id="wordResults"></div>
 </section>
+<nav class="bottom-nav" aria-label="دسترسی سریع"><button onclick="document.getElementById('dictionarySection').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('wordSearch').focus({preventScroll:true})"><span>📖</span><span>دیکشنری</span></button></nav>
 <footer class="footer">FLOY · AI Products & Digital Solutions<br>نسخه اولیه آموزشی · محتوای پایه آفلاین</footer>
 </main>
 <script>
@@ -98,6 +100,69 @@ const lessons=[
 {title:"شهر و حمل‌ونقل",sub:"Stadt und Verkehr · مسیر",goal:"وسیله حمل‌ونقل را نام ببری و مسیر ساده بپرسی.",words:[["der Bahnhof","ایستگاه قطار"],["der Bus","اتوبوس"],["der Zug","قطار"],["die Haltestelle","ایستگاه"],["links","چپ"],["rechts","راست"]],examples:[["Wo ist der Bahnhof?","ایستگاه قطار کجاست؟"],["Nehmen Sie den Bus.","اتوبوس را سوار شوید."],["Gehen Sie geradeaus.","مستقیم بروید."]],tip:"برای دستورهای ساده مسیر از شکل امری مؤدبانه Sie استفاده می‌شود: Gehen Sie ..."},
 {title:"هوا و اوقات فراغت",sub:"Wetter und Freizeit · سرگرمی",goal:"درباره آب‌وهوا و علاقه‌هایت صحبت کنی.",words:[["das Wetter","آب‌وهوا"],["kalt","سرد"],["warm","گرم"],["regnen","باریدن"],["gern","با علاقه"],["Fußball spielen","فوتبال بازی کردن"]],examples:[["Heute ist es kalt.","امروز هوا سرد است."],["Es regnet.","باران می‌بارد."],["Ich spiele gern Fußball.","من با علاقه فوتبال بازی می‌کنم."],["Was machst du gern?","چه کاری را دوست داری انجام بدهی؟"]],tip:"gern بعد از فعل می‌آید و علاقه را نشان می‌دهد: Ich lese gern."}
 ];
+
+const dictionaryWords=[
+{de:"sein",fa:"بودن",type:"فعل",kind:"verb",present:"ich bin · du bist · er/sie ist · wir sind",past:"ich war · du warst · er/sie war · wir waren",perfect:"ich bin gewesen",future:"ich werde sein"},
+{de:"haben",fa:"داشتن",type:"فعل",kind:"verb",present:"ich habe · du hast · er/sie hat · wir haben",past:"ich hatte · du hattest · er/sie hatte",perfect:"ich habe gehabt",future:"ich werde haben"},
+{de:"werden",fa:"شدن؛ فعل کمکی آینده",type:"فعل",kind:"verb",present:"ich werde · du wirst · er/sie wird · wir werden",past:"ich wurde · du wurdest · er/sie wurde",perfect:"ich bin geworden",future:"ich werde werden"},
+{de:"machen",fa:"انجام دادن؛ ساختن",type:"فعل",kind:"verb",present:"ich mache · du machst · er/sie macht",past:"ich machte · du machtest · er/sie machte",perfect:"ich habe gemacht",future:"ich werde machen"},
+{de:"gehen",fa:"رفتن",type:"فعل",kind:"verb",present:"ich gehe · du gehst · er/sie geht",past:"ich ging · du gingst · er/sie ging",perfect:"ich bin gegangen",future:"ich werde gehen"},
+{de:"kommen",fa:"آمدن",type:"فعل",kind:"verb",present:"ich komme · du kommst · er/sie kommt",past:"ich kam · du kamst · er/sie kam",perfect:"ich bin gekommen",future:"ich werde kommen"},
+{de:"wohnen",fa:"ساکن بودن",type:"فعل",kind:"verb",present:"ich wohne · du wohnst · er/sie wohnt",past:"ich wohnte · du wohntest · er/sie wohnte",perfect:"ich habe gewohnt",future:"ich werde wohnen"},
+{de:"lernen",fa:"یاد گرفتن",type:"فعل",kind:"verb",present:"ich lerne · du lernst · er/sie lernt",past:"ich lernte · du lerntest · er/sie lernte",perfect:"ich habe gelernt",future:"ich werde lernen"},
+{de:"sprechen",fa:"صحبت کردن",type:"فعل",kind:"verb",present:"ich spreche · du sprichst · er/sie spricht",past:"ich sprach · du sprachst · er/sie sprach",perfect:"ich habe gesprochen",future:"ich werde sprechen"},
+{de:"arbeiten",fa:"کار کردن",type:"فعل",kind:"verb",present:"ich arbeite · du arbeitest · er/sie arbeitet",past:"ich arbeitete · du arbeitetest · er/sie arbeitete",perfect:"ich habe gearbeitet",future:"ich werde arbeiten"},
+{de:"essen",fa:"غذا خوردن",type:"فعل",kind:"verb",present:"ich esse · du isst · er/sie isst",past:"ich aß · du aßest · er/sie aß",perfect:"ich habe gegessen",future:"ich werde essen"},
+{de:"trinken",fa:"نوشیدن",type:"فعل",kind:"verb",present:"ich trinke · du trinkst · er/sie trinkt",past:"ich trank · du trankst · er/sie trank",perfect:"ich habe getrunken",future:"ich werde trinken"},
+{de:"kaufen",fa:"خریدن",type:"فعل",kind:"verb",present:"ich kaufe · du kaufst · er/sie kauft",past:"ich kaufte · du kauftest · er/sie kaufte",perfect:"ich habe gekauft",future:"ich werde kaufen"},
+{de:"bezahlen",fa:"پرداخت کردن",type:"فعل",kind:"verb",present:"ich bezahle · du bezahlst · er/sie bezahlt",past:"ich bezahlte · du bezahltest · er/sie bezahlte",perfect:"ich habe bezahlt",future:"ich werde bezahlen"},
+{de:"brauchen",fa:"نیاز داشتن",type:"فعل",kind:"verb",present:"ich brauche · du brauchst · er/sie braucht",past:"ich brauchte · du brauchtest · er/sie brauchte",perfect:"ich habe gebraucht",future:"ich werde brauchen"},
+{de:"finden",fa:"پیدا کردن؛ یافتن",type:"فعل",kind:"verb",present:"ich finde · du findest · er/sie findet",past:"ich fand · du fandest · er/sie fand",perfect:"ich habe gefunden",future:"ich werde finden"},
+{de:"geben",fa:"دادن",type:"فعل",kind:"verb",present:"ich gebe · du gibst · er/sie gibt",past:"ich gab · du gabst · er/sie gab",perfect:"ich habe gegeben",future:"ich werde geben"},
+{de:"nehmen",fa:"گرفتن؛ برداشتن",type:"فعل",kind:"verb",present:"ich nehme · du nimmst · er/sie nimmt",past:"ich nahm · du nahmst · er/sie nahm",perfect:"ich habe genommen",future:"ich werde nehmen"},
+{de:"sehen",fa:"دیدن",type:"فعل",kind:"verb",present:"ich sehe · du siehst · er/sie sieht",past:"ich sah · du sahst · er/sie sah",perfect:"ich habe gesehen",future:"ich werde sehen"},
+{de:"fahren",fa:"رفتن با وسیله؛ رانندگی کردن",type:"فعل",kind:"verb",present:"ich fahre · du fährst · er/sie fährt",past:"ich fuhr · du fuhrst · er/sie fuhr",perfect:"ich bin gefahren",future:"ich werde fahren"},
+{de:"lesen",fa:"خواندن",type:"فعل",kind:"verb",present:"ich lese · du liest · er/sie liest",past:"ich las · du lasest · er/sie las",perfect:"ich habe gelesen",future:"ich werde lesen"},
+{de:"schreiben",fa:"نوشتن",type:"فعل",kind:"verb",present:"ich schreibe · du schreibst · er/sie schreibt",past:"ich schrieb · du schriebst · er/sie schrieb",perfect:"ich habe geschrieben",future:"ich werde schreiben"},
+{de:"schlafen",fa:"خوابیدن",type:"فعل",kind:"verb",present:"ich schlafe · du schläfst · er/sie schläft",past:"ich schlief · du schliefst · er/sie schlief",perfect:"ich habe geschlafen",future:"ich werde schlafen"},
+{de:"aufstehen",fa:"از خواب بیدار شدن؛ برخاستن",type:"فعل جداشدنی",kind:"verb",present:"ich stehe auf · du stehst auf · er/sie steht auf",past:"ich stand auf · du standest auf · er/sie stand auf",perfect:"ich bin aufgestanden",future:"ich werde aufstehen"},
+{de:"anrufen",fa:"تلفن کردن",type:"فعل جداشدنی",kind:"verb",present:"ich rufe an · du rufst an · er/sie ruft an",past:"ich rief an · du riefst an · er/sie rief an",perfect:"ich habe angerufen",future:"ich werde anrufen"},
+{de:"helfen",fa:"کمک کردن",type:"فعل",kind:"verb",present:"ich helfe · du hilfst · er/sie hilft",past:"ich half · du halfst · er/sie half",perfect:"ich habe geholfen",future:"ich werde helfen"},
+{de:"können",fa:"توانستن",type:"فعل مُدال",kind:"verb",present:"ich kann · du kannst · er/sie kann · wir können",past:"ich konnte · du konntest · er/sie konnte",perfect:"ich habe gekonnt",future:"ich werde können"},
+{de:"müssen",fa:"مجبور بودن؛ باید",type:"فعل مُدال",kind:"verb",present:"ich muss · du musst · er/sie muss · wir müssen",past:"ich musste · du musstest · er/sie musste",perfect:"ich habe gemusst",future:"ich werde müssen"},
+{de:"wollen",fa:"خواستن",type:"فعل مُدال",kind:"verb",present:"ich will · du willst · er/sie will · wir wollen",past:"ich wollte · du wolltest · er/sie wollte",perfect:"ich habe gewollt",future:"ich werde wollen"},
+{de:"möchten",fa:"خواستن مؤدبانه",type:"فعل مُدال",kind:"verb",present:"ich möchte · du möchtest · er/sie möchte · wir möchten",past:"ich wollte (معادل رایج در گذشته)",perfect:"— (در A1 معمولاً با wollte بیان می‌شود)",future:"ich werde gern ... möchten (کم‌کاربرد)"},
+{de:"fragen",fa:"پرسیدن",type:"فعل",kind:"verb",present:"ich frage · du fragst · er/sie fragt",past:"ich fragte · du fragtest · er/sie fragte",perfect:"ich habe gefragt",future:"ich werde fragen"},
+{de:"antworten",fa:"پاسخ دادن",type:"فعل",kind:"verb",present:"ich antworte · du antwortest · er/sie antwortet",past:"ich antwortete · du antwortetest · er/sie antwortete",perfect:"ich habe geantwortet",future:"ich werde antworten"},
+{de:"der Mensch",fa:"انسان",type:"اسم",kind:"noun",article:"der",plural:"die Menschen",example:"Der Mensch lernt."},
+{de:"die Familie",fa:"خانواده",type:"اسم",kind:"noun",article:"die",plural:"die Familien",example:"Meine Familie ist groß."},
+{de:"das Haus",fa:"خانه",type:"اسم",kind:"noun",article:"das",plural:"die Häuser",example:"Das Haus ist schön."},
+{de:"die Wohnung",fa:"آپارتمان؛ محل سکونت",type:"اسم",kind:"noun",article:"die",plural:"die Wohnungen",example:"Meine Wohnung ist klein."},
+{de:"die Arbeit",fa:"کار",type:"اسم",kind:"noun",article:"die",plural:"die Arbeiten",example:"Ich gehe zur Arbeit."},
+{de:"der Beruf",fa:"شغل؛ حرفه",type:"اسم",kind:"noun",article:"der",plural:"die Berufe",example:"Was ist dein Beruf?"},
+{de:"die Schule",fa:"مدرسه",type:"اسم",kind:"noun",article:"die",plural:"die Schulen",example:"Die Schule beginnt um acht."},
+{de:"das Essen",fa:"غذا",type:"اسم",kind:"noun",article:"das",plural:"die Essen",example:"Das Essen ist lecker."},
+{de:"das Wasser",fa:"آب",type:"اسم",kind:"noun",article:"das",plural:"— (غیرقابل‌شمارش)",example:"Ich trinke Wasser."},
+{de:"der Kaffee",fa:"قهوه",type:"اسم",kind:"noun",article:"der",plural:"die Kaffees",example:"Ich trinke einen Kaffee."},
+{de:"die Zeit",fa:"زمان",type:"اسم",kind:"noun",article:"die",plural:"die Zeiten",example:"Ich habe heute keine Zeit."},
+{de:"der Tag",fa:"روز",type:"اسم",kind:"noun",article:"der",plural:"die Tage",example:"Heute ist ein schöner Tag."},
+{de:"die Woche",fa:"هفته",type:"اسم",kind:"noun",article:"die",plural:"die Wochen",example:"Eine Woche hat sieben Tage."},
+{de:"das Jahr",fa:"سال",type:"اسم",kind:"noun",article:"das",plural:"die Jahre",example:"Ein Jahr hat zwölf Monate."},
+{de:"die Stadt",fa:"شهر",type:"اسم",kind:"noun",article:"die",plural:"die Städte",example:"Die Stadt ist groß."},
+{de:"der Bahnhof",fa:"ایستگاه قطار",type:"اسم",kind:"noun",article:"der",plural:"die Bahnhöfe",example:"Ich bin am Bahnhof."},
+{de:"der Zug",fa:"قطار",type:"اسم",kind:"noun",article:"der",plural:"die Züge",example:"Der Zug kommt gleich."},
+{de:"das Auto",fa:"خودرو",type:"اسم",kind:"noun",article:"das",plural:"die Autos",example:"Das Auto ist neu."},
+{de:"der Freund",fa:"دوست مذکر",type:"اسم",kind:"noun",article:"der",plural:"die Freunde",example:"Mein Freund heißt Ali."},
+{de:"die Frage",fa:"پرسش",type:"اسم",kind:"noun",article:"die",plural:"die Fragen",example:"Ich habe eine Frage."},
+{de:"die Sprache",fa:"زبان",type:"اسم",kind:"noun",article:"die",plural:"die Sprachen",example:"Deutsch ist eine Sprache."},
+{de:"gut",fa:"خوب",type:"صفت",kind:"adj",compare:"gut → besser → am besten"},
+{de:"groß",fa:"بزرگ",type:"صفت",kind:"adj",compare:"groß → größer → am größten"},
+{de:"klein",fa:"کوچک",type:"صفت",kind:"adj",compare:"klein → kleiner → am kleinsten"},
+{de:"schön",fa:"زیبا",type:"صفت",kind:"adj",compare:"schön → schöner → am schönsten"},
+{de:"teuer",fa:"گران",type:"صفت",kind:"adj",compare:"teuer → teurer → am teuersten"},
+{de:"kalt",fa:"سرد",type:"صفت",kind:"adj",compare:"kalt → kälter → am kältesten"}
+];
+
 const allWords=lessons.flatMap((l,i)=>l.words.map(w=>({...{de:w[0],fa:w[1]},lesson:i})));
 let state=JSON.parse(localStorage.getItem("floydA1")||'{"done":[],"seen":[],"started":"","activeDates":[],"daily":{},"quizScores":[]}');
 state.done=state.done||[];state.seen=state.seen||[];state.activeDates=state.activeDates||[];state.daily=state.daily||{};state.quizScores=state.quizScores||[];state.quizHistory=state.quizHistory||[];
@@ -430,8 +495,16 @@ function nextGrammarQuestion(){
 function searchWords(query){
  const el=document.getElementById("wordResults");if(!el)return;
  const q=(query||"").trim().toLocaleLowerCase();
- const found=allWords.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,30);
- el.innerHTML=found.length?found.map(w=>'<div class="lab-result"><div><strong>'+w.de+'</strong><br><span class="muted">'+w.fa+'</span></div><div style="display:flex;gap:6px"><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>').join(""):'<p class="muted">واژه‌ای پیدا نشد. املای دیگری را امتحان کن.</p>';
+ const pool=[...dictionaryWords,...allWords.map(w=>({de:w.de,fa:w.fa,type:"واژه",kind:"simple"}))];
+ const unique=[...new Map(pool.map(w=>[w.de,w])).values()];
+ const found=unique.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,60);
+ el.innerHTML=found.length?found.map(w=>{
+  let details="";
+  if(w.kind==="verb")details='<div class="dict-forms"><div><b>حال · Präsens</b><span dir="ltr">'+w.present+'</span></div><div><b>گذشته ساده · Präteritum</b><span dir="ltr">'+w.past+'</span></div><div><b>گذشته کامل · Perfekt</b><span dir="ltr">'+w.perfect+'</span></div><div><b>آینده · Futur I</b><span dir="ltr">'+w.future+'</span></div></div>';
+  else if(w.kind==="noun")details='<div class="dict-forms"><div><b>حرف تعریف و جمع</b><span dir="ltr">'+w.article+' '+w.de+' → '+w.plural+'</span></div><div><b>مثال</b><span dir="ltr">'+w.example+'</span></div></div>';
+  else if(w.kind==="adj")details='<div class="dict-forms"><div><b>مقایسه</b><span dir="ltr">'+w.compare+'</span></div></div>';
+  return '<article class="dict-entry"><div class="dict-head"><div><strong dir="ltr">'+w.de+'</strong><small>'+w.fa+' · '+w.type+'</small></div><div><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>'+details+'</article>';
+ }).join(""):'<p class="muted">واژه‌ای پیدا نشد. املای دیگری را امتحان کن.</p>';
 }
 function markDictionaryWord(word){if(!state.seen.includes(word))state.seen.push(word);save();searchWords(document.getElementById("wordSearch").value)}
 
