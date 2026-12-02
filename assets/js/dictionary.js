@@ -57,8 +57,7 @@ const dictionaryWords=[
 {de:"klein",fa:"کوچک",type:"صفت",kind:"adj",compare:"klein → kleiner → am kleinsten"},
 {de:"schön",fa:"زیبا",type:"صفت",kind:"adj",compare:"schön → schöner → am schönsten"},
 {de:"teuer",fa:"گران",type:"صفت",kind:"adj",compare:"teuer → teurer → am teuersten"},
-{de:"kalt",fa:"سرد",type:"صفت",kind:"adj",compare:"kalt → kälter → am kältesten"}
-
+{de:"kalt",fa:"سرد",type:"صفت",kind:"adj",compare:"kalt → kälter → am kältesten"},
 {de:"bleiben",fa:"ماندن",type:"فعل",kind:"verb",present:"ich bleibe · du bleibst · er/sie bleibt",past:"ich blieb · du bliebst · er/sie blieb",perfect:"ich bin geblieben",future:"ich werde bleiben"},
 {de:"bringen",fa:"آوردن",type:"فعل",kind:"verb",present:"ich bringe · du bringst · er/sie bringt",past:"ich brachte · du brachtest · er/sie brachte",perfect:"ich habe gebracht",future:"ich werde bringen"},
 {de:"denken",fa:"فکر کردن",type:"فعل",kind:"verb",present:"ich denke · du denkst · er/sie denkt",past:"ich dachte · du dachtest · er/sie dachte",perfect:"ich habe gedacht",future:"ich werde denken"},
