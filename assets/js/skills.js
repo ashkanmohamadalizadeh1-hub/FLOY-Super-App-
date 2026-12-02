@@ -67,16 +67,18 @@ alphabetIntro.className="holoy-panel";
 alphabetIntro.innerHTML="<h3>قبل از شروع</h3><p>روی بلندگوی هر حرف بزن تا نام حرف و یک واژه نمونه را به آلمانی بشنوی. حروف Ä، Ö، Ü و ß هم جداگانه تمرین می‌شوند.</p><button class=\"btn\" type=\"button\" id=\"playWholeAlphabet\">🔊 شنیدن الفبای کامل</button><p class=\"holoy-feedback\" id=\"alphabetStatus\" aria-live=\"polite\">اگر صدا پخش نشد، وضعیت تلفظ را در بخش امکانات بیشتر بررسی کن.</p>";
 alphabetPage.appendChild(alphabetIntro);
 const alphabet=[
- ["A","Apfel","سیب"],["B","Ball","توپ"],["C","Computer","رایانه"],["D","Danke","متشکرم"],["E","Elefant","فیل"],["F","Familie","خانواده"],["G","Guten Tag","روز بخیر"],["H","Haus","خانه"],["I","Insel","جزیره"],["J","Ja","بله"],["K","Kind","کودک"],["L","Lampe","چراغ"],["M","Mutter","مادر"],["N","Name","نام"],["O","Oma","مادربزرگ"],["P","Papier","کاغذ"],["Q","Quelle","چشمه؛ منبع"],["R","Radio","رادیو"],["S","Sonne","خورشید"],["T","Tisch","میز"],["U","Uhr","ساعت"],["V","Vater","پدر"],["W","Wasser","آب"],["X","Xylophon","زیلوفون"],["Y","Yoga","یوگا"],["Z","Zeit","زمان"],["Ä","Äpfel","سیب‌ها"],["Ö","Öl","روغن"],["Ü","Tür","در"],["ß","Straße","خیابان"]
+ ["A","آ (آا)","Apfel","سیب"],["B","بِه","Ball","توپ"],["C","تسِه","Computer","رایانه"],["D","دِه","Danke","متشکرم"],["E","اِی کشیده","Elefant","فیل"],["F","اِف","Familie","خانواده"],["G","گِه","Guten Tag","روز بخیر"],["H","ها","Haus","خانه"],["I","ای کشیده","Insel","جزیره"],["J","یوت","Ja","بله"],["K","کا","Kind","کودک"],["L","اِل","Lampe","چراغ"],["M","اِم","Mutter","مادر"],["N","اِن","Name","نام"],["O","او کشیده","Oma","مادربزرگ"],["P","پِه","Papier","کاغذ"],["Q","کو","Quelle","چشمه؛ منبع"],["R","اِر (با ر آلمانی)","Radio","رادیو"],["S","اِس","Sonne","خورشید"],["T","تِه","Tisch","میز"],["U","او کشیده","Uhr","ساعت"],["V","فاو","Vater","پدر"],["W","وِه","Wasser","آب"],["X","ایکس","Xylophon","زیلوفون"],["Y","اوپسيلون","Yoga","یوگا"],["Z","تسِت","Zeit","زمان"],["Ä","اِ کشیده","Äpfel","سیب‌ها"],["Ö","اُ کشیده با لب گرد","Öl","روغن"],["Ü","او با لب گرد","Tür","در"],["ß","اِس‌تسِت","Straße","خیابان"]
 ];
 const letterGrid=document.createElement("div");letterGrid.className="holoy-letter-grid";
-alphabet.forEach(([letter,word,meaning])=>{
+alphabet.forEach(([letter,letterSound,word,meaning])=>{
  const card=document.createElement("article");card.className="holoy-letter";
  const mainPart=document.createElement("div");mainPart.className="holoy-letter-main";
  const strong=document.createElement("strong");strong.textContent=letter;
- const label=document.createElement("div");label.innerHTML="<span>"+word+"</span><span>"+meaning+"</span>";
- mainPart.append(strong,label);
- const button=document.createElement("button");button.type="button";button.textContent="🔊";button.setAttribute("aria-label","شنیدن "+letter);
+ const label=document.createElement("div");label.className="holoy-letter-details";
+ const sound=document.createElement("span");sound.className="holoy-letter-sound";sound.textContent="نام حرف: "+letterSound;
+ const example=document.createElement("span");example.className="holoy-letter-example";example.textContent=word+" — "+meaning;
+ label.append(sound,example);mainPart.append(strong,label);
+ const button=document.createElement("button");button.type="button";button.textContent="🔊";button.setAttribute("aria-label","شنیدن نام حرف "+letter+" و مثال "+word);
  button.addEventListener("click",()=>{if(typeof speak==="function")speak((letter==="ß"?"Eszett":letter==="V"?"Fau":letter==="Q"?"Ku":letter)+" wie "+word);});
  card.append(mainPart,button);letterGrid.appendChild(card);
 });
