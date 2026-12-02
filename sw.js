@@ -1,4 +1,4 @@
-const CACHE='holoy-a1-v19';
+const CACHE='holoy-a1-v20';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./assets/css/holoy.css','./assets/js/core.js','./assets/js/dictionary.js','./assets/js/grammar.js','./assets/js/exams.js','./assets/js/init.js','./assets/js/skills.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
