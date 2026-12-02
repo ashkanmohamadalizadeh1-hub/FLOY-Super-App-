@@ -275,29 +275,36 @@ function speakText(text,language){
  const sayStatus=m=>{if(status)status.textContent=m};
  const value=String(text||"").trim();if(!value){sayStatus("متنی برای خواندن وجود ندارد.");return;}
  if(activeSpeechAudio){activeSpeechAudio.pause();activeSpeechAudio=null;}
+ let remote=null,remoteFailed=false,internalStarted=false;
+ // پخش آنلاین باید در همان کلیک کاربر آغاز شود؛ اجرای آن با تأخیر ممکن است توسط مرورگر مسدود شود.
+ try{
+  const lang=language==="fa-IR"?"fa":"de";
+  const url="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(value.slice(0,180));
+  remote=new Audio(url);activeSpeechAudio=remote;remote.preload="auto";
+  remote.onplaying=()=>{if(!internalStarted)sayStatus(language==="fa-IR"?"در حال پخش صدای فارسی…":"در حال پخش صدای آلمانی…");};
+  remote.onended=()=>sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
+  remote.onerror=()=>{remoteFailed=true;if(!internalStarted)sayStatus("صدای آنلاین در دسترس نبود؛ موتور صدای گوشی را بررسی می‌کنم…");};
+  const p=remote.play();if(p&&typeof p.catch==="function")p.catch(()=>{remoteFailed=true;if(!internalStarted)sayStatus("مرورگر پخش آنلاین را نپذیرفت؛ موتور صدای گوشی را امتحان می‌کنم…");});
+ }catch(e){remoteFailed=true;}
  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-  sayStatus("صدای داخلی مرورگر فعال نیست؛ در حال امتحان صدای آنلاین…");playRemoteSpeech(value,language,sayStatus);return;
+  if(remoteFailed)sayStatus("صدای داخلی گوشی فعال نیست و صدای آنلاین هم اجرا نشد. اتصال اینترنت را بررسی کن.");
+  return;
  }
  try{
-  const synth=window.speechSynthesis;
-  synth.cancel();
+  const synth=window.speechSynthesis;synth.cancel();
   const utterance=new SpeechSynthesisUtterance(value);
   utterance.lang=language;utterance.rate=language==="de-DE"?0.88:0.9;utterance.pitch=1;utterance.volume=1;
-  let started=false,finished=false;
-  const fallback=()=>{if(!started&&!finished){finished=true;sayStatus("صدای داخلی گوشی پاسخ نداد؛ در حال امتحان صدای آنلاین…");playRemoteSpeech(value,language,sayStatus);}};
-  utterance.onstart=()=>{started=true;sayStatus(language==="fa-IR"?"در حال پخش تلفظ فارسی…":"در حال پخش تلفظ آلمانی…");};
-  utterance.onend=()=>{finished=true;sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");};
-  utterance.onerror=e=>{if(!started){finished=true;sayStatus("صدای داخلی خطا داد ("+(e.error||"نامشخص")+ ")؛ صدای آنلاین را امتحان می‌کنم…");playRemoteSpeech(value,language,sayStatus);}else{sayStatus("پخش صدا متوقف شد؛ دوباره روی بلندگو بزن.");}};
   const voices=synth.getVoices?synth.getVoices():[];
   const prefix=language.toLowerCase().split("-")[0];
   const matching=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
   const voice=matching.find(v=>(v.lang||"").toLowerCase()===language.toLowerCase())||matching.find(v=>/google|natural|premium|neural/i.test(v.name))||matching[0];
   if(voice)utterance.voice=voice;
-  synth.resume();
-  synth.speak(utterance);
-  sayStatus(voice?"درخواست پخش ارسال شد…":"صدای اختصاصی پیدا نشد؛ صدای پیش‌فرض گوشی امتحان می‌شود…");
-  window.setTimeout(fallback,2600);
- }catch(e){sayStatus("صدای داخلی اجرا نشد؛ در حال امتحان صدای آنلاین…");playRemoteSpeech(value,language,sayStatus);}
+  utterance.onstart=()=>{internalStarted=true;if(remote){remote.pause();remote.currentTime=0;}sayStatus(language==="fa-IR"?"در حال پخش تلفظ فارسی…":"در حال پخش تلفظ آلمانی…");};
+  utterance.onend=()=>{if(remote){remote.pause();remote.currentTime=0;}sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");};
+  utterance.onerror=e=>{if(!remote||remoteFailed)sayStatus("موتور صدای گوشی خطا داد ("+(e.error||"نامشخص")+"). "+(remoteFailed?"اتصال اینترنت یا دسترسی صوتی مرورگر را بررسی کن.":"صدای آنلاین در حال تلاش است."));};
+  synth.resume();synth.speak(utterance);
+  if(!voice)sayStatus("در حال استفاده از صدای پیش‌فرض گوشی…");
+ }catch(e){if(remoteFailed)sayStatus("پخش صدا ناموفق بود؛ اجازه صدای مرورگر و اتصال اینترنت را بررسی کن.");}
 }
 function speak(t){speakText(t,"de-DE")}
 function speakFa(t){speakText(t,"fa-IR")}
