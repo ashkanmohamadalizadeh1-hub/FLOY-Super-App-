@@ -2,7 +2,8 @@
 const holoyExamAnswers = {listen:1,read:1,listen2a:2,listen2b:0,listen2c:1,read2a:1,read2b:2,read2c:0,listen3:0,read3:2};
 const holoyExamKeys = Object.keys(holoyExamAnswers);
 state.examAnswers = state.examAnswers || {};
-state.speakingChecks = state.speakingChecks || [false,false,false];
+state.speakingChecks = state.speakingChecks || [false,false,false,false,false];
+while(state.speakingChecks.length<5)state.speakingChecks.push(false);
 function renderExamProgress(){
  const el=document.getElementById("examProgress"); if(!el)return;
  const answered=holoyExamKeys.filter(k=>Object.prototype.hasOwnProperty.call(state.examAnswers,k));
