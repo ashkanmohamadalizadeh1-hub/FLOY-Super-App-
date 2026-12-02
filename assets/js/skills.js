@@ -70,6 +70,8 @@ const alphabet=[
  ["A","آ (آا)","Apfel","سیب"],["B","بِه","Ball","توپ"],["C","تسِه","Computer","رایانه"],["D","دِه","Danke","متشکرم"],["E","اِی کشیده","Elefant","فیل"],["F","اِف","Familie","خانواده"],["G","گِه","Guten Tag","روز بخیر"],["H","ها","Haus","خانه"],["I","ای کشیده","Insel","جزیره"],["J","یوت","Ja","بله"],["K","کا","Kind","کودک"],["L","اِل","Lampe","چراغ"],["M","اِم","Mutter","مادر"],["N","اِن","Name","نام"],["O","او کشیده","Oma","مادربزرگ"],["P","پِه","Papier","کاغذ"],["Q","کو","Quelle","چشمه؛ منبع"],["R","اِر (با ر آلمانی)","Radio","رادیو"],["S","اِس","Sonne","خورشید"],["T","تِه","Tisch","میز"],["U","او کشیده","Uhr","ساعت"],["V","فاو","Vater","پدر"],["W","وِه","Wasser","آب"],["X","ایکس","Xylophon","زیلوفون"],["Y","اوپسيلون","Yoga","یوگا"],["Z","تسِت","Zeit","زمان"],["Ä","اِ کشیده","Äpfel","سیب‌ها"],["Ö","اُ کشیده با لب گرد","Öl","روغن"],["Ü","او با لب گرد","Tür","در"],["ß","اِس‌تسِت","Straße","خیابان"]
 ];
 const letterGrid=document.createElement("div");letterGrid.className="holoy-letter-grid";
+letterGrid.setAttribute("aria-label","تمام ۳۰ کارت حروف الفبای آلمانی");
+const alphabetCount=document.createElement("p");alphabetCount.className="holoy-alphabet-count";alphabetCount.textContent="۳۰ کارت آموزشی: ۲۶ حرف اصلی A تا Z و ۴ نویسه ویژه آلمانی (Ä، Ö، Ü، ß). همه کارت‌ها زیر همین بخش نمایش داده می‌شوند.";
 const germanLetterNames={"A":"Ah","B":"Beh","C":"Tseh","D":"Deh","E":"Eh","F":"Eff","G":"Geh","H":"Ha","I":"Ih","J":"Jott","K":"Ka","L":"Ell","M":"Em","N":"En","O":"Oh","P":"Peh","Q":"Ku","R":"Err","S":"Ess","T":"Teh","U":"Uh","V":"Fau","W":"Weh","X":"Iks","Y":"Ypsilon","Z":"Zett","Ä":"Äh","Ö":"Öh","Ü":"Üh","ß":"Eszett"};
 alphabet.forEach(([letter,letterSound,word,meaning])=>{
  const card=document.createElement("article");card.className="holoy-letter";
@@ -87,6 +89,7 @@ alphabet.forEach(([letter,letterSound,word,meaning])=>{
  audioControls.append(letterButton,wordButton);
  card.append(mainPart,audioControls);letterGrid.appendChild(card);
 });
+alphabetPage.appendChild(alphabetCount);
 alphabetPage.appendChild(letterGrid);
 document.getElementById("playWholeAlphabet").addEventListener("click",()=>{
  const names="A, Be, Tse, De, E, Eff, Ge, Ha, I, Jot, Ka, Ell, Em, En, O, Pe, Ku, Er, Ess, Te, U, Fau, We, Iks, Ypsilon, Zett. Ä, Ö, Ü, Eszett.";
