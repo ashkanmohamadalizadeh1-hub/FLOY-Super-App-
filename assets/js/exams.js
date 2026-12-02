@@ -33,7 +33,7 @@ function examFeedback(type,n){
  save();renderExamProgress();renderGoetheReport();
 }
 function resetGoetheExam(){
- state.examAnswers={};state.examRunSaved=false;save();
+ state.examAnswers={};state.examRunSaved=false;state.goetheReportSavedFor=false;save();
  document.querySelectorAll("#examSection .quiz-option").forEach(b=>{b.disabled=false;b.classList.remove("answer-correct","answer-wrong")});
  document.querySelectorAll("#examSection .feedback").forEach(e=>{e.textContent="";e.className="feedback"});
  renderExamProgress();renderGoetheReport();
@@ -55,7 +55,7 @@ function checkExamWriting(which){
   if(/\b(nicht|leider|kann)\b/.test(v))checks.push("لغو قرار یا ناتوانی بیان شده.");else checks.push("واضح بگو نمی‌توانی بیایی؛ مثلاً Ich kann leider nicht kommen.");
   if(/\b(weil|krank|arbeit|termin|muss)\b/.test(v))checks.push("دلیل در متن دیده می‌شود.");else checks.push("یک دلیل کوتاه اضافه کن.");
  }
- const positives=checks.filter(x=>x.endsWith("شد.")||x.endsWith("شده.")||x.endsWith("ذکر شده.")||x.endsWith("دیده می‌شود."));
+ const positives=checks.filter(x=>x.endsWith("مناسب است.")||x.endsWith("شد.")||x.endsWith("شده.")||x.endsWith("ذکر شده.")||x.endsWith("دیده می‌شود."));
  const score=Math.round(15*positives.length/checks.length);
  state.writingScores=state.writingScores||{};state.writingScores[which]=score;save();
  out.className="feedback "+(score>=9?"correct":"incorrect");
@@ -75,6 +75,9 @@ function renderGoetheReport(){
  const speakingDone=checks.length>=5&&checks.every(Boolean),speaking=Math.round(checks.filter(Boolean).length/5*15);
  const completed=answered.length===holoyExamKeys.length&&writingDone&&speakingDone;
  const total=listening+reading+(writing===null?0:writing)+speaking;
+ const history=state.goetheHistory||[];const previous=history.length?history[history.length-1].score:null;
+ if(completed&&!state.goetheReportSavedFor){state.goetheHistory=history.concat([{score:total,date:todayKey}]).slice(-30);state.goetheReportSavedFor=true;save();}
+ const trend=previous===null?"اولین کارنامه ثبت‌شده":total>previous?"▲ پیشرفت "+fa(total-previous)+" امتیاز نسبت به آزمون قبل":total<previous?"▼ افت "+fa(previous-total)+" امتیاز نسبت به آزمون قبل":"بدون تغییر نسبت به آزمون قبل";
  const rows=[["Hören · شنیدن",listening,answered.filter(k=>listenKeys.includes(k)).length,5],["Lesen · خواندن",reading,answered.filter(k=>readKeys.includes(k)).length,5],["Schreiben · نوشتن",writing,writingDone?2:Object.keys(ws).length,2],["Sprechen · گفتاری",speaking,checks.filter(Boolean).length,5]];
- host.innerHTML='<div class="report-total"><div><small>امتیاز فعلی تمرینی</small><strong>'+fa(total)+' / ۶۰</strong><span>'+fa(Math.round(total/60*100))+'٪</span></div><div class="report-status">'+(completed?(total>=30?'حدنصاب تمرینی کسب شد':'حدنصاب تمرینی کسب نشد'):'کارنامه موقت · آزمون هنوز کامل نیست')+'</div></div>'+rows.map(r=>'<div class="report-row"><div><b>'+r[0]+'</b><span>'+(r[1]===null?'در انتظار تکمیل':fa(r[1])+' از ۱۵')+'</span></div><div class="progress"><span style="width:'+(r[1]===null?0:r[1]/15*100)+'%"></span></div><small>'+fa(r[2])+' از '+fa(r[3])+' مورد تکمیل شده</small></div>').join('')+'<p class="small">'+(completed?'نتیجه نهایی: '+fa(total)+' از ۶۰ · '+(total>=30?'قبولی در معیار تمرینی این اپ':'نیاز به تمرین بیشتر'):'برای کارنامه نهایی، به همه ۱۰ سؤال شنیدن/خواندن پاسخ بده، هر دو متن نوشتاری را بررسی کن و ۵ مورد گفتاری را خودارزیابی کن.')+'</p><p class="small">نکته: نمره نوشتن بر اساس چک‌لیست مقدماتی و گفتاری بر اساس خودارزیابی است؛ این کارنامه رسمی یا معادل نمره‌دهی ممتحن Goethe نیست.</p>';
+ host.innerHTML='<div class="report-total"><div><small>امتیاز فعلی تمرینی</small><strong>'+fa(total)+' / ۶۰</strong><span>'+fa(Math.round(total/60*100))+'٪</span></div><div class="report-status">'+(completed?(total>=30?'حدنصاب تمرینی کسب شد':'حدنصاب تمرینی کسب نشد'):'کارنامه موقت · آزمون هنوز کامل نیست')+'</div></div><p class="report-trend">'+(completed?trend:'روند پیشرفت پس از تکمیل اولین آزمون قابل نمایش است.')+'</p>'+rows.map(r=>'<div class="report-row"><div><b>'+r[0]+'</b><span>'+(r[1]===null?'در انتظار تکمیل':fa(r[1])+' از ۱۵')+'</span></div><div class="progress"><span style="width:'+(r[1]===null?0:r[1]/15*100)+'%"></span></div><small>'+fa(r[2])+' از '+fa(r[3])+' مورد تکمیل شده</small></div>').join('')+'<p class="small">'+(completed?'نتیجه نهایی: '+fa(total)+' از ۶۰ · '+(total>=30?'قبولی در معیار تمرینی این اپ':'نیاز به تمرین بیشتر'):'برای کارنامه نهایی، به همه ۱۰ سؤال شنیدن/خواندن پاسخ بده، هر دو متن نوشتاری را بررسی کن و ۵ مورد گفتاری را خودارزیابی کن.')+'</p><p class="small">نکته: نمره نوشتن بر اساس چک‌لیست مقدماتی و گفتاری بر اساس خودارزیابی است؛ این کارنامه رسمی یا معادل نمره‌دهی ممتحن Goethe نیست.</p>';
 }
