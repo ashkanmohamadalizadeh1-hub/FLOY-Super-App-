@@ -60,6 +60,8 @@ function showPage(id){
 }
 const alphabetPage=pageMap.holoyPageAlphabet;
 heading(alphabetPage,"قدم اول: الفبا و تلفظ آلمانی","اول صدای حروف را یاد بگیر؛ بعد وارد مکالمه و چهار مهارت اصلی شو.");
+// Activate Alphabet immediately, before building the remaining lessons.
+showPage("holoyPageAlphabet");
 const alphabetIntro=document.createElement("div");
 alphabetIntro.className="holoy-panel";
 alphabetIntro.innerHTML="<h3>قبل از شروع</h3><p>روی بلندگوی هر حرف بزن تا نام حرف و یک واژه نمونه را به آلمانی بشنوی. حروف Ä، Ö، Ü و ß هم جداگانه تمرین می‌شوند.</p><button class=\"btn\" type=\"button\" id=\"playWholeAlphabet\">🔊 شنیدن الفبای کامل</button><p class=\"holoy-feedback\" id=\"alphabetStatus\" aria-live=\"polite\">اگر صدا پخش نشد، وضعیت تلفظ را در بخش امکانات بیشتر بررسی کن.</p>";
