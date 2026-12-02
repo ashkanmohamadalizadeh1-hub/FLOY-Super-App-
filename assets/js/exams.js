@@ -41,16 +41,16 @@ function checkExamWriting(which){
  if(!raw){out.className="feedback incorrect";out.textContent="اول متن آلمانی خودت را بنویس.";return;}
  const v=raw.toLowerCase(),checks=[];
  if(raw.length>=35)checks.push("طول پیام مناسب است.");else checks.push("پیام را کامل‌تر کن؛ حدود ۳۵ نویسه یا بیشتر بنویس.");
- if(/\\b(hallo|liebe|lieber|guten tag)\\b/.test(v))checks.push("شروع پیام بررسی شد.");else checks.push("یک سلام یا خطاب مثل Hallo یا Liebe/Lieber اضافه کن.");
- if(/\\b(liebe grüße|viele grüße|tschüss|bis bald)\\b/.test(v))checks.push("پایان‌بندی دیده شد.");else checks.push("در پایان عبارت خداحافظی یا امضا اضافه کن.");
+ if(/\b(hallo|liebe|lieber|guten tag)\b/.test(v))checks.push("شروع پیام بررسی شد.");else checks.push("یک سلام یا خطاب مثل Hallo یا Liebe/Lieber اضافه کن.");
+ if(/\b(liebe grüße|viele grüße|tschüss|bis bald)\b/.test(v))checks.push("پایان‌بندی دیده شد.");else checks.push("در پایان عبارت خداحافظی یا امضا اضافه کن.");
  if(which===1){
-  if(/\\b(kaffee|tee|treffen|einladen)\\b/.test(v))checks.push("دعوت یا قرار در متن دیده می‌شود.");else checks.push("دعوت را روشن بیان کن؛ مثلاً Kaffee trinken یا treffen.");
-  if(/\\b(um|uhr|morgen|samstag|sonntag|montag|dienstag|mittwoch|donnerstag|freitag)\\b/.test(v))checks.push("زمان یا روز در متن دیده می‌شود.");else checks.push("روز یا ساعت قرار را مشخص کن.");
-  if(/\\b(im|am|bei|vor|in|park|café|cafe)\\b/.test(v))checks.push("نشانه‌ای از مکان در متن دیده می‌شود.");else checks.push("مکان قرار را مشخص کن.");
+  if(/\b(kaffee|tee|treffen|einladen)\b/.test(v))checks.push("دعوت یا قرار در متن دیده می‌شود.");else checks.push("دعوت را روشن بیان کن؛ مثلاً Kaffee trinken یا treffen.");
+  if(/\b(um|uhr|morgen|samstag|sonntag|montag|dienstag|mittwoch|donnerstag|freitag)\b/.test(v))checks.push("زمان یا روز در متن دیده می‌شود.");else checks.push("روز یا ساعت قرار را مشخص کن.");
+  if(/\b(im|am|bei|vor|in|park|café|cafe)\b/.test(v))checks.push("نشانه‌ای از مکان در متن دیده می‌شود.");else checks.push("مکان قرار را مشخص کن.");
  }else{
-  if(/\\b(samstag|sonntag|montag|dienstag|mittwoch|donnerstag|freitag)\\b/.test(v))checks.push("روز قرار ذکر شده.");else checks.push("روز قرار را ذکر کن.");
-  if(/\\b(nicht|leider|kann)\\b/.test(v))checks.push("لغو قرار یا ناتوانی بیان شده.");else checks.push("واضح بگو نمی‌توانی بیایی؛ مثلاً Ich kann leider nicht kommen.");
-  if(/\\b(weil|krank|arbeit|termin|muss)\\b/.test(v))checks.push("دلیل در متن دیده می‌شود.");else checks.push("یک دلیل کوتاه اضافه کن.");
+  if(/\b(samstag|sonntag|montag|dienstag|mittwoch|donnerstag|freitag)\b/.test(v))checks.push("روز قرار ذکر شده.");else checks.push("روز قرار را ذکر کن.");
+  if(/\b(nicht|leider|kann)\b/.test(v))checks.push("لغو قرار یا ناتوانی بیان شده.");else checks.push("واضح بگو نمی‌توانی بیایی؛ مثلاً Ich kann leider nicht kommen.");
+  if(/\b(weil|krank|arbeit|termin|muss)\b/.test(v))checks.push("دلیل در متن دیده می‌شود.");else checks.push("یک دلیل کوتاه اضافه کن.");
  }
  const positives=checks.filter(x=>x.endsWith("شد.")||x.endsWith("شده.")||x.endsWith("ذکر شده.")||x.endsWith("دیده می‌شود."));
  out.className="feedback "+(positives.length>=4?"correct":"incorrect");
