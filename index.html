@@ -217,7 +217,7 @@ function showLessonQuestion(){
   let pct=Math.round(lessonQuizScore/qs.length*100);
   lessonQuizHigh=Math.max(lessonQuizHigh,pct);lessonQuizLow=Math.min(lessonQuizLow,pct);
   state.quizScores.push(pct);state.quizScores=state.quizScores.slice(-30);
-  state.quizHistory.push({lesson:activeLessonQuiz+1,score:pct,open:lessonQuizOpenScore,close:pct,high:lessonQuizHigh,low:lessonQuizLow,date:todayKey});
+  state.quizHistory.push({type:"lesson",label:"درس "+(activeLessonQuiz+1),lesson:activeLessonQuiz+1,score:pct,open:lessonQuizOpenScore,close:pct,high:lessonQuizHigh,low:lessonQuizLow,date:todayKey});
   state.quizHistory=state.quizHistory.slice(-30);state.daily[todayKey][2]=true;save();
   area.innerHTML="<b>پایان آزمون: "+fa(lessonQuizScore)+" از "+fa(qs.length)+" پاسخ درست ("+fa(pct)+"٪)</b><p>نتیجه در نمودار ستونی و کندلی ذخیره شد؛ کندل نوسان درصد پاسخ‌های درست در طول همین آزمون را نمایش می‌دهد.</p><button class='btn secondary' onclick='renderLessonQuiz("+activeLessonQuiz+")'>تکرار آزمون</button>";
   return;
@@ -249,7 +249,7 @@ function renderScoreChart(){
  const recent=history.slice(-12);
  const avg=Math.round(history.reduce((a,x)=>a+x.score,0)/history.length);
  const last=history[history.length-1],best=Math.max(...recent.map(x=>x.score));
- bars.innerHTML=recent.map((x,j)=>'<div class="score-bar-item" title="درس '+x.lesson+' · '+x.score+'٪"><b>'+fa(x.score)+'٪</b><div class="score-bar-fill" style="height:'+Math.max(3,x.score)+'%"></div><small>'+fa(j+1)+'</small></div>').join("");
+ bars.innerHTML=recent.map((x,j)=>'<div class="score-bar-item" title="'+(x.label||("آزمون "+(j+1)))+' · '+x.score+'٪"><b>'+fa(x.score)+'٪</b><div class="score-bar-fill" style="height:'+Math.max(3,x.score)+'%"></div><small>'+(x.type==="grammar"?"گ":x.type==="lesson"?"د":fa(j+1))+'</small></div>').join("");
  const W=Math.max(320,recent.length*48+48),H=190,top=18,bottom=145;
  const scale=v=>bottom-(v/100)*(bottom-top),step=(W-44)/recent.length;
  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار کندلی نمره آزمون‌ها">';
@@ -258,7 +258,7 @@ function renderScoreChart(){
   const cx=38+step*j+step/2,yo=scale(x.open),yc=scale(x.close),yh=scale(x.high),yl=scale(x.low);
   const up=x.close>=x.open,color=up?"#55d6a0":"#ff7777",bodyY=Math.min(yo,yc),bodyH=Math.max(3,Math.abs(yc-yo));
   svg+='<line x1="'+cx+'" y1="'+yh+'" x2="'+cx+'" y2="'+yl+'" stroke="'+color+'" stroke-width="2"/>';
-  svg+='<rect x="'+(cx-8)+'" y="'+bodyY+'" width="16" height="'+bodyH+'" rx="2" fill="'+color+'" opacity=".9"><title>آزمون '+(j+1)+': شروع '+x.open+'، پایان '+x.close+'، بیشینه '+x.high+'، کمینه '+x.low+'</title></rect>';
+  svg+='<rect x="'+(cx-8)+'" y="'+bodyY+'" width="16" height="'+bodyH+'" rx="2" fill="'+color+'" opacity=".9"><title>'+(x.label||("آزمون "+(j+1)))+': شروع '+x.open+'، پایان '+x.close+'، بیشینه '+x.high+'، کمینه '+x.low+'</title></rect>';
   svg+='<text x="'+cx+'" y="165" fill="#a9bad1" font-size="9" text-anchor="middle">'+fa(j+1)+'</text>';
  });
  svg+='</svg>';
@@ -345,26 +345,73 @@ const grammarExtraQuestions = [[["در جمله Heute spiele ich Fußball فعل
 [[["کدام جمله مفعول مذکر را درست نشان می‌دهد؟",["Ich sehe den Hund.","Ich sehe der Hund.","Ich sehe dem Hund."],0,"Hund مفعول مستقیم مذکر است: den Hund."],["جای خالی: Er kauft ___ Tee.",["einen","ein","einem"],0,"Tee مذکر است و در Akkusativ einen می‌گیرد."],["کدام اسم مؤنث در این جمله درست است؟",["Ich habe eine Tasche.","Ich habe einen Tasche.","Ich habe ein Tasche."],0,"Tasche مؤنث است؛ eine Tasche."]],[["جای خالی: Das ist ___ Schwester.",["mein","meine","meinen"],1,"Schwester مؤنث است؛ meine Schwester."],["جای خالی: Ist das ___ Auto?",["dein","deine","deinen"],0,"Auto خنثی است؛ dein Auto."],["ihr در این بافت می‌تواند به معنی چیست؟",["مال او (مونث)","مال من","مال تو"],0,"ihr می‌تواند شکل ملکی برای sie مفرد باشد."]],[["صرف können برای ich چیست؟",["kann","kannst","können"],0,"ich kann."],["جای خالی: Wir müssen heute ___.",["arbeiten","arbeitet","arbeiten wir"],0,"بعد از müssen مصدر در پایان جمله می‌آید."],["کدام جمله درخواست مؤدبانه است؟",["Ich möchte einen Tee.","Ich muss einen Tee.","Ich kann einen Tee."],0,"möchte برای خواسته مؤدبانه به کار می‌رود."]],[["کدام جمله فعل جداشدنی را درست نشان می‌دهد؟",["Ich kaufe heute ein.","Ich einkaufe heute.","Ich kaufe ein heute."],0,"پیشوند ein در پایان جمله می‌آید."],["aufstehen در جمله خبری چگونه می‌آید؟",["Ich stehe früh auf.","Ich aufstehe früh.","Ich stehe auf früh."],0,"فعل صرف‌شده دوم و پیشوند در انتهاست."],["معنی fernsehen چیست؟",["تلویزیون تماشا کردن","تلفن کردن","خرید کردن"],0,"fernsehen یعنی تلویزیون تماشا کردن."]],[["کدام ترکیب برای روز شنبه درست است؟",["am Samstag","im Samstag","um Samstag"],0,"روز هفته با am می‌آید."],["کدام ترکیب برای ساعت شش درست است؟",["um sechs Uhr","am sechs Uhr","im sechs Uhr"],0,"ساعت دقیق با um می‌آید."],["کدام ترکیب برای زمستان درست است؟",["im Winter","am Winter","um Winter"],0,"فصل با im می‌آید."]],[["صفت کوچک کدام است؟",["klein","groß","teuer"],0,"klein یعنی کوچک."],["کدام جمله درست است؟",["Das Wetter ist kalt.","Das Wetter kalt sind.","Das Wetter ist kalte."],0,"پس از ist صفت ساده بدون پسوند می‌آید."],["billig یعنی چه؟",["ارزان","گران","گرم"],0,"billig یعنی ارزان."]]]
 ];
 grammarUnits.forEach((u,i)=>{u.qs=u.qs.concat(grammarExtraQuestions[i]);Object.assign(u,grammarDeep[i]);});
+
 let grammarUnitIndex=0,grammarQuestionIndex=0,grammarCorrect=0,grammarAnswered=false;
+let grammarSessionOpen=0,grammarSessionHigh=0,grammarSessionLow=100,grammarAttemptSaved=false;
+function resetGrammarAttempt(){
+ grammarQuestionIndex=0;grammarCorrect=0;grammarAnswered=false;grammarAttemptSaved=false;
+ grammarSessionOpen=state.quizHistory.length?state.quizHistory[state.quizHistory.length-1].close:0;
+ grammarSessionHigh=grammarSessionOpen;grammarSessionLow=grammarSessionOpen;
+}
 function renderGrammarUnit(){
  const u=grammarUnits[grammarUnitIndex];
  document.getElementById("grammarTopics").innerHTML=grammarUnits.map((x,i)=>'<button class="lab-topic '+(i===grammarUnitIndex?'active':'')+'" onclick="selectGrammarUnit('+i+')">'+x.title+'</button>').join("");
- document.getElementById("grammarLesson").innerHTML='<h3>'+u.title+'</h3><p>'+u.body+'</p><div class="grammar-box"><h4>آموزش عمیق قدم‌به‌قدم</h4><p>'+u.deep+'</p><h4>فرمول و ساختار</h4><p>'+u.structure+'</p><h4>مقایسه با زبان فارسی</h4><p>'+u.compare+'</p><h4>اشتباهات رایج فارسی‌زبان‌ها</h4><p>'+u.mistakes+'</p></div>'+u.examples.map(x=>'<div class="lab-example"><b dir="ltr">'+x[0]+'</b> '+audioButton(x[0])+'<br>'+x[1]+'</div>').join("")+'<p class="tag">نکته آموزشی: '+u.tip+'</p><p class="lab-note">این مبحث '+fa(u.qs.length)+' پرسش تمرینی دارد.</p>';
+ document.getElementById("grammarLesson").innerHTML='<h3>'+u.title+'</h3><p>'+u.body+'</p><div class="grammar-box"><h4>آموزش عمیق قدم‌به‌قدم</h4><p>'+u.deep+'</p><h4>فرمول و ساختار</h4><p>'+u.structure+'</p><h4>مقایسه با زبان فارسی</h4><p>'+u.compare+'</p><h4>اشتباهات رایج فارسی‌زبان‌ها</h4><p>'+u.mistakes+'</p></div>'+u.examples.map(x=>'<div class="lab-example"><b dir="ltr">'+x[0]+'</b> '+audioButton(x[0])+'<br>'+x[1]+'</div>').join("")+'<p class="tag">نکته آموزشی: '+u.tip+'</p><p class="lab-note">این مبحث '+fa(u.qs.length)+' پرسش دارد. برای ثبت نتیجه، همه سؤال‌ها را یک دور پاسخ بده.</p>';
  renderGrammarQuestion();
 }
-function selectGrammarUnit(i){grammarUnitIndex=i;grammarQuestionIndex=0;grammarAnswered=false;renderGrammarUnit();document.getElementById("grammarFeedback").textContent=""}
+function selectGrammarUnit(i){
+ grammarUnitIndex=i;resetGrammarAttempt();renderGrammarUnit();
+ document.getElementById("grammarFeedback").textContent="";
+}
 function renderGrammarQuestion(){
- const q=grammarUnits[grammarUnitIndex].qs[grammarQuestionIndex%grammarUnits[grammarUnitIndex].qs.length];
- document.getElementById("grammarQuestion").innerHTML='<b>'+q[0]+'</b>'+q[1].map((a,i)=>'<button class="lab-answer" data-answer="'+i+'" '+(grammarAnswered?'disabled':'')+' onclick="answerGrammar('+i+')">'+a+'</button>').join("");
- document.getElementById("grammarScore").textContent="امتیاز: "+grammarCorrect;
+ const qs=grammarUnits[grammarUnitIndex].qs,q=qs[grammarQuestionIndex];
+ const question=document.getElementById("grammarQuestion");
+ if(!q){
+  question.innerHTML='<b>آزمون این مبحث تمام شد.</b><p>نتیجه در نمودار عملکرد ذخیره شده است. برای تلاش دوباره، دکمه زیر را بزن.</p>';
+  document.getElementById("grammarScore").textContent="نتیجه: "+fa(grammarCorrect)+" از "+fa(qs.length);
+  return;
+ }
+ question.innerHTML='<b>سؤال '+fa(grammarQuestionIndex+1)+' از '+fa(qs.length)+' · '+q[0]+'</b>'+q[1].map((a,i)=>'<button class="lab-answer" data-answer="'+i+'" '+(grammarAnswered?'disabled':'')+' onclick="answerGrammar('+i+')">'+a+'</button>').join("");
+ document.getElementById("grammarScore").textContent="امتیاز: "+fa(grammarCorrect)+" / "+fa(qs.length);
 }
 function answerGrammar(i){
- if(grammarAnswered)return;grammarAnswered=true;
- const q=grammarUnits[grammarUnitIndex].qs[grammarQuestionIndex%grammarUnits[grammarUnitIndex].qs.length];
- const ok=i===q[2];document.querySelectorAll("#grammarQuestion .lab-answer").forEach((b,j)=>{if(j===q[2])b.classList.add("answer-correct");if(j===i&&!ok)b.classList.add("answer-wrong")});const f=document.getElementById("grammarFeedback");f.className="feedback "+(ok?"correct":"incorrect");f.textContent=(ok?"آفرین، پاسخ درست است. ":"پاسخ اشتباه است؛ پاسخ صحیح: "+q[1][q[2]]+". ")+q[3];
+ if(grammarAnswered)return;
+ const qs=grammarUnits[grammarUnitIndex].qs,q=qs[grammarQuestionIndex],ok=i===q[2];
+ grammarAnswered=true;if(ok)grammarCorrect++;
+ const runningPct=Math.round(grammarCorrect/(grammarQuestionIndex+1)*100);
+ grammarSessionHigh=Math.max(grammarSessionHigh,runningPct);
+ grammarSessionLow=Math.min(grammarSessionLow,runningPct);
+ document.querySelectorAll("#grammarQuestion .lab-answer").forEach((b,j)=>{
+  b.disabled=true;if(j===q[2])b.classList.add("answer-correct");if(j===i&&!ok)b.classList.add("answer-wrong");
+ });
+ const feedback=document.getElementById("grammarFeedback");
+ feedback.className="feedback "+(ok?"correct":"incorrect");
+ feedback.textContent=(ok?"آفرین، پاسخ درست است. ":"پاسخ اشتباه است؛ پاسخ صحیح: "+q[1][q[2]]+". ")+q[3];
+ document.getElementById("grammarScore").textContent="امتیاز: "+fa(grammarCorrect)+" / "+fa(qs.length);
+ if(grammarQuestionIndex===qs.length-1){
+  const pct=Math.round(grammarCorrect/qs.length*100);
+  if(!grammarAttemptSaved){
+   state.quizScores.push(pct);state.quizScores=state.quizScores.slice(-30);
+   state.quizHistory.push({type:"grammar",label:"گرامر "+(grammarUnitIndex+1),grammarUnit:grammarUnitIndex+1,score:pct,open:grammarSessionOpen,close:pct,high:grammarSessionHigh,low:grammarSessionLow,date:todayKey});
+   state.quizHistory=state.quizHistory.slice(-50);grammarAttemptSaved=true;save();
+  }
+  feedback.textContent+=" پایان آزمون: "+fa(grammarCorrect)+" از "+fa(qs.length)+" ("+fa(pct)+"٪). نتیجه ثبت شد.";
+  const next=document.querySelector('#grammarLab button[onclick="nextGrammarQuestion()"]');
+  if(next)next.textContent="شروع دوباره این آزمون";
+ }
+}
+function nextGrammarQuestion(){
+ const qs=grammarUnits[grammarUnitIndex].qs;
+ if(grammarQuestionIndex===qs.length-1&&grammarAnswered){
+  resetGrammarAttempt();
+  const next=document.querySelector('#grammarLab button[onclick="nextGrammarQuestion()"]');
+  if(next)next.textContent="سؤال بعدی";
+ }else if(grammarQuestionIndex<qs.length-1&&grammarAnswered){
+  grammarQuestionIndex++;grammarAnswered=false;
+ }
+ document.getElementById("grammarFeedback").textContent="";
  renderGrammarQuestion();
 }
-function nextGrammarQuestion(){grammarQuestionIndex++;grammarAnswered=false;document.getElementById("grammarFeedback").textContent="";renderGrammarQuestion()}
 function searchWords(query){
  const el=document.getElementById("wordResults");if(!el)return;
  const q=(query||"").trim().toLocaleLowerCase();
