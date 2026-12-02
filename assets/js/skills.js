@@ -70,6 +70,7 @@ const alphabet=[
  ["A","آ (آا)","Apfel","سیب"],["B","بِه","Ball","توپ"],["C","تسِه","Computer","رایانه"],["D","دِه","Danke","متشکرم"],["E","اِی کشیده","Elefant","فیل"],["F","اِف","Familie","خانواده"],["G","گِه","Guten Tag","روز بخیر"],["H","ها","Haus","خانه"],["I","ای کشیده","Insel","جزیره"],["J","یوت","Ja","بله"],["K","کا","Kind","کودک"],["L","اِل","Lampe","چراغ"],["M","اِم","Mutter","مادر"],["N","اِن","Name","نام"],["O","او کشیده","Oma","مادربزرگ"],["P","پِه","Papier","کاغذ"],["Q","کو","Quelle","چشمه؛ منبع"],["R","اِر (با ر آلمانی)","Radio","رادیو"],["S","اِس","Sonne","خورشید"],["T","تِه","Tisch","میز"],["U","او کشیده","Uhr","ساعت"],["V","فاو","Vater","پدر"],["W","وِه","Wasser","آب"],["X","ایکس","Xylophon","زیلوفون"],["Y","اوپسيلون","Yoga","یوگا"],["Z","تسِت","Zeit","زمان"],["Ä","اِ کشیده","Äpfel","سیب‌ها"],["Ö","اُ کشیده با لب گرد","Öl","روغن"],["Ü","او با لب گرد","Tür","در"],["ß","اِس‌تسِت","Straße","خیابان"]
 ];
 const letterGrid=document.createElement("div");letterGrid.className="holoy-letter-grid";
+const germanLetterNames={"A":"Ah","B":"Beh","C":"Tseh","D":"Deh","E":"Eh","F":"Eff","G":"Geh","H":"Ha","I":"Ih","J":"Jott","K":"Ka","L":"Ell","M":"Em","N":"En","O":"Oh","P":"Peh","Q":"Ku","R":"Err","S":"Ess","T":"Teh","U":"Uh","V":"Fau","W":"Weh","X":"Iks","Y":"Ypsilon","Z":"Zett","Ä":"Äh","Ö":"Öh","Ü":"Üh","ß":"Eszett"};
 alphabet.forEach(([letter,letterSound,word,meaning])=>{
  const card=document.createElement("article");card.className="holoy-letter";
  const mainPart=document.createElement("div");mainPart.className="holoy-letter-main";
@@ -78,9 +79,13 @@ alphabet.forEach(([letter,letterSound,word,meaning])=>{
  const sound=document.createElement("span");sound.className="holoy-letter-sound";sound.textContent="نام حرف: "+letterSound;
  const example=document.createElement("span");example.className="holoy-letter-example";example.textContent=word+" — "+meaning;
  label.append(sound,example);mainPart.append(strong,label);
- const button=document.createElement("button");button.type="button";button.textContent="🔊";button.setAttribute("aria-label","شنیدن نام حرف "+letter+" و مثال "+word);
- button.addEventListener("click",()=>{if(typeof speak==="function")speak((letter==="ß"?"Eszett":letter==="V"?"Fau":letter==="Q"?"Ku":letter)+" wie "+word);});
- card.append(mainPart,button);letterGrid.appendChild(card);
+ const audioControls=document.createElement("div");audioControls.className="holoy-letter-audio";
+ const letterButton=document.createElement("button");letterButton.type="button";letterButton.className="holoy-audio-action";letterButton.textContent="🔊 نام حرف";letterButton.setAttribute("aria-label","شنیدن نام آلمانی حرف "+letter);
+ letterButton.addEventListener("click",()=>{if(typeof speak==="function")speak(germanLetterNames[letter]||letter);});
+ const wordButton=document.createElement("button");wordButton.type="button";wordButton.className="holoy-audio-action";wordButton.textContent="🔊 مثال";wordButton.setAttribute("aria-label","شنیدن واژه نمونه "+word);
+ wordButton.addEventListener("click",()=>{if(typeof speak==="function")speak(word);});
+ audioControls.append(letterButton,wordButton);
+ card.append(mainPart,audioControls);letterGrid.appendChild(card);
 });
 alphabetPage.appendChild(letterGrid);
 document.getElementById("playWholeAlphabet").addEventListener("click",()=>{
