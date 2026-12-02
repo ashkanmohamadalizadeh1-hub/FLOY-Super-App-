@@ -8,6 +8,7 @@ It is metadata, not a backup of learner data stored in individual browsers.
 - Repository: https://github.com/ashkanmohamadalizadeh1-hub/FLOY-Super-App-
 - Working branch: `floyd-a1-completion`
 - Snapshot branch: `backup/floy-language-lab-2026-12-02`
+- Working branch head at backup inventory: `c053274d8a664f731035d4be9ea2139069fb7010` (includes the latest dictionary and cache updates).
 - Preview service: `floyd-german-a1-preview`
   - Render service ID: `srv-dc7u476k1f9s73b9lhgg`
   - URL: https://floyd-german-a1-preview.onrender.com
@@ -16,6 +17,7 @@ It is metadata, not a backup of learner data stored in individual browsers.
   - Auto deploy: enabled on commit
   - Last verified deployment at inventory time: `dep-dc7u47ek1f9s73b9lia0`, status `live`
   - Deployed commit at inventory time: `71a1f8e04eab07675203a4794d8c85fb9d761d79` (app icon change)
+  - IMPORTANT: this live deployment is older than the current GitHub branch head above; the Render service is connected to the correct branch, but the latest code was not yet present in its latest recorded deployment when checked.
 - Main service: `floyd-german-ai`
   - Render service ID: `srv-dc7hnl67bikc73fp7n5g`
   - URL: https://floyd-german-ai.onrender.com
