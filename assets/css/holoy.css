@@ -13,3 +13,43 @@
 .report-total{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px;background:#17263d;border:1px solid var(--line);border-radius:13px;margin-bottom:14px}.report-total strong{display:block;font-size:30px;color:var(--gold);direction:ltr}.report-total small,.report-total span{color:var(--muted)}.report-status{color:var(--mint);font-weight:bold}.report-row{padding:10px 0;border-bottom:1px solid var(--line)}.report-row>div:first-child{display:flex;justify-content:space-between;gap:8px}.report-row>div:first-child span{color:var(--gold);font-weight:bold}.report-row small{color:var(--muted)}
 
 .dict-audio-tests{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.dict-audio-tests .tab{font-size:13px}
+
+
+/* Holoy: simple skill pages, vertical teaching layout */
+#holoySkillNav{position:sticky;top:0;z-index:30;display:flex;gap:7px;overflow-x:auto;padding:9px 2px;background:#0b1524ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:0 0 14px}
+#holoySkillNav .holoy-tab{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;padding:8px 13px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px}
+#holoySkillNav .holoy-tab.active{background:var(--gold);border-color:var(--gold);color:#182438;font-weight:bold}
+#holoyPages{min-height:55vh;padding-bottom:24px}
+.holoy-page{display:none;flex-direction:column;gap:13px;animation:holoyFade .18s ease}
+.holoy-page.active{display:flex}
+.holoy-page-title{margin:2px 0 0;font-size:21px;color:var(--gold)}
+.holoy-page-intro{margin:0;color:var(--muted);font-size:13px}
+.holoy-stack{display:flex;flex-direction:column;gap:12px}
+.holoy-panel{background:linear-gradient(150deg,#14243a,#101d30);border:1px solid var(--line);border-radius:17px;padding:15px}
+.holoy-panel h3{margin:0 0 7px;font-size:16px}
+.holoy-panel p{margin:5px 0}
+.holoy-letter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.holoy-letter{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
+.holoy-letter-main{display:flex;align-items:center;gap:10px;min-width:0}
+.holoy-letter-main strong{font-size:25px;line-height:1.2;color:var(--gold);min-width:28px;text-align:center}
+.holoy-letter-main span{display:block;font-size:12px;color:var(--muted)}
+.holoy-letter button,.holoy-audio-action{flex:0 0 auto;border:1px solid #4774a0;border-radius:10px;background:#1b3454;color:#fff;padding:7px 10px}
+.holoy-reading{direction:ltr;text-align:left;font-size:19px;font-weight:bold;color:var(--gold);margin:8px 0}
+.holoy-option{display:block;width:100%;text-align:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px;margin:7px 0}
+.holoy-option.correct{background:#123d30;border-color:#35c979;color:#8ff0b9}
+.holoy-option.wrong{background:#451f2a;border-color:#ff6262;color:#ffaaaa}
+.holoy-feedback{min-height:24px;color:var(--muted);font-size:12px}
+#holoyPageConversation #lessons{display:flex;flex-direction:column;gap:10px}
+#holoyPageConversation .lesson{width:100%;align-items:flex-start}
+#holoyPageConversation #lessonPanel{scroll-margin-top:70px}
+#holoyPageConversation .card,#holoyPageWriting .card{width:100%}
+#holoyPageExtras #legacyContent{display:flex;flex-direction:column;gap:12px}
+#holoyPageExtras #legacyContent>.section-head{margin:12px 0 0}
+#holoyPageExtras #legacyContent>.grid{display:flex;flex-direction:column}
+#holoyPageExtras #legacyContent .examgrid{display:flex;flex-direction:column}
+#holoyPageExtras #legacyContent .exam-module{width:100%}
+#legacyContent .bottom-nav{display:none!important}
+.holoy-bottom-note{font-size:11px;color:var(--muted);text-align:center;padding:8px 0 86px}
+@keyframes holoyFade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.holoy-letter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){#holoySkillNav .holoy-tab{padding:7px 10px;font-size:12px}.holoy-letter{padding:8px}.holoy-letter-main strong{font-size:22px}}
