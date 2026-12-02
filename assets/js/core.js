@@ -272,39 +272,44 @@ function playRemoteSpeech(text,language,sayStatus){
 }
 function speakText(text,language){
  const status=document.getElementById("speechStatus");
- const sayStatus=m=>{if(status)status.textContent=m};
- const value=String(text||"").trim();if(!value){sayStatus("متنی برای خواندن وجود ندارد.");return;}
- if(activeSpeechAudio){activeSpeechAudio.pause();activeSpeechAudio=null;}
- let remote=null,remoteFailed=false,internalStarted=false;
- // پخش آنلاین باید در همان کلیک کاربر آغاز شود؛ اجرای آن با تأخیر ممکن است توسط مرورگر مسدود شود.
+ const sayStatus=m=>{if(status)status.textContent=m;};
+ const value=String(text||"").trim();
+ if(!value){sayStatus("متنی برای خواندن وجود ندارد.");return;}
+ if(activeSpeechAudio){activeSpeechAudio.pause();activeSpeechAudio.src="";activeSpeechAudio=null;}
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ const lang=language==="fa-IR"?"fa":"de";
+ sayStatus(lang==="fa"?"در حال آماده‌سازی صدای فارسی…":"در حال آماده‌سازی صدای آلمانی…");
+ // Google Translate TTS با endpoint سبک‌تر؛ پخش مستقیماً در کلیک کاربر آغاز می‌شود.
+ let audio;
  try{
-  const lang=language==="fa-IR"?"fa":"de";
-  const url="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(value.slice(0,180));
-  remote=new Audio(url);activeSpeechAudio=remote;remote.preload="auto";
-  remote.onplaying=()=>{if(!internalStarted)sayStatus(language==="fa-IR"?"در حال پخش صدای فارسی…":"در حال پخش صدای آلمانی…");};
-  remote.onended=()=>sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
-  remote.onerror=()=>{remoteFailed=true;if(!internalStarted)sayStatus("صدای آنلاین در دسترس نبود؛ موتور صدای گوشی را بررسی می‌کنم…");};
-  const p=remote.play();if(p&&typeof p.catch==="function")p.catch(()=>{remoteFailed=true;if(!internalStarted)sayStatus("مرورگر پخش آنلاین را نپذیرفت؛ موتور صدای گوشی را امتحان می‌کنم…");});
- }catch(e){remoteFailed=true;}
+  const url="https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl="+lang+"&q="+encodeURIComponent(value.slice(0,180));
+  audio=new Audio(url);activeSpeechAudio=audio;audio.preload="none";audio.volume=1;
+  audio.onplaying=()=>sayStatus(lang==="fa"?"در حال پخش صدای فارسی":"در حال پخش صدای آلمانی");
+  audio.onended=()=>sayStatus("پخش تمام شد؛ برای تکرار دوباره روی بلندگو بزن.");
+  audio.onerror=()=>fallbackSpeech(value,language,sayStatus);
+  const playPromise=audio.play();
+  if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>fallbackSpeech(value,language,sayStatus));
+ }catch(err){fallbackSpeech(value,language,sayStatus);}
+}
+function fallbackSpeech(value,language,sayStatus){
+ if(activeSpeechAudio){activeSpeechAudio.pause();activeSpeechAudio=null;}
  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-  if(remoteFailed)sayStatus("صدای داخلی گوشی فعال نیست و صدای آنلاین هم اجرا نشد. اتصال اینترنت را بررسی کن.");
-  return;
+  sayStatus("پخش صوتی در این مرورگر در دسترس نیست. لطفاً با Chrome و اتصال اینترنت امتحان کن.");return;
  }
  try{
   const synth=window.speechSynthesis;synth.cancel();
-  const utterance=new SpeechSynthesisUtterance(value);
-  utterance.lang=language;utterance.rate=language==="de-DE"?0.88:0.9;utterance.pitch=1;utterance.volume=1;
+  const u=new SpeechSynthesisUtterance(value);u.lang=language;u.rate=language==="de-DE"?0.88:0.9;u.volume=1;
   const voices=synth.getVoices?synth.getVoices():[];
   const prefix=language.toLowerCase().split("-")[0];
-  const matching=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
-  const voice=matching.find(v=>(v.lang||"").toLowerCase()===language.toLowerCase())||matching.find(v=>/google|natural|premium|neural/i.test(v.name))||matching[0];
-  if(voice)utterance.voice=voice;
-  utterance.onstart=()=>{internalStarted=true;if(remote){remote.pause();remote.currentTime=0;}sayStatus(language==="fa-IR"?"در حال پخش تلفظ فارسی…":"در حال پخش تلفظ آلمانی…");};
-  utterance.onend=()=>{if(remote){remote.pause();remote.currentTime=0;}sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");};
-  utterance.onerror=e=>{if(!remote||remoteFailed)sayStatus("موتور صدای گوشی خطا داد ("+(e.error||"نامشخص")+"). "+(remoteFailed?"اتصال اینترنت یا دسترسی صوتی مرورگر را بررسی کن.":"صدای آنلاین در حال تلاش است."));};
-  synth.resume();synth.speak(utterance);
-  if(!voice)sayStatus("در حال استفاده از صدای پیش‌فرض گوشی…");
- }catch(e){if(remoteFailed)sayStatus("پخش صدا ناموفق بود؛ اجازه صدای مرورگر و اتصال اینترنت را بررسی کن.");}
+  const matches=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
+  const selected=matches.find(v=>(v.lang||"").toLowerCase()===language.toLowerCase())||matches[0];
+  if(selected)u.voice=selected;
+  u.onstart=()=>sayStatus(language==="fa-IR"?"صدای داخلی فارسی در حال پخش است":"صدای داخلی آلمانی در حال پخش است");
+  u.onend=()=>sayStatus("پخش تمام شد؛ برای تکرار دوباره روی بلندگو بزن.");
+  u.onerror=e=>sayStatus("صدای گوشی هم خطا داد: "+(e.error||"نامشخص")+".");
+  synth.resume();synth.speak(u);
+  if(!matches.length)sayStatus("صدای اختصاصی این زبان روی گوشی پیدا نشد؛ صدای پیش‌فرض را امتحان می‌کنم…");
+ }catch(err){sayStatus("پخش صدا انجام نشد. یک‌بار صفحه را تازه‌سازی کن و دوباره بزن.");}
 }
 function speak(t){speakText(t,"de-DE")}
 function speakFa(t){speakText(t,"fa-IR")}
