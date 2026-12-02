@@ -529,21 +529,41 @@ function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();
 function speak(t){
  const status=document.getElementById("speechStatus");
  const sayStatus=m=>{if(status)status.textContent=m};
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("این مرورگر قابلیت پخش گفتار را ندارد. لطفاً از Chrome یا مرورگر به‌روز استفاده کن.");return}
+ const textToSpeak=String(t||"").trim();
+ if(!textToSpeak){sayStatus("متن واژه برای پخش پیدا نشد.");return}
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("مرورگر این دستگاه از پخش گفتار پشتیبانی نمی‌کند. لطفاً Chrome را به‌روز کن.");return}
+ const synth=window.speechSynthesis;
  try{
-  const synth=window.speechSynthesis;
-  synth.cancel();
-  const u=new SpeechSynthesisUtterance(String(t));
-  u.lang="de-DE";u.rate=.88;u.pitch=1.02;u.volume=1;
-  const voices=synth.getVoices();
-  const germanVoices=voices.filter(v=>/^de([-_]|$)/i.test(v.lang)||/german|deutsch/i.test(v.name));
-  const german=germanVoices.find(v=>/^de-DE$/i.test(v.lang))||germanVoices.find(v=>/google|natural|premium|neural/i.test(v.name))||germanVoices[0];
+  // On Android Chrome, cancelling an idle synthesizer and speaking immediately can
+  // silently discard the utterance. Only cancel when something is actually queued.
+  if(synth.speaking||synth.pending)synth.cancel();
+  const u=new SpeechSynthesisUtterance(textToSpeak);
+  u.lang="de-DE";u.rate=.86;u.pitch=1;u.volume=1;
+  const chooseGermanVoice=()=>{
+   const voices=synth.getVoices()||[];
+   const germanVoices=voices.filter(v=>/^de([-_]|$)/i.test(v.lang)||/german|deutsch/i.test(v.name));
+   return germanVoices.find(v=>/^de[-_]DE$/i.test(v.lang))||germanVoices.find(v=>/google|natural|premium|neural/i.test(v.name))||germanVoices[0]||null;
+  };
+  const german=chooseGermanVoice();
   if(german)u.voice=german;
-  u.onstart=()=>sayStatus("در حال پخش تلفظ آلمانی…");
+  let started=false;
+  u.onstart=()=>{started=true;sayStatus("در حال پخش تلفظ آلمانی…")};
   u.onend=()=>sayStatus("پخش تلفظ تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
-  u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). صدای گوشی، اینترنت و مجوزهای مرورگر را بررسی کن و دوباره بزن.");
-  synth.resume();synth.speak(u);
-  sayStatus(german?"صدای آلمانی انتخاب شد: "+german.name:"صدای پیش‌فرض آلمانی مرورگر در حال استفاده است. برای کیفیت بهتر، صدای German (Germany) را در تنظیمات گفتار گوشی نصب کن.");
+  u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای موتور گفتار")+"). موتور تبدیل متن به گفتار گوشی را بررسی کن.");
+  // Speak in the same click flow first; resume afterwards for Android devices
+  // whose speech engine starts in a paused state.
+  synth.speak(u);
+  synth.resume();
+  sayStatus(german?"در حال آماده‌سازی صدای آلمانی: "+german.name:"در حال آماده‌سازی تلفظ آلمانی…");
+  // Some Android builds expose their voices only after the first request.
+  // If the first request never starts, retry once after voices have initialized.
+  setTimeout(()=>{
+   if(!started&&!synth.speaking){
+    const refreshed=chooseGermanVoice();
+    if(refreshed)u.voice=refreshed;
+    try{synth.cancel();synth.speak(u);synth.resume()}catch(e){}
+   }
+  },900);
  }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.")}
 }
 let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
