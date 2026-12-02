@@ -53,3 +53,11 @@
 @keyframes holoyFade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(min-width:700px){.holoy-letter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){#holoySkillNav .holoy-tab{padding:7px 10px;font-size:12px}.holoy-letter{padding:8px}.holoy-letter-main strong{font-size:22px}}
+
+/* Alphabet cards: clear letter name + example, stacked for easy reading */
+.holoy-letter{align-items:center;min-height:90px}
+.holoy-letter-main{align-items:flex-start}
+.holoy-letter-details{display:flex;flex-direction:column;gap:3px;min-width:0}
+.holoy-letter-main .holoy-letter-sound{color:var(--mint);font-size:12px;font-weight:bold;line-height:1.55}
+.holoy-letter-main .holoy-letter-example{color:var(--muted);font-size:12px;line-height:1.55;direction:rtl}
+.holoy-letter button{width:38px;height:38px;padding:4px;font-size:17px}
