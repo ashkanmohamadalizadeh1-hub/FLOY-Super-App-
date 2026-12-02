@@ -19,6 +19,7 @@
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">F</div><div><b>FLOY German AI</b><small>Deutsch lernen. Schritt für Schritt.</small></div></div><span class="pill">سطح A1 · مبتدی</span></header>
 <section class="hero"><div><div class="eyebrow">DEIN DEUTSCH-START BEGINNT HIER</div><h1>آلمانی را از صفر،<br>درست و اصولی یاد بگیر.</h1><p>درس‌های کوتاه، واژگان کاربردی و تمرین روزانه؛ با توضیح فارسی و مثال آلمانی.</p><button class="btn" onclick="openLesson(0)">شروع اولین درس ←</button></div><div class="hero-art">🇩🇪</div></section>
+<section class="card panel" id="backupPanel"><div class="section-head" style="margin-top:0"><h2>پشتیبان‌گیری و بازیابی اطلاعات</h2><span class="tag">محافظت از پیشرفت</span></div><p class="small">اطلاعات یادگیری فعلاً فقط در همین مرورگر ذخیره می‌شود. هر چند وقت یک‌بار فایل پشتیبان JSON بگیر و در جای امن نگه دار.</p><div class="exam-actions"><button class="btn" type="button" onclick="exportLearningBackup()">⬇️ دریافت نسخه پشتیبان</button><button class="btn secondary" type="button" onclick="document.getElementById('backupImportFile').click()">↩️ بازیابی از فایل</button><input id="backupImportFile" type="file" accept=".json,application/json" hidden onchange="importLearningBackup(event)"></div><p class="small" id="backupStatus" role="status" aria-live="polite">پشتیبان شامل پیشرفت درس‌ها، واژگان مرورشده، روزهای فعالیت، برنامه روزانه و تاریخچه آزمون‌هاست.</p></section>
 <section class="stats"><div class="stat"><small>درس‌های تکمیل‌شده</small><strong id="doneCount">۰</strong></div><div class="stat"><small>واژگان مرورشده</small><strong id="wordCount">۰</strong></div><div class="stat"><small>روزهای یادگیری</small><strong id="daysCount">۱</strong></div><div class="stat"><small>میانگین آزمون‌ها</small><strong id="averageScore">—</strong></div></section><section class="card panel" id="scoreAnalytics"><div class="section-head" style="margin-top:0"><h2>نمودار عملکرد آزمون‌ها</h2><span class="tag">روند پیشرفت + کندل</span></div><p class="small">ستون‌ها درصد نهایی هر آزمون را نشان می‌دهند. کندل‌ها شروع، پایان و نوسان درصد پاسخ‌های درست را در طول آزمون نمایش می‌دهند.</p><div id="scoreBars" class="score-bars"><p class="muted">پس از اولین آزمون نمودار اینجا نمایش داده می‌شود.</p></div><h3 style="font-size:14px">نمودار کندلی</h3><div id="scoreCandles" class="score-candles"><p class="muted">هنوز داده‌ای ثبت نشده است.</p></div><div class="small" id="scoreSummary">هنوز آزمونی ثبت نشده است.</div></section>
 <div class="section-head"><h2>مسیر یادگیری A1</h2><span class="muted" id="progressLabel">۰٪ تکمیل</span></div><div class="progress"><span id="overallProgress"></span></div>
 <section class="card panel"><div class="section-head" style="margin-top:0"><h2>برنامه روزانه ۲۰ دقیقه‌ای</h2><span class="tag" id="dailyProgress">۰ از ۴</span></div><p class="muted" style="margin-top:0">هر روز این چهار تمرین کوتاه را انجام بده؛ وضعیتت روی همین دستگاه ذخیره می‌شود.</p><div class="daily-list" id="dailyTasks"></div><div class="progress"><span id="dailyBar"></span></div></section><div class="section-head"><h2>درس‌ها</h2><span class="tag">شروع از پایه</span></div><div class="grid" id="lessons"></div>
@@ -171,6 +172,39 @@ if(!state.started)state.started=todayKey;
 if(!state.activeDates.includes(todayKey))state.activeDates.push(todayKey);
 if(!state.daily[todayKey])state.daily[todayKey]=[false,false,false,false];
 function save(){localStorage.setItem("floydA1",JSON.stringify(state));renderStats()}
+function exportLearningBackup(){
+ try{
+  const payload={app:"FLOY German AI",schemaVersion:1,exportedAt:new Date().toISOString(),data:state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="FLOY-German-AI-backup-"+todayKey+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const status=document.getElementById("backupStatus");if(status)status.textContent="فایل پشتیبان آماده شد؛ آن را در جای امن دیگری هم نگه دار.";
+ }catch(err){const status=document.getElementById("backupStatus");if(status)status.textContent="ساخت فایل پشتیبان ناموفق بود؛ دوباره تلاش کن."}
+}
+function importLearningBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const status=document.getElementById("backupStatus");
+ const fail=msg=>{if(status)status.textContent=msg;event.target.value=""};
+ if(file.size>2097152)return fail("فایل بزرگ‌تر از حد مجاز ۲ مگابایت است.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const payload=JSON.parse(String(reader.result||""));
+   if(!payload||payload.app!=="FLOY German AI"||payload.schemaVersion!==1||!payload.data||typeof payload.data!=="object")throw new Error("format");
+   const d=payload.data;
+   if(!Array.isArray(d.done)||!Array.isArray(d.seen)||!Array.isArray(d.activeDates)||!d.daily||typeof d.daily!=="object"||!Array.isArray(d.quizScores)||!Array.isArray(d.quizHistory))throw new Error("shape");
+   if(!confirm("بازیابی اطلاعات، پیشرفت فعلی این مرورگر را جایگزین می‌کند. قبل از جایگزینی یک فایل پشتیبان از اطلاعات فعلی دانلود می‌شود. ادامه می‌دهی؟")){fail("بازیابی لغو شد؛ اطلاعات فعلی تغییری نکرد.");return}
+   exportLearningBackup();
+   localStorage.setItem("floydA1",JSON.stringify(d));
+   if(status)status.textContent="اطلاعات بازیابی شد؛ صفحه در حال بارگذاری مجدد است.";
+   setTimeout(()=>location.reload(),500);
+  }catch(err){fail("فایل پشتیبان معتبر نیست یا با نسخه FLOY German AI سازگار نیست؛ اطلاعات فعلی حفظ شد.")}
+ };
+ reader.onerror=()=>fail("خواندن فایل ممکن نشد؛ دوباره امتحان کن.");
+ reader.readAsText(file);
+}
+
 function fa(n){return new Intl.NumberFormat("fa-IR").format(n)}
 
 const lessonTests=[
