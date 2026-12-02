@@ -241,7 +241,31 @@ function answerLessonQuestion(j){
 }
 function advanceLessonQuestion(){activeLessonQuestion++;showLessonQuestion()}
 
-function renderStats(){document.getElementById("doneCount").textContent=fa(state.done.length);document.getElementById("wordCount").textContent=fa(state.seen.length);document.getElementById("daysCount").textContent=fa(state.activeDates.length);let avg=state.quizScores.length?Math.round(state.quizScores.reduce((a,b)=>a+b,0)/state.quizScores.length):null;document.getElementById("averageScore").textContent=avg===null?"—":fa(avg)+"٪";let p=Math.round(state.done.length/lessons.length*100);document.getElementById("progressLabel").textContent=fa(p)+"٪ تکمیل";document.getElementById("overallProgress").style.width=p+"%";renderDailyPlan()}
+function renderScoreChart(){
+ const history=state.quizHistory||[];
+ const bars=document.getElementById("scoreBars"),candles=document.getElementById("scoreCandles"),summary=document.getElementById("scoreSummary");
+ if(!bars||!candles||!summary)return;
+ if(!history.length){bars.innerHTML='<p class="muted">پس از اولین آزمون نمودار اینجا نمایش داده می‌شود.</p>';candles.innerHTML='<p class="muted">هنوز داده‌ای ثبت نشده است.</p>';summary.textContent="هنوز آزمونی ثبت نشده است.";return}
+ const recent=history.slice(-12);
+ const avg=Math.round(history.reduce((a,x)=>a+x.score,0)/history.length);
+ const last=history[history.length-1],best=Math.max(...recent.map(x=>x.score));
+ bars.innerHTML=recent.map((x,j)=>'<div class="score-bar-item" title="درس '+x.lesson+' · '+x.score+'٪"><b>'+fa(x.score)+'٪</b><div class="score-bar-fill" style="height:'+Math.max(3,x.score)+'%"></div><small>'+fa(j+1)+'</small></div>').join("");
+ const W=Math.max(320,recent.length*48+48),H=190,top=18,bottom=145;
+ const scale=v=>bottom-(v/100)*(bottom-top),step=(W-44)/recent.length;
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار کندلی نمره آزمون‌ها">';
+ [0,25,50,75,100].forEach(v=>{const y=scale(v);svg+='<line x1="30" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="#31445e" stroke-dasharray="3 4"/><text x="25" y="'+(y+4)+'" fill="#a9bad1" font-size="9" text-anchor="end">'+v+'</text>'});
+ recent.forEach((x,j)=>{
+  const cx=38+step*j+step/2,yo=scale(x.open),yc=scale(x.close),yh=scale(x.high),yl=scale(x.low);
+  const up=x.close>=x.open,color=up?"#55d6a0":"#ff7777",bodyY=Math.min(yo,yc),bodyH=Math.max(3,Math.abs(yc-yo));
+  svg+='<line x1="'+cx+'" y1="'+yh+'" x2="'+cx+'" y2="'+yl+'" stroke="'+color+'" stroke-width="2"/>';
+  svg+='<rect x="'+(cx-8)+'" y="'+bodyY+'" width="16" height="'+bodyH+'" rx="2" fill="'+color+'" opacity=".9"><title>آزمون '+(j+1)+': شروع '+x.open+'، پایان '+x.close+'، بیشینه '+x.high+'، کمینه '+x.low+'</title></rect>';
+  svg+='<text x="'+cx+'" y="165" fill="#a9bad1" font-size="9" text-anchor="middle">'+fa(j+1)+'</text>';
+ });
+ svg+='</svg>';
+ candles.innerHTML='<div class="score-legend"><span><i class="score-dot" style="background:#55d6a0"></i>نتیجه بهتر یا برابر با آزمون قبل</span><span><i class="score-dot" style="background:#ff7777"></i>نتیجه پایین‌تر از آزمون قبل</span></div>'+svg;
+ summary.textContent='تعداد آزمون‌ها: '+fa(history.length)+' · میانگین: '+fa(avg)+'٪ · آخرین نتیجه: '+fa(last.score)+'٪ · بهترین نتیجه در ۱۲ آزمون اخیر: '+fa(best)+'٪';
+}
+function renderStats(){document.getElementById("doneCount").textContent=fa(state.done.length);document.getElementById("wordCount").textContent=fa(state.seen.length);document.getElementById("daysCount").textContent=fa(state.activeDates.length);let avg=state.quizScores.length?Math.round(state.quizScores.reduce((a,b)=>a+b,0)/state.quizScores.length):null;document.getElementById("averageScore").textContent=avg===null?"—":fa(avg)+"٪";let p=Math.round(state.done.length/lessons.length*100);document.getElementById("progressLabel").textContent=fa(p)+"٪ تکمیل";document.getElementById("overallProgress").style.width=p+"%";renderDailyPlan();renderScoreChart()}
 const dailyLabels=["مرور ۵ واژه آلمانی","مطالعه یک درس یا گرامر","انجام یک آزمون کوتاه","بلندخوانی و تمرین تلفظ"];
 function renderDailyPlan(){let tasks=state.daily[todayKey]||[false,false,false,false];let host=document.getElementById("dailyTasks");if(!host)return;host.innerHTML=dailyLabels.map((t,i)=>"<button class='daily-task "+(tasks[i]?"done":"")+"' onclick='toggleDailyTask("+i+")'><span class='tick'>"+(tasks[i]?"✓":"")+"</span><span>"+t+"</span></button>").join("");let n=tasks.filter(Boolean).length;document.getElementById("dailyProgress").textContent=fa(n)+" از ۴";document.getElementById("dailyBar").style.width=(n/4*100)+"%" }
 function toggleDailyTask(i){state.daily[todayKey]=state.daily[todayKey]||[false,false,false,false];state.daily[todayKey][i]=!state.daily[todayKey][i];save()}
