@@ -629,6 +629,7 @@ grammarUnits.push({
   ["کدام ترتیب برای جمله خبری اصلی درست است؟",["فاعل + فعل صرف‌شده + ادامه","فاعل + ادامه + فعل صرف‌شده","فعل مصدر + فاعل + ادامه"],0,"در جمله خبری ساده، الگوی پایه فاعل + فعل صرف‌شده + ادامه است؛ اگر بخش دیگری اول بیاید، فعل همچنان جایگاه دوم را حفظ می‌کند."]
  ]
 });
+grammarUnits.unshift(grammarUnits.pop());
 
 
 let grammarUnitIndex=0,grammarQuestionIndex=0,grammarCorrect=0,grammarAnswered=false;
