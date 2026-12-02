@@ -73,3 +73,35 @@
 #holoyPageAlphabet .holoy-letter{display:flex!important;min-height:90px;visibility:visible!important}
 .holoy-alphabet-count{margin:0;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#17263d;color:var(--mint);font-size:13px}
 @media(min-width:700px){#holoyPageAlphabet .holoy-letter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Holoy v25: airy German-inspired light blue and white theme. */
+:root{--bg:#edf6ff;--panel:#ffffff;--panel2:#e5f1ff;--line:#c8def3;--text:#18324d;--muted:#607d99;--gold:#2869a8;--mint:#238a83;--blue:#397fbd;--red:#c64f58}
+body{background:radial-gradient(circle at 85% 0%,#d5eaff 0,transparent 38%),linear-gradient(180deg,#f7fbff 0%,#eaf4ff 100%);color:var(--text)}
+.top{background:rgba(255,255,255,.62);border:1px solid #d5e6f6;border-radius:18px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 26px #315d8510}
+.logo{background:linear-gradient(135deg,#d9edff,#8fc4f2);color:#174a78}
+.brand small{color:#64809b}.brand .owner{color:#829bb3}
+.pill,.tag{background:#e5f1fc;border-color:#c8def3;color:#2869a8}
+.hero{background:linear-gradient(120deg,#e1f1ff 0%,#f8fcff 58%,#d5eaff 100%);border:1px solid #bcd8f1;box-shadow:0 14px 36px #326b9b14}
+.hero h1{color:#173d63}.hero p{color:#567590}.eyebrow{color:#2869a8}
+.hero-art{position:relative;min-height:145px;border-radius:22px;overflow:hidden;isolation:isolate;background:linear-gradient(145deg,#d9edff,#b9dbf7);box-shadow:inset 0 0 35px #ffffff90}
+.hero-art:before{content:"";position:absolute;inset:-18px;background:linear-gradient(to bottom,#161b24 0 33.33%,#d63b43 33.33% 66.66%,#f2c94c 66.66% 100%);filter:blur(15px);opacity:.48;transform:scale(1.12);z-index:-1}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff70,transparent 48%,#c6e4ff55);backdrop-filter:blur(2px)}
+.card,.stat{background:rgba(255,255,255,.9);border-color:#d0e2f2;box-shadow:0 7px 22px #315d8509}
+.stat strong{color:#2869a8}
+.btn{background:#2f78b7;color:#fff}.btn.secondary{background:#e4f1fc;color:#245b8b;border-color:#bfd8ef}
+.progress{background:#d9e8f6}.progress span{background:#4b9bcf}
+.tabs .tab,.tab,.quiz-option,.lab-answer,.lab-topic,.daily-task,.exam-module,.grammar-box,.lab-example,.lab-question,.field,.lab-search,.dict-forms>div,.report-total,.holoy-panel,.holoy-letter{background:#f8fbff;color:var(--text);border-color:#d0e2f2}
+.tab.active,.lab-topic.active{background:#2f78b7;color:#fff;border-color:#2f78b7}
+.word,.dict-head strong,.holoy-letter-main strong,.holoy-page-title{color:#2869a8}
+.grammar-box h4,.exam-module b,.dict-forms b{color:#2869a8}
+.bottom-nav{background:#f8fcffed;border-top-color:#c8def3}
+.bottom-nav button{background:#e6f2fd;color:#245b8b;border-color:#bdd7ee}
+#holoySkillNav{background:#f4f9ffed;border-bottom-color:#c8def3}
+#holoySkillNav .holoy-tab{background:#fff;color:#54728e;border-color:#c8def3}
+#holoySkillNav .holoy-tab.active{background:#2f78b7;color:#fff;border-color:#2f78b7}
+.holoy-panel{background:linear-gradient(150deg,#fff,#edf6ff)}
+.holoy-letter button,.holoy-audio-action,.audio-btn{background:#e2f1ff;color:#245b8b;border-color:#a9cbea}
+.holoy-alphabet-count{background:#e8f4ff;color:#2869a8;border-color:#c8def3}
+.footer,.small,.muted{color:#69839c}
+.answer-correct{background:#e1f6ee!important;color:#176b51!important}.answer-wrong{background:#fff0f0!important;color:#a93e47!important}
