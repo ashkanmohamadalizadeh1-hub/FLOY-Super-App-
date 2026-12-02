@@ -602,6 +602,35 @@ const grammarExtraQuestions = [[["در جمله Heute spiele ich Fußball فعل
 ];
 grammarUnits.forEach((u,i)=>{u.qs=u.qs.concat(grammarExtraQuestions[i]);Object.assign(u,grammarDeep[i]);});
 
+grammarUnits.push({
+ title:"جمله‌سازی از صفر تا جمله کامل (Satzbau)",
+ sub:"از واژه‌های جدا تا جمله درست",
+ body:"در این درس یاد می‌گیری چطور با چند واژه ساده یک جمله آلمانی بسازی؛ اول فاعل را پیدا می‌کنیم، بعد فعل را متناسب با فاعل صرف می‌کنیم و سپس اطلاعات دیگر را در جای درست می‌گذاریم.",
+ deep:"۱) اول مشخص کن چه کسی یا چه چیزی کار را انجام می‌دهد: ich، du، er/sie، wir یا یک اسم مثل Ali. این بخش فاعل (Subjekt) است.<br>۲) فعل را پیدا کن و با فاعل هماهنگ صرف کن: lernen → ich lerne، du lernst، er lernt. در جمله خبری ساده، فعل صرف‌شده جایگاه دوم (V2) را می‌گیرد.<br>۳) بقیه اطلاعات را اضافه کن: چه چیزی؟ کجا؟ چه زمانی؟ مثال: Ich lerne heute Deutsch zu Hause. یعنی من امروز در خانه آلمانی یاد می‌گیرم.<br>۴) اگر جمله را با زمان شروع کردی، فعل همچنان دوم می‌ماند و فاعل بعد از آن می‌آید: Heute lerne ich Deutsch. نه: Heute ich lerne Deutsch.<br>۵) جمله را با صدای بلند بخوان و بررسی کن: فاعل دارم؟ فعل صرف شده؟ فعل در جایگاه درست است؟",
+ structure:"الگوی پایه: فاعل + فعل صرف‌شده + بقیه جمله.<br>Ich + lerne + Deutsch. = من آلمانی یاد می‌گیرم.<br>با زمان در ابتدا: زمان + فعل صرف‌شده + فاعل + ادامه جمله.<br>Heute + lerne + ich + Deutsch. = امروز آلمانی یاد می‌گیرم.<br>با فعل مُدال: فاعل + فعل مُدال صرف‌شده + ادامه + مصدر در پایان: Ich kann Deutsch sprechen.",
+ compare:"در فارسی معمولاً می‌گوییم «من امروز آلمانی یاد می‌گیرم» و ترتیب فاعل، زمان و فعل می‌تواند با آلمانی فرق کند. آلمانی در جمله خبری اصلی قانون مهم V2 دارد: فعل صرف‌شده در جایگاه دوم است. اگر «امروز» را اول بیاوری، باید بگویی Heute lerne ich ...؛ فاعل بعد از فعل می‌آید.",
+ mistakes:"❌ Heute ich lerne Deutsch. → ✅ Heute lerne ich Deutsch. چون فعل باید دوم باشد.<br>❌ Ich lernen Deutsch. → ✅ Ich lerne Deutsch. چون فعل باید با ich صرف شود.<br>❌ Ich Deutsch lerne. → ✅ Ich lerne Deutsch. در جمله خبری اصلی فعل صرف‌شده جایگاه دوم دارد.<br>❌ Ich kann spreche Deutsch. → ✅ Ich kann Deutsch sprechen. بعد از فعل مُدال، فعل اصلی به صورت مصدر در پایان می‌آید.",
+ tip:"هر بار فقط یک جزء به جمله اضافه کن: Ich lerne. → Ich lerne Deutsch. → Ich lerne heute Deutsch. → Heute lerne ich Deutsch. این روش کمک می‌کند ترتیب جمله را مرحله‌به‌مرحله یاد بگیری.",
+ examples:[
+  ["Ich lerne.","من یاد می‌گیرم."],
+  ["Ich lerne Deutsch.","من آلمانی یاد می‌گیرم."],
+  ["Ich lerne heute Deutsch.","من امروز آلمانی یاد می‌گیرم."],
+  ["Heute lerne ich Deutsch.","امروز آلمانی یاد می‌گیرم."],
+  ["Ali arbeitet in Berlin.","علی در برلین کار می‌کند."],
+  ["Am Abend trinke ich Tee.","عصرها چای می‌نوشم."],
+  ["Wir spielen am Samstag Fußball.","ما شنبه فوتبال بازی می‌کنیم."],
+  ["Ich kann gut schwimmen.","من می‌توانم خوب شنا کنم."]
+ ],
+ qs:[
+  ["برای ساختن جمله «من آلمانی یاد می‌گیرم»، کدام درست است؟",["Ich lerne Deutsch.","Ich lernen Deutsch.","Ich Deutsch lerne."],0,"فاعل ich است؛ فعل lernen برای ich به lerne تبدیل می‌شود و در جایگاه دوم قرار می‌گیرد."],
+  ["کدام جمله با Heute درست ساخته شده است؟",["Heute ich lerne Deutsch.","Heute lerne ich Deutsch.","Heute Deutsch lerne ich."],1,"وقتی Heute را اول می‌آوریم، فعل lerne در جایگاه دوم و فاعل ich پس از آن می‌آید."],
+  ["جای خالی را کامل کن: Du ___ in Berlin.",["wohne","wohnst","wohnt"],1,"برای du، فعل wohnen به wohnst صرف می‌شود: Du wohnst in Berlin."],
+  ["کدام جمله می‌گوید «من می‌توانم آلمانی صحبت کنم»؟",["Ich kann Deutsch sprechen.","Ich kann Deutsch spreche.","Ich Deutsch kann sprechen."],0,"فعل مُدال kann صرف شده و فعل اصلی sprechen به صورت مصدر در انتهای جمله آمده است."],
+  ["کدام ترتیب برای جمله خبری اصلی درست است؟",["فاعل + فعل صرف‌شده + ادامه","فاعل + ادامه + فعل صرف‌شده","فعل مصدر + فاعل + ادامه"],0,"در جمله خبری ساده، الگوی پایه فاعل + فعل صرف‌شده + ادامه است؛ اگر بخش دیگری اول بیاید، فعل همچنان جایگاه دوم را حفظ می‌کند."]
+ ]
+});
+
+
 let grammarUnitIndex=0,grammarQuestionIndex=0,grammarCorrect=0,grammarAnswered=false;
 let grammarSessionOpen=0,grammarSessionHigh=0,grammarSessionLow=100,grammarAttemptSaved=false;
 function resetGrammarAttempt(){
