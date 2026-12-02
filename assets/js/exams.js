@@ -30,13 +30,13 @@ function examFeedback(type,n){
   state.quizHistory=state.quizHistory.slice(-50);state.examRunSaved=true;
   el.textContent+=" آزمون کامل شد؛ نتیجه "+fa(count)+" از "+fa(holoyExamKeys.length)+" ثبت شد.";
  }
- save();renderExamProgress();
+ save();renderExamProgress();renderGoetheReport();
 }
 function resetGoetheExam(){
  state.examAnswers={};state.examRunSaved=false;save();
  document.querySelectorAll("#examSection .quiz-option").forEach(b=>{b.disabled=false;b.classList.remove("answer-correct","answer-wrong")});
  document.querySelectorAll("#examSection .feedback").forEach(e=>{e.textContent="";e.className="feedback"});
- renderExamProgress();
+ renderExamProgress();renderGoetheReport();
 }
 function checkExamWriting(which){
  const id=which===1?"examWriting":"examWriting2",out=document.getElementById("examWritingFeedback"+which);
