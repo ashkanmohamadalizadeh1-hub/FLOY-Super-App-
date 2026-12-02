@@ -13,7 +13,7 @@
 @media(max-width:700px){.wrap{padding:14px}.hero{grid-template-columns:1fr;padding:21px}.hero-art{display:none}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.grid{grid-template-columns:1fr}.top{padding-bottom:15px}}
 
 /* FLOY v3 learning lab */
-.lab-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab-topic{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px}.lab-topic.active{background:var(--gold);color:#182438;font-weight:bold}.lab-example{background:#0d192b;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.lab-example b{color:var(--gold)}.lab-question{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:12px}.lab-answer{display:block;width:100%;text-align:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}.lab-answer:disabled{opacity:.8}.lab-search{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.lab-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lab-result strong{direction:ltr;unicode-bidi:plaintext}.lab-note{color:var(--muted);font-size:13px}
+.lab-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab-topic{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px}.lab-topic.active{background:var(--gold);color:#182438;font-weight:bold}.lab-example{background:#0d192b;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.lab-example b{color:var(--gold)}.lab-question{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:12px}.lab-answer{display:block;width:100%;text-align:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}.lab-answer:disabled{opacity:.8}.lab-search{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.lab-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lab-result strong{direction:ltr;unicode-bidi:plaintext}.lab-note{color:var(--muted);font-size:13px}.audio-btn{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;margin:3px 5px;border:1px solid #4774a0;border-radius:10px;background:linear-gradient(135deg,#294b70,#1b3454);color:#eaf4ff;font-size:16px;box-shadow:0 2px 8px #0003;vertical-align:middle}.audio-btn:active{transform:scale(.96)}.sentence-line{display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">F</div><div><b>FLOY German AI</b><small>Deutsch lernen. Schritt für Schritt.</small></div></div><span class="pill">سطح A1 · مبتدی</span></header>
@@ -235,7 +235,9 @@ const grammarNotes=[
 '<h4>مسیر و دستور مؤدبانه</h4><p dir="ltr">Gehen Sie geradeaus. Nehmen Sie den Bus.</p><p>در دستور مؤدبانه از شکل فعل با Sie استفاده می‌شود. links یعنی چپ، rechts یعنی راست و geradeaus یعنی مستقیم.</p>',
 '<h4>هوا و علاقه‌ها</h4><p dir="ltr">Heute ist es kalt. Ich spiele gern Fußball.</p><p>gern علاقه به انجام کار را نشان می‌دهد و معمولاً پس از فعل می‌آید. kalt یعنی سرد و warm یعنی گرم.</p>'
 ];
-function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>گرامر با توضیح فارسی</h3><div class="grammar-box">'+grammarNotes[i]+'</div><h3>جمله‌های کاربردی</h3>'+l.examples.map(e=>'<p><b dir="ltr">'+e[0]+'</b><br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function audioButton(t){return '<button type="button" class="audio-btn" data-audio="'+String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" onclick="speak(this.dataset.audio)" aria-label="شنیدن جمله">🔊</button>'}
+function addAudioToGrammar(html){return html.replace(/<p\s+dir="ltr">([^<]+)<\/p>/gi,(m,t)=>'<p dir="ltr">'+t+' '+audioButton(t)+'</p>')}
+function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>گرامر با توضیح فارسی</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
 function speak(t){
  const status=document.getElementById("speechStatus");
@@ -245,15 +247,16 @@ function speak(t){
   const synth=window.speechSynthesis;
   synth.cancel();
   const u=new SpeechSynthesisUtterance(String(t));
-  u.lang="de-DE";u.rate=.82;u.pitch=1;u.volume=1;
+  u.lang="de-DE";u.rate=.88;u.pitch=1.02;u.volume=1;
   const voices=synth.getVoices();
-  const german=voices.find(v=>/^de([-_]|$)/i.test(v.lang))||voices.find(v=>/german|deutsch/i.test(v.name));
+  const germanVoices=voices.filter(v=>/^de([-_]|$)/i.test(v.lang)||/german|deutsch/i.test(v.name));
+  const german=germanVoices.find(v=>/^de-DE$/i.test(v.lang))||germanVoices.find(v=>/google|natural|premium|neural/i.test(v.name))||germanVoices[0];
   if(german)u.voice=german;
   u.onstart=()=>sayStatus("در حال پخش تلفظ آلمانی…");
   u.onend=()=>sayStatus("پخش تلفظ تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
   u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). صدای گوشی، اینترنت و مجوزهای مرورگر را بررسی کن و دوباره بزن.");
   synth.resume();synth.speak(u);
-  sayStatus(german?"در حال آماده‌سازی صدای آلمانی…":"در حال آماده‌سازی تلفظ آلمانی؛ اگر صدا پخش نشد، یک بار دیگر بزن.");
+  sayStatus(german?"صدای آلمانی انتخاب شد: "+german.name:"صدای پیش‌فرض آلمانی مرورگر در حال استفاده است. برای کیفیت بهتر، صدای German (Germany) را در تنظیمات گفتار گوشی نصب کن.");
  }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.")}
 }
 let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
@@ -295,7 +298,7 @@ let grammarUnitIndex=0,grammarQuestionIndex=0,grammarCorrect=0,grammarAnswered=f
 function renderGrammarUnit(){
  const u=grammarUnits[grammarUnitIndex];
  document.getElementById("grammarTopics").innerHTML=grammarUnits.map((x,i)=>'<button class="lab-topic '+(i===grammarUnitIndex?'active':'')+'" onclick="selectGrammarUnit('+i+')">'+x.title+'</button>').join("");
- document.getElementById("grammarLesson").innerHTML='<h3>'+u.title+'</h3><p>'+u.body+'</p><div class="grammar-box"><h4>آموزش عمیق قدم‌به‌قدم</h4><p>'+u.deep+'</p><h4>فرمول و ساختار</h4><p>'+u.structure+'</p><h4>مقایسه با زبان فارسی</h4><p>'+u.compare+'</p><h4>اشتباهات رایج فارسی‌زبان‌ها</h4><p>'+u.mistakes+'</p></div>'+u.examples.map(x=>'<div class="lab-example"><b dir="ltr">'+x[0]+'</b><br>'+x[1]+'</div>').join("")+'<p class="tag">نکته آموزشی: '+u.tip+'</p><p class="lab-note">این مبحث '+fa(u.qs.length)+' پرسش تمرینی دارد.</p>';
+ document.getElementById("grammarLesson").innerHTML='<h3>'+u.title+'</h3><p>'+u.body+'</p><div class="grammar-box"><h4>آموزش عمیق قدم‌به‌قدم</h4><p>'+u.deep+'</p><h4>فرمول و ساختار</h4><p>'+u.structure+'</p><h4>مقایسه با زبان فارسی</h4><p>'+u.compare+'</p><h4>اشتباهات رایج فارسی‌زبان‌ها</h4><p>'+u.mistakes+'</p></div>'+u.examples.map(x=>'<div class="lab-example"><b dir="ltr">'+x[0]+'</b> '+audioButton(x[0])+'<br>'+x[1]+'</div>').join("")+'<p class="tag">نکته آموزشی: '+u.tip+'</p><p class="lab-note">این مبحث '+fa(u.qs.length)+' پرسش تمرینی دارد.</p>';
  renderGrammarQuestion();
 }
 function selectGrammarUnit(i){grammarUnitIndex=i;grammarQuestionIndex=0;grammarAnswered=false;renderGrammarUnit();document.getElementById("grammarFeedback").textContent=""}
