@@ -257,41 +257,47 @@ function audioButton(t){return '<button type="button" class="audio-btn" data-aud
 function addAudioToGrammar(html){return html.replace(/<p\s+dir="ltr">([^<]+)<\/p>/gi,(m,t)=>'<p dir="ltr">'+t+' '+audioButton(t)+'</p>')}
 function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>آموزش گرامر و جمله‌سازی از پایه</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌ها و مکالمه‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
+let activeSpeechAudio=null;
+function playRemoteSpeech(text,language,sayStatus){
+ try{
+  if(activeSpeechAudio){activeSpeechAudio.pause();activeSpeechAudio=null;}
+  const lang=language==="fa-IR"?"fa":"de";
+  const url="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(String(text||"").slice(0,180));
+  const audio=new Audio(url);activeSpeechAudio=audio;audio.preload="auto";
+  audio.onplaying=()=>sayStatus(language==="fa-IR"?"در حال پخش صدای فارسی…":"در حال پخش صدای آلمانی…");
+  audio.onended=()=>sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
+  audio.onerror=()=>sayStatus("پخش آنلاین هم در دسترس نبود. اتصال اینترنت و موتور تبدیل متن به گفتار گوشی را بررسی کن.");
+  const p=audio.play();if(p&&typeof p.catch==="function")p.catch(()=>sayStatus("مرورگر اجازه پخش صدا را نداد؛ یک‌بار دیگر روی بلندگو بزن یا تنظیمات صدا را بررسی کن."));
+ }catch(e){sayStatus("پخش صدا ناموفق بود؛ مرورگر یا اتصال اینترنت را بررسی کن.");}
+}
 function speakText(text,language){
  const status=document.getElementById("speechStatus");
  const sayStatus=m=>{if(status)status.textContent=m};
+ const value=String(text||"").trim();if(!value){sayStatus("متنی برای خواندن وجود ندارد.");return;}
+ if(activeSpeechAudio){activeSpeechAudio.pause();activeSpeechAudio=null;}
  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-  sayStatus("این مرورگر قابلیت گفتار ندارد؛ صفحه را در Chrome به‌روز باز کن.");return;
+  sayStatus("صدای داخلی مرورگر فعال نیست؛ در حال امتحان صدای آنلاین…");playRemoteSpeech(value,language,sayStatus);return;
  }
  try{
   const synth=window.speechSynthesis;
   synth.cancel();
-  const utterance=new SpeechSynthesisUtterance(String(text||""));
-  utterance.lang=language;
-  utterance.rate=language==="de-DE" ? 0.88 : 0.9;
-  utterance.pitch=1;
-  utterance.volume=1;
-  const chooseVoice=()=>{
-   const voices=synth.getVoices()||[];
-   const prefix=language.toLowerCase().split("-")[0];
-   const matching=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
-   const exact=matching.find(v=>(v.lang||"").toLowerCase()===language.toLowerCase());
-   const natural=matching.find(v=>/google|natural|premium|neural/i.test(v.name));
-   const voice=exact||natural||matching[0];
-   if(voice)utterance.voice=voice;
-   utterance.onstart=()=>sayStatus(language==="de-DE"?"در حال پخش تلفظ آلمانی…":"در حال پخش معنی فارسی…");
-   utterance.onend=()=>sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
-   utterance.onerror=e=>{
-    const hint=language==="fa-IR"?"اگر صدای فارسی نصب نیست، گفتار فارسی را در تنظیمات تبدیل متن به گفتار گوشی نصب کن.":"صدای German (Germany) را در تنظیمات تبدیل متن به گفتار گوشی نصب یا فعال کن.";
-    sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). "+hint);
-   };
-   synth.resume();
-   synth.speak(utterance);
-   if(!voice)sayStatus(language==="fa-IR"?"صدای فارسی در گوشی پیدا نشد؛ ممکن است لازم باشد موتور گفتار فارسی نصب شود.":"صدای آلمانی اختصاصی پیدا نشد؛ صدای پیش‌فرض مرورگر امتحان می‌شود.");
-  };
-  synth.getVoices();
-  setTimeout(chooseVoice,180);
- }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.");}
+  const utterance=new SpeechSynthesisUtterance(value);
+  utterance.lang=language;utterance.rate=language==="de-DE"?0.88:0.9;utterance.pitch=1;utterance.volume=1;
+  let started=false,finished=false;
+  const fallback=()=>{if(!started&&!finished){finished=true;sayStatus("صدای داخلی گوشی پاسخ نداد؛ در حال امتحان صدای آنلاین…");playRemoteSpeech(value,language,sayStatus);}};
+  utterance.onstart=()=>{started=true;sayStatus(language==="fa-IR"?"در حال پخش تلفظ فارسی…":"در حال پخش تلفظ آلمانی…");};
+  utterance.onend=()=>{finished=true;sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");};
+  utterance.onerror=e=>{if(!started){finished=true;sayStatus("صدای داخلی خطا داد ("+(e.error||"نامشخص")+ ")؛ صدای آنلاین را امتحان می‌کنم…");playRemoteSpeech(value,language,sayStatus);}else{sayStatus("پخش صدا متوقف شد؛ دوباره روی بلندگو بزن.");}};
+  const voices=synth.getVoices?synth.getVoices():[];
+  const prefix=language.toLowerCase().split("-")[0];
+  const matching=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
+  const voice=matching.find(v=>(v.lang||"").toLowerCase()===language.toLowerCase())||matching.find(v=>/google|natural|premium|neural/i.test(v.name))||matching[0];
+  if(voice)utterance.voice=voice;
+  synth.resume();
+  synth.speak(utterance);
+  sayStatus(voice?"درخواست پخش ارسال شد…":"صدای اختصاصی پیدا نشد؛ صدای پیش‌فرض گوشی امتحان می‌شود…");
+  window.setTimeout(fallback,2600);
+ }catch(e){sayStatus("صدای داخلی اجرا نشد؛ در حال امتحان صدای آنلاین…");playRemoteSpeech(value,language,sayStatus);}
 }
 function speak(t){speakText(t,"de-DE")}
 function speakFa(t){speakText(t,"fa-IR")}
