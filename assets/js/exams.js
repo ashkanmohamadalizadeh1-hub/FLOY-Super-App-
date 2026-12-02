@@ -72,7 +72,7 @@ function renderGoetheReport(){
  const ws=state.writingScores||{},writingDone=Object.prototype.hasOwnProperty.call(ws,1)&&Object.prototype.hasOwnProperty.call(ws,2);
  const writing=writingDone?Math.round((ws[1]+ws[2])/2):null;
  const checks=state.speakingChecks||[false,false,false,false,false];
- const speakingDone=checks.length>=5,speaking=Math.round(checks.filter(Boolean).length/5*15);
+ const speakingDone=checks.length>=5&&checks.every(Boolean),speaking=Math.round(checks.filter(Boolean).length/5*15);
  const completed=answered.length===holoyExamKeys.length&&writingDone&&speakingDone;
  const total=listening+reading+(writing===null?0:writing)+speaking;
  const rows=[["Hören · شنیدن",listening,answered.filter(k=>listenKeys.includes(k)).length,5],["Lesen · خواندن",reading,answered.filter(k=>readKeys.includes(k)).length,5],["Schreiben · نوشتن",writing,writingDone?2:Object.keys(ws).length,2],["Sprechen · گفتاری",speaking,checks.filter(Boolean).length,5]];
