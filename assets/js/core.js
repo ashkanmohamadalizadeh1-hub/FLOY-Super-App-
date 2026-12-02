@@ -262,7 +262,8 @@ let speechRequestId=0;
 function speakText(text,language){
  const requestId=++speechRequestId;
  const status=document.getElementById("speechStatus");
- const sayStatus=m=>{if(status)status.textContent=m;};
+ const alphabetStatus=document.getElementById("alphabetStatus");
+ const sayStatus=m=>{if(status)status.textContent=m;if(alphabetStatus)alphabetStatus.textContent=m;};
  const value=String(text||"").trim();
  if(!value){sayStatus("متنی برای خواندن وجود ندارد.");return;}
  if(activeSpeechAudio){try{activeSpeechAudio.pause();activeSpeechAudio.removeAttribute("src");activeSpeechAudio.load();}catch(e){}activeSpeechAudio=null;}
