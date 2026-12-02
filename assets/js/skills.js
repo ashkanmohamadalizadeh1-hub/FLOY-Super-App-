@@ -69,12 +69,12 @@ alphabet.forEach(([letter,word,meaning])=>{
  const label=document.createElement("div");label.innerHTML="<span>"+word+"</span><span>"+meaning+"</span>";
  mainPart.append(strong,label);
  const button=document.createElement("button");button.type="button";button.textContent="🔊";button.setAttribute("aria-label","شنیدن "+letter);
- button.addEventListener("click",()=>{if(typeof speak==="function")speak(letter+" wie "+word);});
+ button.addEventListener("click",()=>{if(typeof speak==="function")speak((letter==="ß"?"Eszett":letter==="V"?"Fau":letter==="Q"?"Ku":letter)+" wie "+word);});
  card.append(mainPart,button);letterGrid.appendChild(card);
 });
 alphabetPage.appendChild(letterGrid);
 document.getElementById("playWholeAlphabet").addEventListener("click",()=>{
- const names="A, Be, Ce, De, E, Eff, Ge, Ha, I, Jot, Ka, Ell, Em, En, O, Pe, Qu, Er, Ess, Te, U, Vau, We, Iks, Ypsilon, Zett. Ä, Ö, Ü, Eszett.";
+ const names="A, Be, Tse, De, E, Eff, Ge, Ha, I, Jot, Ka, Ell, Em, En, O, Pe, Ku, Er, Ess, Te, U, Fau, We, Iks, Ypsilon, Zett. Ä, Ö, Ü, Eszett.";
  if(typeof speak==="function")speak(names);
 });
 heading(pageMap.holoyPageConversation,"مکالمه (Sprechen)","درس‌ها و تمرین گفتاری را قدم‌به‌قدم انجام بده؛ هر توضیح زیر مثال خودش آمده است.");
