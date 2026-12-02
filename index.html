@@ -208,6 +208,21 @@ const lessonTests=[
 ["کدام سؤال درباره علاقه است؟",["Was machst du gern?","Wie spät ist es?","Woher kommst du?"],0,"این پرسش درباره کاری است که دوست داری انجام بدهی."]
 ]
 ];
+
+lessonTests[0].push(
+ ["کدام عبارت برای سلام‌کردن در عصر مناسب است؟",["Gute Nacht","Guten Abend","Auf Wiedersehen"],1,"Guten Abend یعنی عصر بخیر؛ Gute Nacht معمولاً هنگام رفتن به خواب یا خداحافظی شبانه است."],
+ ["در پایان یک گفت‌وگوی رسمی، کدام عبارت مناسب‌تر است؟",["Auf Wiedersehen","Tschüss","Guten Morgen"],0,"Auf Wiedersehen خداحافظی رسمی و مؤدبانه است."],
+ ["پاسخ مناسب به Danke چیست؟",["Bitte","Gute Nacht","Woher"],0,"Bitte می‌تواند معنی خواهش می‌کنم یا قابلی ندارد بدهد."],
+ ["Freut mich یعنی چه؟",["من خسته‌ام","از آشنایی خوشوقتم","من اهل اینجا هستم"],1,"Freut mich عبارت رایج برای ابراز خوشوقتی از آشنایی است."],
+ ["کدام جمله برای پرسیدن نام به شکل رسمی درست است؟",["Wie heißt du?","Wie heißen Sie?","Wie du heißen?"],1,"در خطاب رسمی از Sie و فعل heißen استفاده می‌کنیم: Wie heißen Sie?"]
+);
+lessonTests[1].push(
+ ["برای پرسیدن سن کدام سؤال درست است؟",["Wie alt bist du?","Wo alt bist du?","Wie Jahre du?"],0,"Wie alt bist du? یعنی چند سال داری؟"],
+ ["پاسخ درست به Wie alt bist du? کدام است؟",["Ich habe 31 Jahre.","Ich bin 31 Jahre alt.","Ich heiße 31."],1,"در آلمانی برای بیان سن از فعل sein استفاده می‌شود: Ich bin ... Jahre alt."],
+ ["کدام جمله شغل را بیان می‌کند؟",["Ich wohne als Techniker.","Ich arbeite als Techniker.","Ich komme Techniker."],1,"ساختار Ich arbeite als ... برای بیان شغل به معنی به‌عنوان ... کار می‌کنم است."],
+ ["جای خالی را کامل کن: Heute ___ ich Deutsch.",["lerne","ich lerne","lernen"],0,"وقتی Heute در ابتدای جمله می‌آید، فعل صرف‌شده بلافاصله بعد از آن می‌آید."],
+ ["کدام سؤال درباره زبان‌هایی است که فرد صحبت می‌کند؟",["Welche Sprachen sprichst du?","Woher sprichst du?","Wie Sprache heißt du?"],0,"Welche Sprachen sprichst du? یعنی به چه زبان‌هایی صحبت می‌کنی؟"]
+);
 let activeLessonQuiz=0,activeLessonQuestion=0,lessonQuizScore=0,lessonQuizLocked=false,lessonQuizOpenScore=0,lessonQuizHigh=0,lessonQuizLow=100;
 function renderLessonQuiz(i){activeLessonQuiz=i;activeLessonQuestion=0;lessonQuizScore=0;lessonQuizLocked=false;lessonQuizOpenScore=state.quizHistory.length?state.quizHistory[state.quizHistory.length-1].close:0;lessonQuizHigh=lessonQuizOpenScore;lessonQuizLow=lessonQuizOpenScore;showLessonQuestion()}
 function showLessonQuestion(){
