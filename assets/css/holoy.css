@@ -105,3 +105,11 @@ body{background:radial-gradient(circle at 85% 0%,#d5eaff 0,transparent 38%),line
 .holoy-alphabet-count{background:#e8f4ff;color:#2869a8;border-color:#c8def3}
 .footer,.small,.muted{color:#69839c}
 .answer-correct{background:#e1f6ee!important;color:#176b51!important}.answer-wrong{background:#fff0f0!important;color:#a93e47!important}
+
+
+/* Holoy v26: a soft, full-width German flag across the entire hero header. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#eaf4ff}
+.hero:before{content:"";position:absolute;inset:-22px;z-index:-1;background:linear-gradient(to bottom,#17191f 0 33.333%,#d63843 33.333% 66.666%,#edc34d 66.666% 100%);filter:blur(19px);opacity:.22;transform:scale(1.08)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#ffffffb8 0%,#ffffff70 48%,#e8f4ff99 100%)}
+.hero>*{position:relative;z-index:1}
+.hero-art{display:none!important}
