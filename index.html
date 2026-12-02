@@ -404,26 +404,44 @@ function audioButton(t){return '<button type="button" class="audio-btn" data-aud
 function addAudioToGrammar(html){return html.replace(/<p\s+dir="ltr">([^<]+)<\/p>/gi,(m,t)=>'<p dir="ltr">'+t+' '+audioButton(t)+'</p>')}
 function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>آموزش گرامر و جمله‌سازی از پایه</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌ها و مکالمه‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
-function speak(t){
+function speakText(text,language){
  const status=document.getElementById("speechStatus");
  const sayStatus=m=>{if(status)status.textContent=m};
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("این مرورگر قابلیت پخش گفتار را ندارد. لطفاً از Chrome یا مرورگر به‌روز استفاده کن.");return}
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+  sayStatus("این مرورگر قابلیت گفتار ندارد؛ صفحه را در Chrome به‌روز باز کن.");return;
+ }
  try{
   const synth=window.speechSynthesis;
   synth.cancel();
-  const u=new SpeechSynthesisUtterance(String(t));
-  u.lang="de-DE";u.rate=.88;u.pitch=1.02;u.volume=1;
-  const voices=synth.getVoices();
-  const germanVoices=voices.filter(v=>/^de([-_]|$)/i.test(v.lang)||/german|deutsch/i.test(v.name));
-  const german=germanVoices.find(v=>/^de-DE$/i.test(v.lang))||germanVoices.find(v=>/google|natural|premium|neural/i.test(v.name))||germanVoices[0];
-  if(german)u.voice=german;
-  u.onstart=()=>sayStatus("در حال پخش تلفظ آلمانی…");
-  u.onend=()=>sayStatus("پخش تلفظ تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
-  u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). صدای گوشی، اینترنت و مجوزهای مرورگر را بررسی کن و دوباره بزن.");
-  synth.resume();synth.speak(u);
-  sayStatus(german?"صدای آلمانی انتخاب شد: "+german.name:"صدای پیش‌فرض آلمانی مرورگر در حال استفاده است. برای کیفیت بهتر، صدای German (Germany) را در تنظیمات گفتار گوشی نصب کن.");
- }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.")}
+  const utterance=new SpeechSynthesisUtterance(String(text||""));
+  utterance.lang=language;
+  utterance.rate=language==="de-DE" ? 0.88 : 0.9;
+  utterance.pitch=1;
+  utterance.volume=1;
+  const chooseVoice=()=>{
+   const voices=synth.getVoices()||[];
+   const prefix=language.toLowerCase().split("-")[0];
+   const matching=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
+   const exact=matching.find(v=>(v.lang||"").toLowerCase()===language.toLowerCase());
+   const natural=matching.find(v=>/google|natural|premium|neural/i.test(v.name));
+   const voice=exact||natural||matching[0];
+   if(voice)utterance.voice=voice;
+   utterance.onstart=()=>sayStatus(language==="de-DE"?"در حال پخش تلفظ آلمانی…":"در حال پخش معنی فارسی…");
+   utterance.onend=()=>sayStatus("پخش تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
+   utterance.onerror=e=>{
+    const hint=language==="fa-IR"?"اگر صدای فارسی نصب نیست، گفتار فارسی را در تنظیمات تبدیل متن به گفتار گوشی نصب کن.":"صدای German (Germany) را در تنظیمات تبدیل متن به گفتار گوشی نصب یا فعال کن.";
+    sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). "+hint);
+   };
+   synth.resume();
+   synth.speak(utterance);
+   if(!voice)sayStatus(language==="fa-IR"?"صدای فارسی در گوشی پیدا نشد؛ ممکن است لازم باشد موتور گفتار فارسی نصب شود.":"صدای آلمانی اختصاصی پیدا نشد؛ صدای پیش‌فرض مرورگر امتحان می‌شود.");
+  };
+  synth.getVoices();
+  setTimeout(chooseVoice,180);
+ }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.");}
 }
+function speak(t){speakText(t,"de-DE")}
+function speakFa(t){speakText(t,"fa-IR")}
 let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
 function markWord(){let id=allWords[wi%allWords.length].de;if(!state.seen.includes(id))state.seen.push(id);save();nextWord()}
 function nextWord(){wi++;renderVocab()}
@@ -537,7 +555,7 @@ function searchWords(query){
   if(w.kind==="verb")details='<div class="dict-forms"><div><b>حال · Präsens</b><span dir="ltr">'+w.present+'</span></div><div><b>گذشته ساده · Präteritum</b><span dir="ltr">'+w.past+'</span></div><div><b>گذشته کامل · Perfekt</b><span dir="ltr">'+w.perfect+'</span></div><div><b>آینده · Futur I</b><span dir="ltr">'+w.future+'</span></div></div>';
   else if(w.kind==="noun")details='<div class="dict-forms"><div><b>حرف تعریف و جمع</b><span dir="ltr">'+w.article+' '+w.de+' → '+w.plural+'</span></div><div><b>مثال</b><span dir="ltr">'+w.example+'</span></div></div>';
   else if(w.kind==="adj")details='<div class="dict-forms"><div><b>مقایسه</b><span dir="ltr">'+w.compare+'</span></div></div>';
-  return '<article class="dict-entry"><div class="dict-head"><div><strong dir="ltr">'+w.de+'</strong><small>'+w.fa+' · '+w.type+'</small></div><div><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>'+details+'</article>';
+  return '<article class="dict-entry"><div class="dict-head"><div><strong dir="ltr">'+w.de+'</strong><small>'+w.fa+' · '+w.type+'</small></div><div><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" title="شنیدن معنی فارسی" onclick="speakFa('+JSON.stringify(w.fa).replace(/</g,'\u003c')+')">🔊 FA</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>'+details+'</article>';
  }).join(""):'<p class="muted">واژه‌ای پیدا نشد. املای دیگری را امتحان کن.</p>';
 }
 function markDictionaryWord(word){if(!state.seen.includes(word))state.seen.push(word);save();searchWords(document.getElementById("wordSearch").value)}
