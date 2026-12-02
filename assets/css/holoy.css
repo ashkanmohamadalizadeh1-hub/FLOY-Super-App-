@@ -61,3 +61,7 @@
 .holoy-letter-main .holoy-letter-sound{color:var(--mint);font-size:12px;font-weight:bold;line-height:1.55}
 .holoy-letter-main .holoy-letter-example{color:var(--muted);font-size:12px;line-height:1.55;direction:rtl}
 .holoy-letter button{width:38px;height:38px;padding:4px;font-size:17px}
+
+/* Separate audio controls for German letter names and example words. */
+.holoy-letter-audio{display:flex;flex-direction:column;gap:6px;min-width:94px}
+.holoy-letter-audio .holoy-audio-action{width:100%;font-size:12px;padding:8px 10px;white-space:nowrap}
