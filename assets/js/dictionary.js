@@ -111,9 +111,9 @@ function searchWords(query){
  const found=unique.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,60);
  el.innerHTML=found.length?found.map(w=>{
   let details="";
-  if(w.kind==="verb")details='<div class="dict-forms"><div><b>حال · Präsens</b><span dir="ltr">'+w.present+'</span></div><div><b>گذشته ساده · Präteritum</b><span dir="ltr">'+w.past+'</span></div><div><b>گذشته کامل · Perfekt</b><span dir="ltr">'+w.perfect+'</span></div><div><b>آینده · Futur I</b><span dir="ltr">'+w.future+'</span></div></div>';
-  else if(w.kind==="noun")details='<div class="dict-forms"><div><b>حرف تعریف و جمع</b><span dir="ltr">'+w.article+' '+w.de+' → '+w.plural+'</span></div><div><b>مثال</b><span dir="ltr">'+w.example+'</span></div></div>';
-  else if(w.kind==="adj")details='<div class="dict-forms"><div><b>مقایسه</b><span dir="ltr">'+w.compare+'</span></div></div>';
+  if(w.kind==="verb")details='<div class="dict-forms"><div><b>حال · Präsens</b><span dir="ltr">'+w.present+'</span>'+audioButton(w.present)+'</div><div><b>گذشته ساده · Präteritum</b><span dir="ltr">'+w.past+'</span>'+audioButton(w.past)+'</div><div><b>گذشته کامل · Perfekt</b><span dir="ltr">'+w.perfect+'</span>'+audioButton(w.perfect)+'</div><div><b>آینده · Futur I</b><span dir="ltr">'+w.future+'</span>'+audioButton(w.future)+'</div></div>';
+  else if(w.kind==="noun")details='<div class="dict-forms"><div><b>حرف تعریف و جمع</b><span dir="ltr">'+w.article+' '+w.de+' → '+w.plural+'</span>'+audioButton(w.article+' '+w.de+' '+w.plural)+'</div><div><b>مثال</b><span dir="ltr">'+w.example+'</span>'+audioButton(w.example)+'</div></div>';
+  else if(w.kind==="adj")details='<div class="dict-forms"><div><b>مقایسه</b><span dir="ltr">'+w.compare+'</span>'+audioButton(w.compare)+'</div></div>';
   return '<article class="dict-entry"><div class="dict-head"><div><strong dir="ltr">'+w.de+'</strong><small>'+w.fa+' · '+w.type+'</small></div><div><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" title="شنیدن معنی فارسی" onclick="speakFa('+JSON.stringify(w.fa).replace(/</g,'\u003c')+')">🔊 FA</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>'+details+'</article>';
  }).join(""):'<p class="muted">واژه‌ای پیدا نشد. املای دیگری را امتحان کن.</p>';
 }
