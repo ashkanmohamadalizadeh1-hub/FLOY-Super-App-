@@ -34,9 +34,15 @@ defs.forEach((d,i)=>{
  p.className="holoy-page";p.id=d[2];p.setAttribute("aria-label",d[1]);
  pages.appendChild(p);pageMap[d[2]]=p;
 });
-const insertBefore=footer||null;
-main.insertBefore(nav,insertBefore);
-main.insertBefore(pages,insertBefore);
+// Keep the learning navigation and its first page directly below the brand header.
+// This guarantees Alphabet is the first visible learning content on every fresh app open.
+if(header&&header.parentNode===main){
+ main.insertBefore(nav,header.nextSibling);
+ main.insertBefore(pages,nav.nextSibling);
+}else{
+ main.insertBefore(nav,footer||null);
+ main.insertBefore(pages,footer||null);
+}
 function heading(page,title,desc){
  const h=document.createElement("h2");h.className="holoy-page-title";h.textContent=title;page.appendChild(h);
  if(desc){const p=document.createElement("p");p.className="holoy-page-intro";p.textContent=desc;page.appendChild(p);}
@@ -50,7 +56,7 @@ function showPage(id){
  Object.values(pageMap).forEach(p=>p.classList.toggle("active",p.id===id));
  nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  try{sessionStorage.setItem("holoyActivePage",id);}catch(e){}
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,behavior:"auto"});
 }
 const alphabetPage=pageMap.holoyPageAlphabet;
 heading(alphabetPage,"قدم اول: الفبا و تلفظ آلمانی","اول صدای حروف را یاد بگیر؛ بعد وارد مکالمه و چهار مهارت اصلی شو.");
