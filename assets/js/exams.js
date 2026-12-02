@@ -33,9 +33,11 @@ function examFeedback(type,n){
  save();renderExamProgress();renderGoetheReport();
 }
 function resetGoetheExam(){
- state.examAnswers={};state.examRunSaved=false;state.goetheReportSavedFor=false;save();
+ state.examAnswers={};state.examRunSaved=false;state.goetheReportSavedFor=false;state.writingScores={};state.speakingChecks=[false,false,false,false,false];save();
  document.querySelectorAll("#examSection .quiz-option").forEach(b=>{b.disabled=false;b.classList.remove("answer-correct","answer-wrong")});
  document.querySelectorAll("#examSection .feedback").forEach(e=>{e.textContent="";e.className="feedback"});
+ document.querySelectorAll(".speaking-checklist input").forEach(b=>{b.checked=false;});
+ document.querySelectorAll("#examSection textarea").forEach(t=>{t.value="";});
  renderExamProgress();renderGoetheReport();
 }
 function checkExamWriting(which){
