@@ -33,7 +33,7 @@ function examFeedback(type,n){
  save();renderExamProgress();renderGoetheReport();
 }
 function resetGoetheExam(){
- state.examAnswers={};state.examRunSaved=false;state.goetheReportSavedFor=false;state.writingScores={};state.speakingChecks=[false,false,false,false,false];save();
+ state.examAnswers={};state.examRunSaved=false;state.goetheReportSavedFor=false;state.writingScores={};state.speakingChecks=[false,false,false,false,false];state.speakingAssessmentSubmitted=false;save();
  document.querySelectorAll("#examSection .quiz-option").forEach(b=>{b.disabled=false;b.classList.remove("answer-correct","answer-wrong")});
  document.querySelectorAll("#examSection .feedback").forEach(e=>{e.textContent="";e.className="feedback"});
  document.querySelectorAll(".speaking-checklist input").forEach(b=>{b.checked=false;});
@@ -65,6 +65,7 @@ function checkExamWriting(which){
  renderGoetheReport();
 }
 function saveSpeakingCheck(i,checked){state.speakingChecks[i]=checked;save();renderGoetheReport();}
+function completeSpeakingAssessment(){state.speakingAssessmentSubmitted=true;save();renderGoetheReport();const host=document.getElementById('goetheReport');if(host)host.scrollIntoView({behavior:'smooth',block:'center'});}
 function renderGoetheReport(){
  const host=document.getElementById("goetheReport");if(!host)return;
  const answered=holoyExamKeys.filter(k=>Object.prototype.hasOwnProperty.call(state.examAnswers,k));
@@ -74,7 +75,7 @@ function renderGoetheReport(){
  const ws=state.writingScores||{},writingDone=Object.prototype.hasOwnProperty.call(ws,1)&&Object.prototype.hasOwnProperty.call(ws,2);
  const writing=writingDone?Math.round((ws[1]+ws[2])/2):null;
  const checks=state.speakingChecks||[false,false,false,false,false];
- const speakingDone=checks.length>=5&&checks.every(Boolean),speaking=Math.round(checks.filter(Boolean).length/5*25);
+ const speakingDone=state.speakingAssessmentSubmitted===true,speaking=Math.round(checks.filter(Boolean).length/5*25);
  const completed=answered.length===holoyExamKeys.length&&writingDone&&speakingDone;
  const total=listening+reading+(writing===null?0:writing)+speaking;
  const history=state.goetheHistory||[];const previous=history.length?history[history.length-1].score:null;
