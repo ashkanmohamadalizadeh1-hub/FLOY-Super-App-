@@ -34,7 +34,7 @@
 <div class="card"><h3>✍️ نوشتن Schreiben</h3><p>خودت را در ۳ تا ۵ جمله معرفی کن. نام، محل زندگی، زبان و شغل یا تحصیل را بنویس.</p><textarea class="field" id="writingAnswer" placeholder="Ich heiße ..."></textarea><p class="small">راهنما: حروف بزرگ اسم‌ها، جایگاه فعل و نقطه‌گذاری را بررسی کن.</p><button class="btn secondary" onclick="checkWriting()">بررسی ساختار پاسخ</button><div class="feedback" id="writingFeedback"></div></div>
 <div class="card"><h3>🗣️ صحبت‌کردن Sprechen</h3><p>با صدای بلند به پرسش زیر پاسخ بده و سپس نمونه را گوش کن.</p><b dir="ltr">Wie heißen Sie? Woher kommen Sie?</b><p class="small">پاسخ نمونه:</p><p dir="ltr">Ich heiße Sara. Ich komme aus dem Iran.</p><button class="btn secondary" onclick="speak('Guten Tag. Ich heiße Sara. Ich komme aus dem Iran. Ich wohne in Berlin.')">🔊 شنیدن نمونه آلمانی</button></div>
 </section>
-<section class="section-head"><h2>آزمون شبیه‌سازی Goethe A1</h2><span class="tag">آزمون تمرینی مستقل</span></section>
+<section class="section-head" id="examSection"><h2>آزمون شبیه‌سازی Goethe A1</h2><span class="tag">آزمون تمرینی مستقل</span></section>
 <section class="card">
 <p>ساختار تمرین بر اساس چهار مهارت آزمون Goethe-Zertifikat A1: Start Deutsch 1 طراحی شده است. سؤال‌ها و متن‌های این اپ تمرینی و تألیفی‌اند، نه سؤال رسمی یا تضمین‌کننده قبولی.</p>
 <div class="examgrid">
@@ -81,7 +81,7 @@
 <p class="lab-note">فعل‌ها را در زمان حال، گذشته ساده، گذشته کامل و آینده ببین. اسم‌ها همراه آرتیکل و جمع و صفت‌ها همراه شکل مقایسه نمایش داده می‌شوند.</p><p id="speechStatus" class="lab-note" aria-live="polite">برای شنیدن تلفظ، روی علامت بلندگو بزن.</p>
 <div id="wordResults"></div>
 </section>
-<nav class="bottom-nav" aria-label="دسترسی سریع"><button onclick="document.getElementById('dictionarySection').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('wordSearch').focus({preventScroll:true})"><span>📖</span><span>دیکشنری</span></button></nav>
+<nav class="bottom-nav" aria-label="دسترسی سریع"><div style="display:flex;gap:8px;max-width:520px;width:100%"><button style="flex:1;justify-content:center" onclick="document.getElementById('examSection').scrollIntoView({behavior:'smooth',block:'start'})"><span>📝</span><span>آزمون‌ها</span></button><button style="flex:1;justify-content:center" onclick="document.getElementById('dictionarySection').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('wordSearch').focus({preventScroll:true})"><span>📖</span><span>دیکشنری</span></button></div></nav>
 <footer class="footer">FLOY · AI Products & Digital Solutions<br>نسخه اولیه آموزشی · محتوای پایه آفلاین</footer>
 </main>
 <script>
