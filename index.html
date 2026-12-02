@@ -137,6 +137,20 @@ button:focus-visible{outline:2px solid #f3c96f;outline-offset:3px}
  .hero-art{font-size:64px}
 }
 
+
+/* Collapsible learning folders */
+.section-folder{margin:14px 0;border:1px solid #38536f;border-radius:18px;background:linear-gradient(145deg,#13243a,#0f1d30);overflow:hidden;box-shadow:0 8px 22px #02091426}
+.section-folder>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;color:var(--text);font-weight:800;min-height:58px}
+.section-folder>summary::-webkit-details-marker{display:none}
+.section-folder>summary:after{content:"باز کردن";margin-right:auto;color:var(--mint);font-size:11px;font-weight:600}
+.section-folder[open]>summary:after{content:"بستن"}
+.folder-chevron{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#294665;color:var(--gold);font-size:20px;transition:transform .18s}
+.section-folder[open] .folder-chevron{transform:rotate(180deg)}
+.section-folder> :not(summary){margin-left:12px;margin-right:12px}
+.section-folder> :last-child{margin-bottom:13px}
+.section-folder .section-head{margin:12px 0}
+.section-folder[open]>summary{border-bottom:1px solid #304a67;background:#192d46}
+@media(max-width:600px){.section-folder>summary{padding:13px;font-size:14px}.section-folder> :not(summary){margin-left:9px;margin-right:9px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">H</div><div><b>Holoy</b><small>by FLOY</small><small class="owner">Ashkan Mohamad Alizadeh</small></div></div><span class="pill">سطح A1 · مبتدی</span></header>
@@ -284,6 +298,114 @@ const dictionaryWords=[
 {de:"schön",fa:"زیبا",type:"صفت",kind:"adj",compare:"schön → schöner → am schönsten"},
 {de:"teuer",fa:"گران",type:"صفت",kind:"adj",compare:"teuer → teurer → am teuersten"},
 {de:"kalt",fa:"سرد",type:"صفت",kind:"adj",compare:"kalt → kälter → am kältesten"}
+,
+{de:"die Mutter",fa:"مادر",type:"اسم",kind:"noun",article:"die",plural:"die Mütter",example:"Meine Mutter ist nett."},
+{de:"der Vater",fa:"پدر",type:"اسم",kind:"noun",article:"der",plural:"die Väter",example:"Mein Vater arbeitet."},
+{de:"das Kind",fa:"کودک",type:"اسم",kind:"noun",article:"das",plural:"die Kinder",example:"Das Kind spielt."},
+{de:"der Bruder",fa:"برادر",type:"اسم",kind:"noun",article:"der",plural:"die Brüder",example:"Mein Bruder ist hier."},
+{de:"die Schwester",fa:"خواهر",type:"اسم",kind:"noun",article:"die",plural:"die Schwestern",example:"Meine Schwester lernt Deutsch."},
+{de:"der Mann",fa:"مرد؛ شوهر",type:"اسم",kind:"noun",article:"der",plural:"die Männer",example:"Der Mann kommt heute."},
+{de:"die Frau",fa:"زن؛ همسر",type:"اسم",kind:"noun",article:"die",plural:"die Frauen",example:"Die Frau spricht Deutsch."},
+{de:"der Name",fa:"نام",type:"اسم",kind:"noun",article:"der",plural:"die Namen",example:"Wie ist dein Name?"},
+{de:"die Adresse",fa:"نشانی",type:"اسم",kind:"noun",article:"die",plural:"die Adressen",example:"Wie ist Ihre Adresse?"},
+{de:"die Telefonnummer",fa:"شماره تلفن",type:"اسم",kind:"noun",article:"die",plural:"die Telefonnummern",example:"Meine Telefonnummer ist neu."},
+{de:"das Zimmer",fa:"اتاق",type:"اسم",kind:"noun",article:"das",plural:"die Zimmer",example:"Das Zimmer ist hell."},
+{de:"die Küche",fa:"آشپزخانه",type:"اسم",kind:"noun",article:"die",plural:"die Küchen",example:"Die Küche ist sauber."},
+{de:"das Bad",fa:"حمام",type:"اسم",kind:"noun",article:"das",plural:"die Bäder",example:"Das Bad ist klein."},
+{de:"die Tür",fa:"در",type:"اسم",kind:"noun",article:"die",plural:"die Türen",example:"Die Tür ist offen."},
+{de:"das Fenster",fa:"پنجره",type:"اسم",kind:"noun",article:"das",plural:"die Fenster",example:"Das Fenster ist groß."},
+{de:"der Schlüssel",fa:"کلید",type:"اسم",kind:"noun",article:"der",plural:"die Schlüssel",example:"Wo ist der Schlüssel?"},
+{de:"der Tisch",fa:"میز",type:"اسم",kind:"noun",article:"der",plural:"die Tische",example:"Der Tisch ist neu."},
+{de:"der Stuhl",fa:"صندلی",type:"اسم",kind:"noun",article:"der",plural:"die Stühle",example:"Der Stuhl ist bequem."},
+{de:"das Bett",fa:"تخت",type:"اسم",kind:"noun",article:"das",plural:"die Betten",example:"Das Bett ist bequem."},
+{de:"die Lampe",fa:"چراغ",type:"اسم",kind:"noun",article:"die",plural:"die Lampen",example:"Die Lampe ist an."},
+{de:"das Brot",fa:"نان",type:"اسم",kind:"noun",article:"das",plural:"die Brote",example:"Ich kaufe Brot."},
+{de:"der Apfel",fa:"سیب",type:"اسم",kind:"noun",article:"der",plural:"die Äpfel",example:"Ich esse einen Apfel."},
+{de:"die Banane",fa:"موز",type:"اسم",kind:"noun",article:"die",plural:"die Bananen",example:"Die Banane ist gelb."},
+{de:"die Milch",fa:"شیر",type:"اسم",kind:"noun",article:"die",plural:"— (غیرقابل‌شمارش)",example:"Ich trinke Milch."},
+{de:"der Tee",fa:"چای",type:"اسم",kind:"noun",article:"der",plural:"die Tees",example:"Möchtest du einen Tee?"},
+{de:"der Saft",fa:"آب‌میوه",type:"اسم",kind:"noun",article:"der",plural:"die Säfte",example:"Der Saft ist kalt."},
+{de:"das Frühstück",fa:"صبحانه",type:"اسم",kind:"noun",article:"das",plural:"die Frühstücke",example:"Das Frühstück ist fertig."},
+{de:"das Mittagessen",fa:"ناهار",type:"اسم",kind:"noun",article:"das",plural:"die Mittagessen",example:"Das Mittagessen ist um zwölf."},
+{de:"das Abendessen",fa:"شام",type:"اسم",kind:"noun",article:"das",plural:"die Abendessen",example:"Das Abendessen ist lecker."},
+{de:"der Supermarkt",fa:"سوپرمارکت",type:"اسم",kind:"noun",article:"der",plural:"die Supermärkte",example:"Der Supermarkt ist geöffnet."},
+{de:"das Geld",fa:"پول",type:"اسم",kind:"noun",article:"das",plural:"— (غیرقابل‌شمارش)",example:"Ich habe kein Geld."},
+{de:"die Rechnung",fa:"صورتحساب",type:"اسم",kind:"noun",article:"die",plural:"die Rechnungen",example:"Die Rechnung, bitte."},
+{de:"die Jacke",fa:"کاپشن؛ ژاکت",type:"اسم",kind:"noun",article:"die",plural:"die Jacken",example:"Die Jacke ist warm."},
+{de:"der Schuh",fa:"کفش",type:"اسم",kind:"noun",article:"der",plural:"die Schuhe",example:"Der Schuh ist schwarz."},
+{de:"der Arzt",fa:"پزشک مرد",type:"اسم",kind:"noun",article:"der",plural:"die Ärzte",example:"Der Arzt ist heute da."},
+{de:"die Ärztin",fa:"پزشک زن",type:"اسم",kind:"noun",article:"die",plural:"die Ärztinnen",example:"Die Ärztin arbeitet heute."},
+{de:"die Apotheke",fa:"داروخانه",type:"اسم",kind:"noun",article:"die",plural:"die Apotheken",example:"Wo ist die Apotheke?"},
+{de:"der Kopf",fa:"سر",type:"اسم",kind:"noun",article:"der",plural:"die Köpfe",example:"Mein Kopf tut weh."},
+{de:"die Hand",fa:"دست",type:"اسم",kind:"noun",article:"die",plural:"die Hände",example:"Meine Hand ist kalt."},
+{de:"der Bus",fa:"اتوبوس",type:"اسم",kind:"noun",article:"der",plural:"die Busse",example:"Der Bus kommt gleich."},
+{de:"das Fahrrad",fa:"دوچرخه",type:"اسم",kind:"noun",article:"das",plural:"die Fahrräder",example:"Ich fahre mit dem Fahrrad."},
+{de:"das Flugzeug",fa:"هواپیما",type:"اسم",kind:"noun",article:"das",plural:"die Flugzeuge",example:"Das Flugzeug ist schnell."},
+{de:"die Fahrkarte",fa:"بلیط",type:"اسم",kind:"noun",article:"die",plural:"die Fahrkarten",example:"Ich brauche eine Fahrkarte."},
+{de:"der Weg",fa:"راه؛ مسیر",type:"اسم",kind:"noun",article:"der",plural:"die Wege",example:"Der Weg ist kurz."},
+{de:"die Minute",fa:"دقیقه",type:"اسم",kind:"noun",article:"die",plural:"die Minuten",example:"Warte eine Minute."},
+{de:"die Stunde",fa:"ساعت",type:"اسم",kind:"noun",article:"die",plural:"die Stunden",example:"Eine Stunde hat sechzig Minuten."},
+{de:"der Monat",fa:"ماه",type:"اسم",kind:"noun",article:"der",plural:"die Monate",example:"Ein Monat hat viele Tage."},
+{de:"das Wetter",fa:"آب‌وهوا",type:"اسم",kind:"noun",article:"das",plural:"— (بدون جمع رایج)",example:"Das Wetter ist heute schön."},
+{de:"der Regen",fa:"باران",type:"اسم",kind:"noun",article:"der",plural:"— (غیرقابل‌شمارش)",example:"Der Regen ist stark."},
+{de:"die Sonne",fa:"خورشید",type:"اسم",kind:"noun",article:"die",plural:"die Sonnen",example:"Die Sonne scheint."},
+{de:"der Urlaub",fa:"تعطیلات",type:"اسم",kind:"noun",article:"der",plural:"die Urlaube",example:"Ich mache Urlaub."},
+{de:"das Hotel",fa:"هتل",type:"اسم",kind:"noun",article:"das",plural:"die Hotels",example:"Das Hotel ist zentral."},
+{de:"das Restaurant",fa:"رستوران",type:"اسم",kind:"noun",article:"das",plural:"die Restaurants",example:"Das Restaurant ist offen."},
+{de:"die E-Mail",fa:"ایمیل",type:"اسم",kind:"noun",article:"die",plural:"die E-Mails",example:"Ich schreibe eine E-Mail."},
+{de:"der Brief",fa:"نامه",type:"اسم",kind:"noun",article:"der",plural:"die Briefe",example:"Der Brief ist für dich."},
+{de:"das Handy",fa:"تلفن همراه",type:"اسم",kind:"noun",article:"das",plural:"die Handys",example:"Mein Handy ist neu."},
+{de:"der Computer",fa:"رایانه",type:"اسم",kind:"noun",article:"der",plural:"die Computer",example:"Der Computer ist schnell."},
+{de:"die Musik",fa:"موسیقی",type:"اسم",kind:"noun",article:"die",plural:"— (غیرقابل‌شمارش)",example:"Ich höre gern Musik."},
+{de:"das Buch",fa:"کتاب",type:"اسم",kind:"noun",article:"das",plural:"die Bücher",example:"Das Buch ist interessant."},
+{de:"die Zeitung",fa:"روزنامه",type:"اسم",kind:"noun",article:"die",plural:"die Zeitungen",example:"Ich lese die Zeitung."},
+{de:"der Film",fa:"فیلم",type:"اسم",kind:"noun",article:"der",plural:"die Filme",example:"Der Film beginnt um acht."},
+{de:"das Spiel",fa:"بازی",type:"اسم",kind:"noun",article:"das",plural:"die Spiele",example:"Das Spiel ist interessant."},
+{de:"der Park",fa:"پارک",type:"اسم",kind:"noun",article:"der",plural:"die Parks",example:"Der Park ist schön."},
+{de:"das Problem",fa:"مشکل",type:"اسم",kind:"noun",article:"das",plural:"die Probleme",example:"Ich habe ein Problem."},
+{de:"die Hilfe",fa:"کمک",type:"اسم",kind:"noun",article:"die",plural:"— (غیرقابل‌شمارش)",example:"Danke für die Hilfe."},
+{de:"der Geburtstag",fa:"روز تولد",type:"اسم",kind:"noun",article:"der",plural:"die Geburtstage",example:"Mein Geburtstag ist im Mai."},
+{de:"das Wochenende",fa:"آخر هفته",type:"اسم",kind:"noun",article:"das",plural:"die Wochenenden",example:"Am Wochenende habe ich Zeit."},
+{de:"spielen",fa:"بازی کردن",type:"فعل",kind:"verb",present:"ich spiele · du spielst · er/sie spielt",past:"ich spielte · du spieltest · er/sie spielte",perfect:"ich habe gespielt",future:"ich werde spielen"},
+{de:"hören",fa:"شنیدن؛ گوش دادن",type:"فعل",kind:"verb",present:"ich höre · du hörst · er/sie hört",past:"ich hörte · du hörtest · er/sie hörte",perfect:"ich habe gehört",future:"ich werde hören"},
+{de:"kochen",fa:"آشپزی کردن",type:"فعل",kind:"verb",present:"ich koche · du kochst · er/sie kocht",past:"ich kochte · du kochtest · er/sie kochte",perfect:"ich habe gekocht",future:"ich werde kochen"},
+{de:"putzen",fa:"تمیز کردن",type:"فعل",kind:"verb",present:"ich putze · du putzt · er/sie putzt",past:"ich putzte · du putztest · er/sie putzte",perfect:"ich habe geputzt",future:"ich werde putzen"},
+{de:"öffnen",fa:"باز کردن",type:"فعل",kind:"verb",present:"ich öffne · du öffnest · er/sie öffnet",past:"ich öffnete · du öffnetest · er/sie öffnete",perfect:"ich habe geöffnet",future:"ich werde öffnen"},
+{de:"schließen",fa:"بستن",type:"فعل",kind:"verb",present:"ich schließe · du schließt · er/sie schließt",past:"ich schloss · du schlossest · er/sie schloss",perfect:"ich habe geschlossen",future:"ich werde schließen"},
+{de:"warten",fa:"منتظر ماندن",type:"فعل",kind:"verb",present:"ich warte · du wartest · er/sie wartet",past:"ich wartete · du wartetest · er/sie wartete",perfect:"ich habe gewartet",future:"ich werde warten"},
+{de:"suchen",fa:"جست‌وجو کردن",type:"فعل",kind:"verb",present:"ich suche · du suchst · er/sie sucht",past:"ich suchte · du suchtest · er/sie suchte",perfect:"ich habe gesucht",future:"ich werde suchen"},
+{de:"besuchen",fa:"دیدار کردن؛ سر زدن",type:"فعل",kind:"verb",present:"ich besuche · du besuchst · er/sie besucht",past:"ich besuchte · du besuchtest · er/sie besuchte",perfect:"ich habe besucht",future:"ich werde besuchen"},
+{de:"bestellen",fa:"سفارش دادن",type:"فعل",kind:"verb",present:"ich bestelle · du bestellst · er/sie bestellt",past:"ich bestellte · du bestelltest · er/sie bestellte",perfect:"ich habe bestellt",future:"ich werde bestellen"},
+{de:"erklären",fa:"توضیح دادن",type:"فعل",kind:"verb",present:"ich erkläre · du erklärst · er/sie erklärt",past:"ich erklärte · du erklärtest · er/sie erklärte",perfect:"ich habe erklärt",future:"ich werde erklären"},
+{de:"verstehen",fa:"فهمیدن",type:"فعل",kind:"verb",present:"ich verstehe · du verstehst · er/sie versteht",past:"ich verstand · du verstandest · er/sie verstand",perfect:"ich habe verstanden",future:"ich werde verstehen"},
+{de:"vergessen",fa:"فراموش کردن",type:"فعل",kind:"verb",present:"ich vergesse · du vergisst · er/sie vergisst",past:"ich vergaß · du vergaßest · er/sie vergaß",perfect:"ich habe vergessen",future:"ich werde vergessen"},
+{de:"beginnen",fa:"شروع کردن",type:"فعل",kind:"verb",present:"ich beginne · du beginnst · er/sie beginnt",past:"ich begann · du begannst · er/sie begann",perfect:"ich habe begonnen",future:"ich werde beginnen"},
+{de:"bleiben",fa:"ماندن",type:"فعل",kind:"verb",present:"ich bleibe · du bleibst · er/sie bleibt",past:"ich blieb · du bliebst · er/sie blieb",perfect:"ich bin geblieben",future:"ich werde bleiben"},
+{de:"bringen",fa:"آوردن",type:"فعل",kind:"verb",present:"ich bringe · du bringst · er/sie bringt",past:"ich brachte · du brachtest · er/sie brachte",perfect:"ich habe gebracht",future:"ich werde bringen"},
+{de:"laufen",fa:"دویدن؛ راه رفتن",type:"فعل",kind:"verb",present:"ich laufe · du läufst · er/sie läuft",past:"ich lief · du liefst · er/sie lief",perfect:"ich bin gelaufen",future:"ich werde laufen"},
+{de:"reisen",fa:"سفر کردن",type:"فعل",kind:"verb",present:"ich reise · du reist · er/sie reist",past:"ich reiste · du reistest · er/sie reiste",perfect:"ich bin gereist",future:"ich werde reisen"},
+{de:"feiern",fa:"جشن گرفتن",type:"فعل",kind:"verb",present:"ich feiere · du feierst · er/sie feiert",past:"ich feierte · du feiertest · er/sie feierte",perfect:"ich habe gefeiert",future:"ich werde feiern"},
+{de:"duschen",fa:"دوش گرفتن",type:"فعل",kind:"verb",present:"ich dusche · du duschst · er/sie duscht",past:"ich duschte · du duschtest · er/sie duschte",perfect:"ich habe geduscht",future:"ich werde duschen"},
+{de:"tragen",fa:"پوشیدن؛ حمل کردن",type:"فعل",kind:"verb",present:"ich trage · du trägst · er/sie trägt",past:"ich trug · du trugst · er/sie trug",perfect:"ich habe getragen",future:"ich werde tragen"},
+{de:"treffen",fa:"ملاقات کردن",type:"فعل",kind:"verb",present:"ich treffe · du triffst · er/sie trifft",past:"ich traf · du trafst · er/sie traf",perfect:"ich habe getroffen",future:"ich werde treffen"},
+{de:"bekommen",fa:"دریافت کردن؛ گرفتن",type:"فعل",kind:"verb",present:"ich bekomme · du bekommst · er/sie bekommt",past:"ich bekam · du bekamst · er/sie bekam",perfect:"ich habe bekommen",future:"ich werde bekommen"},
+{de:"neu",fa:"جدید",type:"صفت",kind:"adj",compare:"neu → neuer → am neuesten"},
+{de:"alt",fa:"قدیمی؛ پیر",type:"صفت",kind:"adj",compare:"alt → älter → am ältesten"},
+{de:"jung",fa:"جوان",type:"صفت",kind:"adj",compare:"jung → jünger → am jüngsten"},
+{de:"schnell",fa:"سریع",type:"صفت",kind:"adj",compare:"schnell → schneller → am schnellsten"},
+{de:"langsam",fa:"آهسته",type:"صفت",kind:"adj",compare:"langsam → langsamer → am langsamsten"},
+{de:"billig",fa:"ارزان",type:"صفت",kind:"adj",compare:"billig → billiger → am billigsten"},
+{de:"warm",fa:"گرم",type:"صفت",kind:"adj",compare:"warm → wärmer → am wärmsten"},
+{de:"müde",fa:"خسته",type:"صفت",kind:"adj",compare:"müde → müder → am müdsten"},
+{de:"freundlich",fa:"مهربان؛ خوش‌برخورد",type:"صفت",kind:"adj",compare:"freundlich → freundlicher → am freundlichsten"},
+{de:"wichtig",fa:"مهم",type:"صفت",kind:"adj",compare:"wichtig → wichtiger → am wichtigsten"},
+{de:"einfach",fa:"آسان",type:"صفت",kind:"adj",compare:"einfach → einfacher → am einfachsten"},
+{de:"schwer",fa:"سنگین؛ دشوار",type:"صفت",kind:"adj",compare:"schwer → schwerer → am schwersten"},
+{de:"leicht",fa:"سبک؛ آسان",type:"صفت",kind:"adj",compare:"leicht → leichter → am leichtesten"},
+{de:"interessant",fa:"جالب",type:"صفت",kind:"adj",compare:"interessant → interessanter → am interessantesten"},
+{de:"glücklich",fa:"خوشحال",type:"صفت",kind:"adj",compare:"glücklich → glücklicher → am glücklichsten"},
+{de:"krank",fa:"بیمار",type:"صفت",kind:"adj",compare:"krank → kränker → am kränksten"},
+{de:"gesund",fa:"سالم",type:"صفت",kind:"adj",compare:"gesund → gesünder → am gesündesten"}
 ];
 
 const allWords=lessons.flatMap((l,i)=>l.words.map(w=>({...{de:w[0],fa:w[1]},lesson:i})));
@@ -523,7 +645,7 @@ const grammarNotes=[
 '<h4>هوا و علاقه‌ها</h4><p dir="ltr">Heute ist es kalt. Ich spiele gern Fußball.</p><p>gern علاقه به انجام کار را نشان می‌دهد و معمولاً پس از فعل می‌آید. kalt یعنی سرد و warm یعنی گرم.</p>'
 ];
 function audioButton(t){return '<button type="button" class="audio-btn" data-audio="'+String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" onclick="speak(this.dataset.audio)" aria-label="شنیدن جمله">🔊</button>'}
-function audioButtonFa(t){return '<button type="button" class="audio-btn" data-audio-fa="'+String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" onclick="speakPersian(this.dataset.audioFa)" aria-label="شنیدن ترجمه فارسی">🇮🇷 🔊</button>'}
+function audioButtonFa(t){return '<button type="button" class="audio-btn" data-audio-fa="'+String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" onclick="speakPersian(this.getAttribute('data-audio-fa'))" aria-label="شنیدن ترجمه فارسی">🇮🇷 🔊</button>'}
 function addAudioToGrammar(html){return html.replace(/<p\s+dir="ltr">([^<]+)<\/p>/gi,(m,t)=>'<p dir="ltr">'+t+' '+audioButton(t)+'</p>')}
 function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>آموزش گرامر و جمله‌سازی از پایه</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌ها و مکالمه‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span> '+audioButtonFa(e[1])+'</p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
@@ -568,36 +690,29 @@ function speak(t){
  }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.")}
 }
 function speakPersian(t){
- const status=document.getElementById("speechStatus");
- const sayStatus=m=>{if(status)status.textContent=m};
+ const status=document.getElementById("speechStatus"),sayStatus=m=>{if(status)status.textContent=m};
  const textToSpeak=String(t||"").trim();
  if(!textToSpeak){sayStatus("متن فارسی برای پخش پیدا نشد.");return}
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("مرورگر این دستگاه از پخش گفتار پشتیبانی نمی‌کند.");return}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){sayStatus("این مرورگر قابلیت تبدیل متن به گفتار ندارد؛ Chrome را به‌روز کن.");return}
  const synth=window.speechSynthesis;
  try{
-  if(synth.speaking||synth.pending)synth.cancel();
-  const u=new SpeechSynthesisUtterance(textToSpeak);
-  u.lang="fa-IR";u.rate=.88;u.pitch=1;u.volume=1;
-  const choosePersianVoice=()=>{
-   const voices=synth.getVoices()||[];
-   const list=voices.filter(v=>/^fa([-_]|$)/i.test(v.lang)||/persian|farsi/i.test(v.name));
-   return list.find(v=>/^fa[-_]IR$/i.test(v.lang))||list.find(v=>/google|natural|premium|neural/i.test(v.name))||list[0]||null;
-  };
-  const voice=choosePersianVoice();if(voice)u.voice=voice;
-  let started=false;
-  u.onstart=()=>{started=true;sayStatus("در حال پخش صدای فارسی"+(voice?" · "+voice.name:"")+"…")};
-  u.onend=()=>sayStatus("پخش صدای فارسی تمام شد.");
-  u.onerror=e=>sayStatus("پخش صدای فارسی انجام نشد ("+(e.error||"خطای موتور گفتار")+"). اگر صدای فارسی نصب نیست، آن را در تنظیمات تبدیل متن به گفتار گوشی اضافه کن.");
+  synth.cancel();
+  const voices=synth.getVoices()||[],faVoices=voices.filter(v=>/^fa([-_]|$)/i.test(v.lang)||/persian|farsi/i.test(v.name));
+  const voice=faVoices.find(v=>/^fa[-_]IR$/i.test(v.lang))||faVoices[0]||null;
+  const u=new SpeechSynthesisUtterance(textToSpeak);u.lang=voice?voice.lang:"fa-IR";u.rate=.86;u.pitch=1;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>sayStatus("صدای فارسی در حال پخش است"+(voice?" · "+voice.name:"")+"…");
+  u.onend=()=>sayStatus("پخش معنی فارسی تمام شد.");
+  u.onerror=ev=>sayStatus("پخش فارسی ناموفق بود ("+(ev&&ev.error?ev.error:"خطای موتور گفتار")+"). بسته زبان فارسی را در تنظیمات Text-to-speech گوشی بررسی کن.");
+  sayStatus(voice?"در حال پخش با صدای فارسی: "+voice.name:"در حال تلاش برای پخش فارسی؛ اگر شروع نشد، صدای fa-IR را در گوشی نصب کن.");
   synth.speak(u);synth.resume();
-  sayStatus(voice?"در حال آماده‌سازی صدای فارسی: "+voice.name:"در حال آماده‌سازی صدای فارسی…");
-  setTimeout(()=>{
-   if(!started&&!synth.speaking){
-    const refreshed=choosePersianVoice();
-    if(refreshed)u.voice=refreshed;
-    try{synth.cancel();synth.speak(u);synth.resume()}catch(e){}
+  if(!voice)setTimeout(()=>{
+   if(!synth.speaking){
+    const fresh=(synth.getVoices()||[]).find(v=>/^fa([-_]|$)/i.test(v.lang)||/persian|farsi/i.test(v.name));
+    if(fresh){const retry=new SpeechSynthesisUtterance(textToSpeak);retry.voice=fresh;retry.lang=fresh.lang;retry.rate=.86;retry.onstart=()=>sayStatus("صدای فارسی در حال پخش است · "+fresh.name);retry.onend=()=>sayStatus("پخش معنی فارسی تمام شد.");retry.onerror=ev=>sayStatus("خطای پخش فارسی: "+(ev.error||"نامشخص"));synth.speak(retry);synth.resume();}
+    else sayStatus("صدای فارسی در گوشی پیدا نشد؛ موتور گفتار و بسته زبان fa-IR باید نصب باشد.");
    }
-  },900);
- }catch(e){sayStatus("مرورگر نتوانست صدای فارسی را پخش کند. تنظیمات گفتار گوشی را بررسی کن.")}
+  },700);
+ }catch(err){sayStatus("پخش صدا با خطا روبه‌رو شد؛ صفحه را تازه‌سازی و دوباره امتحان کن.")}
 }
 let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+' '+audioButtonFa(w.fa)+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
 function markWord(){let id=allWords[wi%allWords.length].de;if(!state.seen.includes(id))state.seen.push(id);save();nextWord()}
@@ -747,6 +862,18 @@ function searchWords(query){
 }
 function markDictionaryWord(word){if(!state.seen.includes(word))state.seen.push(word);save();searchWords(document.getElementById("wordSearch").value)}
 
+function organizeLearningSections(){
+ const main=document.querySelector("main.wrap");if(!main||main.dataset.organized==="yes")return;main.dataset.organized="yes";
+ const headings=Array.from(main.querySelectorAll(":scope > .section-head"));
+ headings.forEach(heading=>{
+  const folder=document.createElement("details");folder.className="section-folder";if(heading.id)folder.id=heading.id;
+  const summary=document.createElement("summary");summary.innerHTML='<span class="folder-chevron">⌄</span><span>'+heading.innerHTML+'</span>';
+  folder.appendChild(summary);main.insertBefore(folder,heading);let node=heading.nextElementSibling;heading.remove();
+  while(node&&!node.matches(":scope > .section-head")){const next=node.nextElementSibling;folder.appendChild(node);node=next;}
+ });
+}
+
+organizeLearningSections();
 renderGrammarUnit();searchWords('');
 renderStats();renderLessons();renderVocab();renderQuiz();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
