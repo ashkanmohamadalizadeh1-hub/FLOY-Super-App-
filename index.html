@@ -851,7 +851,7 @@ function searchWords(query){
  const q=(query||"").trim().toLocaleLowerCase();
  const pool=[...dictionaryWords,...allWords.map(w=>({de:w.de,fa:w.fa,type:"واژه",kind:"simple"}))];
  const unique=[...new Map(pool.map(w=>[w.de,w])).values()];
- const found=unique.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,60);
+ const found=unique.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,180);
  el.innerHTML=found.length?found.map(w=>{
   let details="";
   if(w.kind==="verb")details='<div class="dict-forms"><div><div class="dict-form-head"><b>زمان حال · Präsens</b>'+audioButton(w.present)+'</div><span dir="ltr">'+w.present+'</span></div><div><div class="dict-form-head"><b>گذشته ساده · Präteritum</b>'+audioButton(w.past)+'</div><span dir="ltr">'+w.past+'</span></div><div><div class="dict-form-head"><b>گذشته کامل · Perfekt</b>'+audioButton(w.perfect)+'</div><span dir="ltr">'+w.perfect+'</span></div><div><div class="dict-form-head"><b>آینده · Futur I</b>'+audioButton(w.future)+'</div><span dir="ltr">'+w.future+'</span></div></div>';
@@ -869,7 +869,7 @@ function organizeLearningSections(){
   const folder=document.createElement("details");folder.className="section-folder";if(heading.id)folder.id=heading.id;
   const summary=document.createElement("summary");summary.innerHTML='<span class="folder-chevron">⌄</span><span>'+heading.innerHTML+'</span>';
   folder.appendChild(summary);main.insertBefore(folder,heading);let node=heading.nextElementSibling;heading.remove();
-  while(node&&!node.matches(":scope > .section-head")){const next=node.nextElementSibling;folder.appendChild(node);node=next;}
+  while(node&&!node.classList.contains("section-head")){const next=node.nextElementSibling;folder.appendChild(node);node=next;}
  });
 }
 
