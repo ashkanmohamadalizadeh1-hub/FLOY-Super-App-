@@ -34,3 +34,11 @@
 .top:before{content:"";position:absolute;inset:-20px;z-index:-2;background:linear-gradient(to bottom,#17191f 0 33.333%,#d63843 33.333% 66.666%,#edc34d 66.666% 100%);filter:blur(19px);opacity:.30;transform:scale(1.08)}
 .top:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#ffffffd9 0%,#ffffffb8 45%,#e8f4ffce 100%)}
 .top>*{position:relative;z-index:1}
+
+.ausbildung-question{margin:9px 0;padding:12px;background:#f8fbff;border:1px solid #d5e6f4;border-radius:12px}
+.ausbildung-question>strong{display:block;margin-bottom:9px;direction:ltr;text-align:left;line-height:1.6}
+.ausbildung-question button{display:block;width:100%;text-align:right;margin:5px 0;padding:9px 11px;border:1px solid #cbdff0;border-radius:9px;background:#fff;color:#315d7d;font:inherit;font-size:13px}
+.ausbildung-question button:disabled{opacity:.9}
+.ausbildung-question button.correct{border-color:#3a9b70;background:#e8f7ef;color:#17633f}
+.ausbildung-question button.wrong{border-color:#cf6d6d;background:#fff0f0;color:#9c3333}
+.ausbildung-question .holoy-feedback{font-size:12px;line-height:1.7;color:#46637d}
