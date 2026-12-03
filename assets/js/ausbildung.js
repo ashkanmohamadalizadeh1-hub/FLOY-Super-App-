@@ -1,9 +1,23 @@
 (function () {
 "use strict";
 function initAusbildung() {
-  const nav = document.getElementById("holoySkillNav");
-  const pages = document.getElementById("holoyPages");
-  if (!nav || !pages || document.getElementById("holoyPageAusbildung")) return false;
+  const main = document.querySelector("main.wrap") || document.querySelector("main");
+  if (!main) return false;
+  let nav = document.getElementById("holoySkillNav");
+  let pages = document.getElementById("holoyPages");
+  if (!nav) {
+    nav = document.createElement("nav");
+    nav.id = "holoySkillNav";
+    nav.setAttribute("aria-label", "بخش‌های آموزش آلمانی");
+    const header = main.querySelector(".top");
+    main.insertBefore(nav, header ? header.nextSibling : main.firstChild);
+  }
+  if (!pages) {
+    pages = document.createElement("div");
+    pages.id = "holoyPages";
+    main.insertBefore(pages, nav.nextSibling);
+  }
+  if (document.getElementById("holoyPageAusbildung")) return false;
   const tab = document.createElement("button");
   tab.type = "button"; tab.className = "holoy-tab"; tab.textContent = "آوسبیلدونگ";
   tab.dataset.page = "holoyPageAusbildung";
