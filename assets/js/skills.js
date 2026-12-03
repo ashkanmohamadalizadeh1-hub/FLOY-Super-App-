@@ -18,11 +18,16 @@ const pages=document.createElement("div");
 pages.id="holoyPages";
 const defs=[
  ["Alphabet","الفبا","holoyPageAlphabet"],
+ ["Vocabulary","واژگان","holoyPageVocabulary"],
  ["Conversation","مکالمه","holoyPageConversation"],
- ["Reading","Reading","holoyPageReading"],
- ["Writing","Writing","holoyPageWriting"],
- ["Listening","Listening","holoyPageListening"],
- ["Extras","امکانات بیشتر","holoyPageExtras"]
+ ["Reading","خواندن","holoyPageReading"],
+ ["Writing","نوشتن","holoyPageWriting"],
+ ["Listening","شنیداری","holoyPageListening"],
+ ["Grammar","گرامر","holoyPageGrammar"],
+ ["Dictionary","دیکشنری","holoyPageDictionary"],
+ ["Exams","آزمون‌ها","holoyPageExams"],
+ ["Progress","کارنامه","holoyPageProgress"],
+ ["Extras","بیشتر","holoyPageExtras"]
 ];
 const pageMap={};
 defs.forEach((d,i)=>{
@@ -99,14 +104,35 @@ heading(pageMap.holoyPageConversation,"مکالمه (Sprechen)","درس‌ها �
 move("lessonsSection",pageMap.holoyPageConversation);
 move("lessons",pageMap.holoyPageConversation);
 move("lessonPanel",pageMap.holoyPageConversation);
+heading(pageMap.holoyPageVocabulary,"واژگان روزانه","واژه‌ها را با معنی و تلفظ تمرین کن؛ این بخش همیشه در نوار دسته‌بندی‌ها در دسترس است.");
 const vocab=document.getElementById("vocabCard");
-if(vocab){if(vocab.previousElementSibling)pageMap.holoyPageConversation.appendChild(vocab.previousElementSibling);pageMap.holoyPageConversation.appendChild(vocab);}
+if(vocab){if(vocab.previousElementSibling)pageMap.holoyPageVocabulary.appendChild(vocab.previousElementSibling);pageMap.holoyPageVocabulary.appendChild(vocab);}
 const quiz=document.getElementById("quizQuestion");
-if(quiz){const card=quiz.closest(".card");if(card){if(card.previousElementSibling)pageMap.holoyPageConversation.appendChild(card.previousElementSibling);pageMap.holoyPageConversation.appendChild(card);}}
+if(quiz){const card=quiz.closest(".card");if(card){if(card.previousElementSibling)pageMap.holoyPageExams.appendChild(card.previousElementSibling);pageMap.holoyPageExams.appendChild(card);}}
 const writing=document.getElementById("writingAnswer");
 const speaking=document.querySelector(".speaking-checklist");
 if(writing&&writing.closest(".card"))pageMap.holoyPageWriting.appendChild(writing.closest(".card"));
 if(speaking&&speaking.closest(".card"))pageMap.holoyPageConversation.appendChild(speaking.closest(".card"));
+heading(pageMap.holoyPageGrammar,"گرامر آلمانی A1","آموزش مرحله‌ای قواعد، مثال‌ها و تمرین‌های گرامری.");
+const grammarHead=move("grammarSection",pageMap.holoyPageGrammar);
+const grammarLab=move("grammarLab",pageMap.holoyPageGrammar);
+if(grammarHead&&grammarLab){const grammarIntro=grammarHead.nextElementSibling;if(grammarIntro&&grammarIntro!==grammarLab)pageMap.holoyPageGrammar.insertBefore(grammarIntro,grammarLab);}
+heading(pageMap.holoyPageDictionary,"دیکشنری آلمانی–فارسی","جست‌وجوی واژه‌ها، صرف فعل‌ها، آرتیکل اسم‌ها و تلفظ.");
+const dictionaryHead=move("dictionarySection",pageMap.holoyPageDictionary);
+const dictionaryCard=dictionaryHead&&dictionaryHead.nextElementSibling;
+if(dictionaryCard)pageMap.holoyPageDictionary.appendChild(dictionaryCard);
+heading(pageMap.holoyPageExams,"آزمون و تمرین","آزمون روزانه و شبیه‌سازی مهارت‌های آزمون Goethe A1.");
+const examHead=move("examSection",pageMap.holoyPageExams);
+const examCard=examHead&&examHead.nextElementSibling;
+if(examCard)pageMap.holoyPageExams.appendChild(examCard);
+heading(pageMap.holoyPageProgress,"کارنامه و روند پیشرفت","نتیجه آزمون‌ها و سنجش مسیر یادگیری.");
+const reportHead=move("reportSection",pageMap.holoyPageProgress);
+const reportCard=reportHead&&reportHead.nextElementSibling;
+if(reportCard)pageMap.holoyPageProgress.appendChild(reportCard);
+const stats=legacy.querySelector(".stats");
+const analytics=legacy.querySelector("#scoreAnalytics");
+if(stats)pageMap.holoyPageProgress.appendChild(stats);
+if(analytics)pageMap.holoyPageProgress.appendChild(analytics);
 heading(pageMap.holoyPageReading,"خواندن (Lesen)","متن‌های کوتاه را بخوان، معنی کلی را پیدا کن و بعد به پرسش پاسخ بده.");
 const readingItems=[
  {title:"۱. معرفی کوتاه",text:"Hallo! Ich heiße Anna. Ich wohne in Berlin. Ich lerne Deutsch.",q:"آنا کجا زندگی می‌کند؟",a:["در برلین","در هامبورگ","در مونیخ"],correct:0,why:"در متن گفته شده: Ich wohne in Berlin."},
@@ -154,7 +180,7 @@ listeningItems.forEach((item,i)=>{
  });
  card.appendChild(feedback);pageMap.holoyPageListening.appendChild(card);
 });
-heading(pageMap.holoyPageExtras,"امکانات تکمیلی","دیکشنری، گرامر، آزمون شبیه‌سازی گوته، کارنامه و پشتیبان‌گیری قبلی اینجا حفظ شده‌اند.");
+heading(pageMap.holoyPageExtras,"امکانات بیشتر","تنظیمات، پشتیبان‌گیری و ابزارهای تکمیلی.");
 pageMap.holoyPageExtras.appendChild(legacy);
 const oldHeading=legacy.querySelector(".section-head:not(#examSection):not(#grammarSection):not(#dictionarySection)");
 if(oldHeading&&oldHeading.textContent.includes("تمرین نوشتاری"))oldHeading.remove();
