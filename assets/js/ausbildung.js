@@ -1,199 +1,122 @@
 (function () {
 "use strict";
-const nav = document.getElementById("holoySkillNav");
-const pages = document.getElementById("holoyPages");
-if (!nav || !pages || document.getElementById("holoyPageAusbildung")) return;
-
-const tab = document.createElement("button");
-tab.type = "button";
-tab.className = "holoy-tab";
-tab.textContent = "آوسبیلدونگ";
-tab.dataset.page = "holoyPageAusbildung";
-const page = document.createElement("section");
-page.className = "holoy-page";
-page.id = "holoyPageAusbildung";
-page.setAttribute("aria-label", "آوسبیلدونگ از صفر");
-nav.appendChild(tab);
-pages.appendChild(page);
-
-function node(tag, className, text) {
-  const item = document.createElement(tag);
-  if (className) item.className = className;
-  if (text !== undefined) item.textContent = text;
-  return item;
+function initAusbildung() {
+  const nav = document.getElementById("holoySkillNav");
+  const pages = document.getElementById("holoyPages");
+  if (!nav || !pages || document.getElementById("holoyPageAusbildung")) return false;
+  const tab = document.createElement("button");
+  tab.type = "button"; tab.className = "holoy-tab"; tab.textContent = "آوسبیلدونگ";
+  tab.dataset.page = "holoyPageAusbildung";
+  const page = document.createElement("section");
+  page.className = "holoy-page"; page.id = "holoyPageAusbildung";
+  page.setAttribute("aria-label", "راهنمای جامع آوسبیلدونگ و مهاجرت کاری آلمان");
+  nav.appendChild(tab); pages.appendChild(page);
+  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
+  const add=(parent,tag,cls,txt)=>{const x=el(tag,cls,txt);parent.appendChild(x);return x;};
+  const card=(title,desc)=>{const c=add(page,"article","holoy-panel ausbildung-panel");add(c,"h3","",title);if(desc)add(c,"p","",desc);return c;};
+  const para=(parent,txt)=>add(parent,"p","",txt);
+  const list=(parent,items)=>{const ul=add(parent,"ul","ausbildung-list");items.forEach(t=>add(ul,"li","",t));return ul;};
+  const link=(parent,label,url)=>{const a=add(parent,"a","ausbildung-link",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
+  const speak=(t)=>{if(typeof window.speak==="function")window.speak(t);else if(typeof window.speakText==="function")window.speakText(t,"de-DE");};
+  const show=()=>{pages.querySelectorAll(".holoy-page").forEach(p=>p.classList.toggle("active",p===page));nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===tab));try{sessionStorage.setItem("holoyActivePage",page.id);}catch(e){}window.scrollTo({top:0,behavior:"auto"});};
+  tab.addEventListener("click",show);
+  let progress=[],profession="";
+  try{progress=JSON.parse(localStorage.getItem("holoyAusbildungProgress")||"[]");if(!Array.isArray(progress))progress=[];profession=localStorage.getItem("holoyAusbildungProfession")||"";}catch(e){progress=[];}
+  add(page,"h2","holoy-page-title","راهنمای جامع Ausbildung در آلمان");
+  add(page,"p","holoy-page-intro","از انتخاب شغل و یادگیری زبان تا قرارداد آموزشی، ویزا، ورود به آلمان و شروع کارآموزی؛ قدم‌به‌قدم و با توضیح فارسی.");
+  const intro=card("اول یک تصویر روشن: Ausbildung چیست؟","آوسبیلدونگ مسیر رسمی آموزش یک حرفه در آلمان است؛ ترکیبی از یادگیری مهارت، تجربه محیط واقعی کار و آموزش تخصصی. برای بسیاری از افراد، این مسیر راهی برای ورود هدفمند به بازار کار آلمان است، اما پذیرش و ویزا خودکار یا تضمینی نیست.");
+  list(intro,["مدل دوگانه (duale Ausbildung): بخشی از هفته در شرکت کار و آموزش عملی داری و بخشی را در مدرسه حرفه‌ای (Berufsschule) درس می‌خوانی؛ معمولاً حقوق آموزشی دریافت می‌کنی.","مدل مدرسه‌ای (schulische Ausbildung): آموزش عمدتاً در مدرسه یا مرکز آموزشی انجام می‌شود؛ در بسیاری از رشته‌ها حقوق ماهانه وجود ندارد و باید هزینه زندگی را جداگانه تأمین کنی. در برخی حوزه‌های سلامت استثنا وجود دارد.","مدت دوره معمولاً حدود ۲ تا ۳.۵ سال است؛ به رشته، سوابق قبلی و امکان کوتاه‌سازی قانونی دوره بستگی دارد."]);
+  para(intro,"در پایان دوره و قبولی در آزمون نهایی، مدرک حرفه‌ای شناخته‌شده می‌گیری. این مدرک می‌تواند پایه استخدام تخصصی باشد؛ اما استخدام دائمی بعد از دوره تضمین‌شده نیست.");
+  const steps=[
+   ["۱. شناخت بازار کار و واقعیت فرصت‌ها","بازار کار آلمان یکدست نیست. بعضی رشته‌ها و مناطق نیروی بیشتری می‌خواهند و بعضی موقعیت‌ها رقابتی‌اند. عنوان «کمبود نیرو» به معنی استخدام قطعی یک متقاضی خارجی یا آسان بودن گرفتن قرارداد Ausbildung نیست."],
+   ["۲. انتخاب رشته بر اساس توانایی و کار روزانه","قبل از انتخاب، وظایف واقعی شغل، شرایط جسمی، شیفت، محیط کار، سطح زبان، حقوق آموزشی، شهر و فرصت استخدام پس از فارغ‌التحصیلی را مقایسه کن."],
+   ["۳. آماده‌سازی زبان آلمانی","برای ویزای آموزش حرفه‌ای معمولاً B1 لازم است؛ ولی شرکت، مدرسه و رشته ممکن است B2 یا زبان تخصصی قوی‌تر بخواهند. کلاس‌ها، دستورهای ایمنی، امتحان‌ها و ارتباط روزمره به آلمانی‌اند."],
+   ["۴. مدارک و معادل‌سازی","برای Ausbildung دوگانه قانون فدرال یک مدرک تحصیلی واحد و اجباری برای همه رشته‌ها تعیین نکرده؛ شرکت معیار خودش را دارد. اما برای دوره مدرسه‌ای معمولاً مدرک تحصیلی باید طبق مقررات ایالت بررسی یا به رسمیت شناخته شود."],
+   ["۵. پیدا کردن موقعیت و درخواست","آگهی‌ها را از سایت‌های رسمی و خود شرکت‌ها پیدا کن. برای شروع ماه اوت/سپتامبر، خیلی از شرکت‌ها ۱۲ تا ۱۸ ماه زودتر آگهی می‌دهند؛ بعضی موقعیت‌ها دیرتر هم باز می‌شوند."],
+   ["۶. مصاحبه و آزمون انتخاب","ممکن است مصاحبه، آزمون استعداد، آزمون ریاضی/منطق، روز آزمایشی یا کارآموزی کوتاه داشته باشی. باید بتوانی به آلمانی ساده توضیح بدهی چرا این شغل را انتخاب کرده‌ای و چه شناختی از آن داری."],
+   ["۷. قرارداد آموزشی و بررسی جزئیات","پیش از امضا، نام رشته، تاریخ شروع، مدت، دوره آزمایشی، ساعات کار، حقوق هر سال، مرخصی، محل آموزش، تعهدات و مقررات فسخ را بخوان. نسخه امضاشده و برنامه آموزشی را نگه دار."],
+   ["۸. درخواست ویزای Ausbildung","پس از دریافت جایگاه قطعی و قرارداد، برای ویزای ملی آموزش حرفه‌ای بر اساس §16a قانون اقامت اقدام می‌کنی. باید شرایط زبان، هزینه زندگی، بیمه و مدارک هویتی و آموزشی را طبق چک‌لیست سفارت/پرتال رسمی تکمیل کنی."],
+   ["۹. ورود، ثبت‌نام و شروع دوره","بعد از دریافت ویزا وارد آلمان می‌شوی، محل سکونت و ثبت آدرس (Anmeldung) را انجام می‌دهی، بیمه و امور بانکی/مالیاتی را تکمیل می‌کنی و طبق قرارداد به شرکت و Berufsschule معرفی می‌شوی."],
+   ["۱۰. بعد از پایان دوره","با قبولی در آزمون نهایی، مدرک حرفه‌ای می‌گیری. می‌توانی برای استخدام در شرکت فعلی یا کارفرمای دیگر اقدام کنی. برای ادامه اقامت کاری باید شرایط مجوز اقامت و اشتغال مربوط را رعایت کنی."]
+  ];
+  const roadmap=card("نقشه راه کامل از صفر تا شروع Ausbildung","این مسیر را به ترتیب طی کن؛ هر مرحله پیش‌نیاز مرحله بعدی است.");
+  const progressText=add(roadmap,"strong","ausbildung-progress-label","");
+  const track=add(roadmap,"div","ausbildung-progress-track");const fill=add(track,"span","ausbildung-progress-fill");
+  const checklist=add(roadmap,"div","ausbildung-checklist");
+  steps.forEach((s,i)=>{const d=add(checklist,"details","ausbildung-lesson");if(i===0)d.open=true;const sum=add(d,"summary","",s[0]);add(d,"p","","");para(d,s[1]);const l=add(d,"label","ausbildung-complete");const cb=add(l,"input","");cb.type="checkbox";cb.checked=progress.includes(i);add(l,"span","","این مرحله را مطالعه کردم");cb.addEventListener("change",()=>{progress=progress.filter(n=>n!==i);if(cb.checked)progress.push(i);try{localStorage.setItem("holoyAusbildungProgress",JSON.stringify(progress));}catch(e){}update();});});
+  function update(){progressText.textContent=progress.length+" از "+steps.length+" مرحله مطالعه شده";fill.style.width=(progress.length/steps.length*100)+"%";}
+  update();
+  const market=card("بازار کار آلمان؛ کدام حوزه‌ها ارزش بررسی دارند؟","این بخش تصویر کلی می‌دهد، نه تضمین شغل. وضعیت به شهر، ایالت، زبان، مدرک، سابقه و سال استخدام بستگی دارد.");
+  const marketFacts=add(market,"div","ausbildung-facts");
+  [["157","گروه شغلی دارای کمبود نیروی متخصص در تحلیل سال ۲۰۲۵ آژانس فدرال کار؛ کمتر از ۱۶۳ گروه در ۲۰۲۴."],["48,000","جایگاه آموزشی شرکتی در ۳۰ سپتامبر ۲۰۲۶ هنوز خالی بود؛ در همان سال تعداد فرصت‌های اعلام‌شده کاهش یافت."],["99 به 100","در سال آموزشی ۲۰۲۵/۲۶ به ازای هر ۱۰۰ موقعیت آموزشی شرکتی گزارش‌شده، حدود ۹۹ متقاضی ثبت‌شده وجود داشت؛ رقابت و عدم تطابق منطقه‌ای همچنان مهم است."]].forEach(([n,t])=>{const f=add(marketFacts,"div","ausbildung-fact");add(f,"strong","",n);add(f,"span","",t);});
+  para(market,"حوزه‌هایی که در تحلیل کمبود نیروی ۲۰۲۵ بیشتر دیده شده‌اند شامل مراقبت و پرستاری، برخی مشاغل پزشکی، ساخت‌وساز و مشاغل فنی‌وحرفه‌ای، آشپزی، رانندگی حرفه‌ای و آموزش/مراقبت کودک هستند. اما کمبود نیروی متخصص در کل بازار به معنی کمبود جایگاه Ausbildung در همه شهرها نیست.");
+  para(market,"در گزارش بازار آموزش ۲۰۲۵/۲۶، پر کردن برخی موقعیت‌ها در صنایع غذایی، هتل و رستوران، ساخت‌وساز، فلزکاری و حمل‌ونقل دشوارتر بوده است. این یک سرنخ برای جست‌وجو است، نه فهرست تضمینی بهترین رشته‌ها.");
+  const fields=[
+   ["صنعت، تولید و مکانیک","Industriemechaniker/in، Mechatroniker/in، Zerspanungsmechaniker/in، Maschinen- und Anlagenführer/in","مناسب علاقه‌مندان به ماشین‌آلات، مونتاژ، نگهداری و تولید. ریاضی پایه، نقشه‌خوانی، دقت، ایمنی و آلمانی فنی مهم‌اند. بررسی کن که شرکت واقعاً آموزش رسمی ارائه می‌دهد."],
+   ["برق و اتوماسیون","Elektroniker/in für Betriebstechnik، Automatisierungstechnik","کار با مدار، سنسور، موتور، تابلو برق و عیب‌یابی. دانش پایه ریاضی و فیزیک و رعایت دقیق ایمنی ضروری است."],
+   ["سلامت و مراقبت","Pflegefachfrau/Pflegefachmann، Medizinische/r Fachangestellte/r","ارتباط انسانی، مسئولیت، تحمل فشار و زبان قوی مهم‌اند. شرایط پذیرش، مدارک و الزامات سلامت/زبان را برای هر ایالت و مدرسه جداگانه بررسی کن."],
+   ["ساختمان و حرفه‌های فنی","Anlagenmechaniker/in SHK، Elektroniker/in، Maurer/in، Dachdecker/in","کار عملی، شرایط آب‌وهوایی، توان بدنی، ایمنی و گاهی کار در محل پروژه. فرصت‌ها منطقه‌ای‌اند."],
+   ["غذا، هتل و رستوران","Koch/Köchin، Fachkraft Küche، Hotelfachmann/-frau","شیفت، آخر هفته، ایستادن طولانی و ارتباط با مشتری رایج است. برای بعضی موقعیت‌ها امکان ورود وجود دارد اما ساعات و شرایط واقعی را دقیق بخوان."],
+   ["حمل‌ونقل و انبار","Berufskraftfahrer/in، Fachlagerist/in، Fachkraft für Lagerlogistik","نظم، مسئولیت ایمنی، کار شیفتی و گاهی گواهینامه یا شرایط سنی/قانونی خاص مطرح است."],
+   ["فناوری اطلاعات و اداری","Fachinformatiker/in، Kaufmann/-frau für Büromanagement","برای IT رقابت می‌تواند بالا باشد؛ نمونه‌کار، منطق، زبان و مهارت ارتباطی مهم‌اند. صرفاً شنیدن اینکه IT بازار خوبی دارد کافی نیست."]
+  ];
+  const fieldCard=card("بررسی رشته‌ها؛ کار روزانه، نیازمندی و تناسب","این توضیحات برای انتخاب اولیه است. روی عنوان هر رشته در آگهی رسمی و مقررات آموزشی همان شغل تمرکز کن.");
+  fields.forEach(f=>{const d=add(fieldCard,"details","ausbildung-lesson");const s=add(d,"summary","",f[0]);add(d,"p","","عنوان‌های رایج آلمانی: "+f[1]);para(d,f[2]);});
+  const compare=card("چطور رشته مناسب خودم را انتخاب کنم؟","به جای انتخاب صرفاً بر اساس حقوق یا شنیده‌ها، این معیارها را برای هر رشته از ۱ تا ۵ امتیاز بده.");
+  const criteria=["علاقه به وظایف روزمره","تناسب توانایی جسمی و روحی","سطح زبان موردنیاز و امکان رسیدن به آن","تعداد آگهی‌های واقعی در چند شهر","حقوق آموزشی در برابر هزینه زندگی","امکان رفت‌وآمد و اجاره مسکن","فرصت استخدام پس از پایان دوره"];
+  criteria.forEach(t=>{const row=add(compare,"label","ausbildung-rating");add(row,"span","",t);const sel=add(row,"select","ausbildung-select");sel.setAttribute("aria-label",t);["انتخاب امتیاز","۱","۲","۳","۴","۵"].forEach((v,i)=>{const o=add(sel,"option","",v);o.value=i?String(i):"";});});
+  const language=card("زبان آلمانی؛ از A1 تا آمادگی واقعی برای شرکت","B1 معمولاً حداقل مرجع ویزای Ausbildung است، نه تضمین کافی بودن برای همه رشته‌ها. برای پرستاری، مشاغل مشتری‌محور یا آموزش نظری سنگین ممکن است B2 یا توانایی بالاتر لازم باشد.");
+  list(language,["A1: معرفی خود، اعداد، زمان، خانواده و جمله‌های روزمره؛ برای شروع مسیر یادگیری است، نه آمادگی کامل مدرسه حرفه‌ای.","A2: مکالمه‌های ساده کاری، قرار ملاقات، درخواست کمک و فهم دستورهای کوتاه.","B1: فهم متن و گفت‌وگوی روزمره، توضیح انگیزه و پیگیری آموزش با کمک؛ معمولاً سطح پایه مورد انتظار ویزاست.","B2: درک بهتر درس تخصصی، ایمنی، گفت‌وگوی کاری، گزارش‌نویسی و ارتباط مستقل‌تر؛ برای بسیاری از رشته‌ها مزیت جدی است."]);
+  para(language,"برنامه پیشنهادی: ابتدا A1 را کامل کن، سپس A2 و B1 را با تمرکز بر شنیدن و صحبت‌کردن پیش ببر. هم‌زمان واژگان شغل انتخابی، دستورهای ایمنی، ابزارها، اعداد و اصطلاحات محیط کار را یاد بگیر. مدرک زبان مورد قبول و تاریخ اعتبار را از مرجع درخواست ویزا بررسی کن.");
+  const docs=card("مدارک درخواست شغل (Bewerbung)","شرکت‌ها ممکن است مدارک متفاوتی بخواهند؛ آگهی شغلی و دستورالعمل پرتال کارفرما ملاک نهایی است.");
+  list(docs,["رزومه آلمانی (Lebenslauf): مشخصات تماس، تحصیلات با تاریخ، سابقه کار، مهارت‌ها و زبان‌ها؛ مرتب، دقیق و بدون ادعای غیرواقعی.","نامه انگیزشی (Anschreiben): چرا این حرفه؟ چرا این شرکت؟ چه تجربه یا ویژگی مرتبطی داری؟ متن اختصاصی برای هر کارفرما بنویس.","مدارک تحصیلی و ریزنمرات: اسکن خوانا؛ ترجمه رسمی آلمانی در صورت درخواست. برای دوره مدرسه‌ای ممکن است ارزیابی/به‌رسمیت‌شناسی مدرک لازم باشد.","مدرک زبان، گواهی کارآموزی، سابقه شغلی، توصیه‌نامه یا نمونه‌کار در صورت مرتبط بودن و درخواست کارفرما.","پاسپورت و مدارک هویتی برای مراحل ویزا؛ اصل و ترجمه‌ها را مطابق چک‌لیست رسمی آماده کن."]);
+  const search=card("کجا دنبال جایگاه Ausbildung بگردم؟","اول سایت‌های رسمی و صفحه شغلی خود شرکت‌ها را بررسی کن. عبارت Ausbildung + عنوان شغل + شهر را جست‌وجو کن.");
+  link(search,"پرتال رسمی Make it in Germany – جست‌وجوی Ausbildung","https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany/find");
+  link(search,"آژانس فدرال کار – جست‌وجوی موقعیت آموزشی","https://www.arbeitsagentur.de/jobsuche/");
+  link(search,"IHK – اطلاعات آموزش حرفه‌ای صنعتی و بازرگانی","https://www.ihk.de/");
+  link(search,"HWK – اتاق‌های صنایع دستی و فنی","https://www.handwerkskammer.de/");
+  para(search,"برای شروع اوت یا سپتامبر، بهتر است حدود ۱۲ تا ۱۸ ماه جلوتر جست‌وجو را آغاز کنی. از فیلترهای شهر، تاریخ شروع، نوع Ausbildung و سطح زبان استفاده کن. درخواست‌های متعدد اما هدفمند بهتر از ارسال یک متن یکسان و بی‌ربط است.");
+  const visa=card("مهاجرت به آلمان از مسیر Ausbildung؛ دو مسیر متفاوت","برای شهروندان خارج از اتحادیه اروپا معمولاً باید ویزای ملی مناسب بگیری. دو حالت را با هم اشتباه نکن:");
+  const v1=add(visa,"div","ausbildung-visa-route");add(v1,"h4","","مسیر اول: قرارداد Ausbildung را از خارج آلمان می‌گیری");
+  para(v1,"این مسیر معمولاً روشن‌تر است: از کشور محل اقامت درخواست می‌دهی، با شرکت مصاحبه می‌کنی، قرارداد قطعی می‌گیری و سپس برای ویزای آموزش حرفه‌ای طبق §16a AufenthG اقدام می‌کنی.");
+  list(v1,["جایگاه آموزشی مشخص و قرارداد معتبر یا تأییدیه رسمی شرکت داشته باش.","زبان آلمانی معمولاً B1 لازم است؛ اگر شرکت یا مرکز آموزشی سطح زبان را ارزیابی و کفایت آن را تأیید کند، در برخی موارد ارائه مدرک رسمی ممکن است معاف شود؛ این را از مرجع ویزا تأیید کن.","هزینه زندگی باید پوشش داده شود. برای سال ۲۰۲۶ در آموزش شرکتی، مبلغ آموزشی حداقل ۱٬۰۴۸ یورو ناخالص یا ۸۲۲ یورو خالص در ماه به‌عنوان معیار تأمین هزینه زندگی ذکر شده؛ اگر کمتر باشد، ممکن است کسری با حساب مسدود یا تعهدنامه مالی تکمیل شود.","در آموزش مدرسه‌ای، معیار اعلام‌شده ۹۵۹ یورو خالص در ماه در سال ۲۰۲۶ است؛ چون غالباً حقوقی پرداخت نمی‌شود، منبع مالی جداگانه لازم است.","مدارک پاسپورت، قرارداد، برنامه آموزش، مدرک زبان، سوابق تحصیلی، بیمه و اثبات مالی را طبق چک‌لیست سفارت/پرتال آماده کن.","درخواست آنلاین از طریق پرتال خدمات کنسولی وزارت خارجه یا مسیر معرفی‌شده توسط نمایندگی آلمان انجام می‌شود؛ سپس ممکن است وقت حضوری و ارائه اصل مدارک لازم باشد."]);
+  const v2=add(visa,"div","ausbildung-visa-route");add(v2,"h4","","مسیر دوم: ویزای جست‌وجوی جایگاه Ausbildung");
+  para(v2,"اگر هنوز قرارداد نداری، قانون آلمان در شرایط مشخص امکان ویزای جست‌وجوی جایگاه آموزشی را فراهم کرده است؛ این ویزا برای همه افراد مناسب نیست و شرایط سخت‌تری دارد.");
+  list(v2,["سن: باید زیر ۳۵ سال باشی.","مدرک مدرسه‌ای باید امکان ورود به آموزش عالی در آلمان یا کشور محل اخذ مدرک را بدهد، یا مدرک مدرسه آلمانی خارج از کشور داشته باشی.","زبان آلمانی حداقل B1 لازم است.","هزینه زندگی باید تأمین شود؛ معیار سال ۲۰۲۶ حداقل ۱٬۰۹۱ یورو در ماه از طریق حساب مسدود، بورسیه یا تعهدنامه مالی است.","اقامت برای جست‌وجو می‌تواند تا ۹ ماه باشد؛ در این مدت تا ۲۰ ساعت در هفته کار جانبی و مجموعاً تا دو هفته کار آزمایشی مجاز است.","اگر در مهلت مقرر جایگاه پیدا نکنی، معمولاً باید آلمان را ترک کنی؛ این ویزا تضمین قرارداد یا تبدیل خودکار به اقامت آموزشی نیست."]);
+  const warning=add(visa,"p","ausbildung-note","مبالغ بالا ارقام رسمی منتشرشده برای سال ۲۰۲۶ هستند و ممکن است تغییر کنند. قبل از پرداخت هزینه یا ثبت درخواست، رقم جاری، نوع حساب و مدارک دقیق را در صفحه رسمی و نمایندگی مسئول بررسی کن.");
+  link(visa,"اطلاعات رسمی ویزای Ausbildung (§16a)","https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training");
+  link(visa,"اطلاعات رسمی ویزای جست‌وجوی جایگاه (§17)","https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany/find");
+  link(visa,"پرتال خدمات کنسولی وزارت خارجه آلمان","https://digital.diplo.de/");
+  const costs=card("حقوق دوره و هزینه زندگی؛ قبل از تصمیم حساب کن","حقوق Ausbildung با حقوق نیروی متخصص فرق دارد. مبلغ به رشته، سال دوره، قرارداد جمعی، کارفرما و منطقه وابسته است.");
+  list(costs,["در آموزش دوگانه معمولاً از ابتدا حقوق آموزشی دریافت می‌کنی و مبلغ در سال‌های بعد بیشتر می‌شود؛ عدد ناخالص را با خالص اشتباه نگیر.","در آموزش مدرسه‌ای در بسیاری از رشته‌ها حقوق وجود ندارد؛ برخی مدارس خصوصی شهریه هم دارند. حوزه سلامت می‌تواند قواعد متفاوتی داشته باشد.","اجاره، ودیعه خانه، خوراک، حمل‌ونقل، تلفن، بیمه و هزینه‌های اداری را برای همان شهر برآورد کن.","اگر حقوق کمتر از حداقل تأمین هزینه ویزا باشد، ممکن است لازم شود کسری را با مدرک مالی مجاز جبران کنی.","کار جانبی برای دارنده اقامت آموزش حرفه‌ای طبق اطلاعات رسمی تا ۲۰ ساعت در هفته ممکن است؛ اما برنامه آموزشی و خستگی را هم در نظر بگیر."]);
+  const red=card("هشدارهای مهم؛ مراقب وعده‌های غیرواقعی باش","هیچ مؤسسه‌ای نمی‌تواند ویزا، قرارداد یا استخدام قطعی را تضمین کند.");
+  list(red,["برای «تضمین ویزا»، «قرارداد قطعی بدون مصاحبه» یا «استخدام تضمینی بعد از دوره» پول سنگین پرداخت نکن.","پیش از پرداخت به واسطه، نام شرکت، شماره ثبت، آدرس، قرارداد خدمات، هزینه‌ها و امکان تماس مستقیم با کارفرما را بررسی کن.","هیچ‌وقت مدرک زبان، سابقه کار یا ترجمه جعلی ارائه نکن؛ اطلاعات نادرست می‌تواند به رد ویزا و مشکلات بعدی منجر شود.","قرارداد را بدون فهمیدن حقوق، ساعت کار، محل آموزش و شرایط فسخ امضا نکن.","برای اطلاعات نهایی به اداره مهاجرت، سفارت/کنسولگری، پرتال رسمی و اتاق صنفی مربوط رجوع کن."]);
+  const phrases=card("عبارت‌های ضروری آلمانی برای درخواست Ausbildung","برای شنیدن هر جمله روی دکمه بزن.");
+  [["Ich suche einen Ausbildungsplatz.","من دنبال جایگاه آوسبیلدونگ هستم."],["Ich interessiere mich für die Ausbildung als Mechatroniker.","به آوسبیلدونگ مکاترونیک علاقه دارم."],["Welche Deutschkenntnisse werden vorausgesetzt?","چه سطح زبانی لازم است؟"],["Welche Unterlagen soll ich einreichen?","چه مدارکی باید ارائه کنم؟"],["Wann beginnt die Ausbildung?","دوره چه زمانی شروع می‌شود؟"],["Ist ein Vorstellungsgespräch online möglich?","آیا مصاحبه آنلاین ممکن است؟"],["Wie hoch ist die Ausbildungsvergütung?","حقوق آموزشی چقدر است؟"],["Vielen Dank für Ihre Rückmeldung.","از پاسخ شما متشکرم."]].forEach(([de,fa])=>{const r=add(phrases,"div","ausbildung-phrase-row");const box=add(r,"div","");add(box,"strong","",de);add(box,"span","",fa);const b=add(r,"button","holoy-audio-action","🔊");b.type="button";b.addEventListener("click",()=>speak(de));});
+  const quiz=card("آزمون سنجش درک مسیر مهاجرت","این آزمون آموزشی است و نتیجه آن ارزیابی رسمی ویزا نیست.");
+  const qs=[
+   ["برای ویزای معمول Ausbildung وقتی قرارداد داری، کدام عنوان قانونی مطرح است؟",["§16a","§17 جست‌وجوی Ausbildung","ویزای توریستی"],0,"§16a برای اقامت با هدف آموزش حرفه‌ای است."],
+   ["سطح زبان معمول برای ویزای آموزش حرفه‌ای چیست؟",["A1","B1","C2"],1,"معمولاً B1 لازم است؛ کارفرما یا مدرسه ممکن است بیشتر بخواهد."],
+   ["ویزای جست‌وجوی جایگاه آموزشی چه سقف سنی دارد؟",["زیر ۳۵ سال","زیر ۴۵ سال","محدودیت سنی ندارد"],0,"برای ویزای جست‌وجوی جایگاه، متقاضی باید زیر ۳۵ سال باشد."],
+   ["آیا کمبود نیرو در یک حرفه، قرارداد و ویزا را تضمین می‌کند؟",["بله","خیر"],1,"خیر؛ باید موقعیت واقعی، شرایط شرکت و شرایط ویزا را جداگانه احراز کنی."]
+  ];
+  let score=0,answered=0;
+  qs.forEach((q,i)=>{const item=add(quiz,"div","ausbildung-question");add(item,"strong","",(i+1)+". "+q[0]);const fb=add(item,"p","holoy-feedback","");q[1].forEach((a,j)=>{const b=add(item,"button","holoy-option",a);b.type="button";b.addEventListener("click",()=>{if(item.dataset.done)return;item.dataset.done="1";answered++;if(j===q[2])score++;item.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("correct");if(k===j&&j!==q[2])x.classList.add("wrong");});fb.textContent=(j===q[2]?"درست است. ":"پاسخ درست: "+q[1][q[2]]+". ")+q[3];if(answered===qs.length)result.textContent="نتیجه: "+score+" از "+qs.length+" پاسخ درست.";});});});
+  const result=add(quiz,"p","ausbildung-result","بعد از پاسخ به همه سؤال‌ها، نتیجه اینجا نمایش داده می‌شود.");
+  const sources=card("منابع رسمی برای بررسی اطلاعات به‌روز","محتوای این راهنما بر اساس منابع رسمی زیر تدوین شده است. مقررات و مبالغ ممکن است به‌روزرسانی شوند.");
+  link(sources,"Make it in Germany – ویزای آموزش حرفه‌ای","https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training");
+  link(sources,"Make it in Germany – شرایط ورود به Ausbildung","https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany/requirements");
+  link(sources,"آژانس فدرال کار – وضعیت بازار آموزش ۲۰۲۵/۲۶","https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Fachstatistiken/Ausbildungsmarkt/Online-KV/Situation-Ausbildungsmarkt.html");
+  link(sources,"آژانس فدرال کار – تحلیل کمبود نیروی متخصص ۲۰۲۵","https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Fachkraeftebedarf/Fachkraefteengpassanalyse/Fachkraefteengpassanalyse.html");
+  add(page,"p","ausbildung-disclaimer","این راهنما اطلاعات عمومی آموزشی است، نه مشاوره حقوقی یا تضمین مهاجرت. تصمیم ویزا فقط با مرجع رسمی است؛ برای هر پرونده، ملیت، محل اقامت، مدارک، تاریخ درخواست و مقررات روز باید جداگانه بررسی شود.");
+  try{if(sessionStorage.getItem("holoyActivePage")==="holoyPageAusbildung")show();}catch(e){}
+  return true;
 }
-function add(parent, tag, className, text) {
-  const item = node(tag, className, text);
-  parent.appendChild(item);
-  return item;
+if(!initAusbildung()){
+  const start=()=>{if(initAusbildung()&&observer)observer.disconnect();};
+  let observer=null;
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
+  if(typeof MutationObserver!=="undefined"){observer=new MutationObserver(start);observer.observe(document.documentElement,{childList:true,subtree:true});}
+  setTimeout(()=>{if(observer)observer.disconnect();},10000);
 }
-function panel(title, description) {
-  const card = add(page, "article", "holoy-panel ausbildung-panel");
-  add(card, "h3", "", title);
-  if (description) add(card, "p", "", description);
-  return card;
-}
-function speakGerman(text) {
-  if (typeof window.speak === "function") window.speak(text);
-  else if (typeof window.speakText === "function") window.speakText(text, "de-DE");
-}
-function showAusbildung() {
-  pages.querySelectorAll(".holoy-page").forEach(p => p.classList.toggle("active", p === page));
-  nav.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === tab));
-  try { sessionStorage.setItem("holoyActivePage", page.id); } catch (e) {}
-  window.scrollTo({ top: 0, behavior: "auto" });
-}
-tab.addEventListener("click", showAusbildung);
-
-let progress = [];
-let chosenProfession = "";
-try {
-  progress = JSON.parse(localStorage.getItem("holoyAusbildungProgress") || "[]");
-  if (!Array.isArray(progress)) progress = [];
-  chosenProfession = localStorage.getItem("holoyAusbildungProfession") || "";
-} catch (e) { progress = []; }
-
-add(page, "h2", "holoy-page-title", "آوسبیلدونگ در آلمان؛ از صفر شروع کن");
-add(page, "p", "holoy-page-intro", "یک مسیر آموزشی ساده برای آشنایی با آموزش حرفه‌ای در آلمان؛ حتی اگر هنوز آلمانی بلد نیستی.");
-
-const welcome = panel("Willkommen! خوش آمدی 👋", "در این مسیر اول با مفهوم آوسبیلدونگ آشنا می‌شوی، بعد واژه‌های پایه را یاد می‌گیری و قدم‌به‌قدم برای انتخاب رشته، درخواست و مصاحبه آماده می‌شوی.");
-add(welcome, "p", "ausbildung-note", "این بخش آموزشی و راهنمای عمومی است. شرایط پذیرش، سطح زبان، مدارک و زمان‌بندی بسته به رشته، کارفرما، ایالت و وضعیت متقاضی فرق می‌کند؛ پیش از اقدام باید اطلاعات رسمی همان موقعیت را بررسی کنی.");
-
-const progressCard = panel("پیشرفت مسیر من", "درس‌ها را به‌ترتیب بخوان و پس از یادگیری هرکدام، تیک آن را ثبت کن.");
-const progressLabel = add(progressCard, "strong", "ausbildung-progress-label", "");
-const progressTrack = add(progressCard, "div", "ausbildung-progress-track");
-const progressFill = add(progressTrack, "span", "ausbildung-progress-fill");
-const steps = [
-  { title: "۱. آوسبیلدونگ چیست؟", level: "شروع از صفر", text: "Ausbildung یعنی آموزش حرفه‌ای. در آن برای یادگیری یک شغل، دانش نظری و مهارت عملی را فرا می‌گیری. در مدل دوگانه معمولاً آموزش در شرکت و مدرسه حرفه‌ای با هم انجام می‌شود.", phrase: "Ich möchte eine Ausbildung machen.", meaning: "من می‌خواهم یک دوره آموزش حرفه‌ای بگذرانم.", vocab: [["die Ausbildung","آموزش حرفه‌ای"],["der Beruf","شغل"],["lernen","یاد گرفتن"],["der Betrieb","شرکت / محل کار"],["die Berufsschule","مدرسه حرفه‌ای"]] },
-  { title: "۲. انواع مسیرهای آموزشی", level: "مفهوم پایه", text: "در Ausbildung دوگانه (duale Ausbildung) معمولاً آموزش عملی در شرکت و آموزش نظری در Berufsschule ترکیب می‌شوند. در برخی رشته‌ها مسیر مدرسه‌ای (schulische Ausbildung) وجود دارد. ساختار و شرایط هر رشته را جداگانه بررسی کن.", phrase: "Ich lerne im Betrieb und in der Berufsschule.", meaning: "من در شرکت و مدرسه حرفه‌ای یاد می‌گیرم.", vocab: [["dual","دوگانه"],["schulisch","مدرسه‌ای"],["die Praxis","کار عملی"],["die Theorie","نظریه"],["der Ausbildungsplatz","جایگاه آوسبیلدونگ"]] },
-  { title: "۳. آشنایی با رشته‌ها و انتخاب شغل", level: "کشف علاقه‌ها", text: "رشته را فقط بر اساس اسم یا حقوق انتخاب نکن. ببین کار روزانه آن چیست، به چه مهارت‌هایی نیاز دارد، محیط کار چگونه است و آیا به علاقه و توانایی تو می‌خورد یا نه.", phrase: "Ich interessiere mich für Technik.", meaning: "من به فناوری علاقه دارم.", vocab: [["der Mechatroniker / die Mechatronikerin","متخصص مکاترونیک"],["der Elektroniker / die Elektronikerin","متخصص برق"],["der Industriemechaniker / die Industriemechanikerin","مکانیک صنعتی"],["die Pflegefachkraft","نیروی متخصص مراقبت و پرستاری"],["der Fachinformatiker / die Fachinformatikerin","متخصص فناوری اطلاعات"]] },
-  { title: "۴. زبان و شرایط ورود", level: "آماده‌سازی", text: "برای هر موقعیت، آگهی رسمی را بخوان: سطح زبان مورد انتظار، مدرک تحصیلی، مدارک ترجمه‌شده، تجربه یا مهارت‌های لازم ممکن است متفاوت باشد. از همین حالا زبان عمومی A1 را تقویت کن و بعد واژگان تخصصی رشته را اضافه کن.", phrase: "Welche Deutschkenntnisse brauche ich?", meaning: "به چه سطحی از زبان آلمانی نیاز دارم؟", vocab: [["die Sprachkenntnisse","دانش زبان"],["das Zeugnis","کارنامه / گواهی تحصیلی"],["die Bewerbung","درخواست شغلی"],["die Voraussetzung","شرط / پیش‌نیاز"],["die Erfahrung","تجربه"]] },
-  { title: "۵. درخواست و مدارک (Bewerbung)", level: "ورود به فرایند درخواست", text: "درخواست معمولاً می‌تواند شامل رزومه (Lebenslauf)، نامه انگیزشی (Anschreiben) و مدارک تحصیلی یا گواهی‌های مرتبط باشد. فهرست دقیق را از آگهی کارفرما بگیر و مدارک را مطابق همان آماده کن.", phrase: "Anbei sende ich meine Bewerbungsunterlagen.", meaning: "مدارک درخواست خود را پیوست ارسال می‌کنم.", vocab: [["der Lebenslauf","رزومه"],["das Anschreiben","نامه درخواست / انگیزشی"],["die Unterlagen","مدارک"],["das Vorstellungsgespräch","مصاحبه"],["die Stelle","موقعیت شغلی"]] },
-  { title: "۶. آمادگی برای مصاحبه", level: "تمرین گفت‌وگو", text: "در مصاحبه معمولاً باید خودت را معرفی کنی، درباره علاقه‌ات به رشته توضیح بدهی و نشان بدهی درباره شغل تحقیق کرده‌ای. پاسخ کوتاه، روشن و صادقانه بهتر از جمله‌های پیچیده و حفظی است.", phrase: "Warum möchten Sie diese Ausbildung machen?", meaning: "چرا می‌خواهید این دوره آوسبیلدونگ را بگذرانید؟", vocab: [["die Stärke","نقطه قوت"],["die Motivation","انگیزه"],["zuverlässig","قابل اعتماد"],["teamfähig","توانمند در کار گروهی"],["die Frage","پرسش"]] }
-];
-
-const lessonList = add(page, "div", "holoy-stack ausbildung-lessons");
-const checklist = [];
-steps.forEach((step, index) => {
-  const card = add(lessonList, "details", "ausbildung-lesson");
-  if (index === 0) card.open = true;
-  const summary = add(card, "summary", "", step.title);
-  add(summary, "span", "ausbildung-level", step.level);
-  add(card, "p", "", step.text);
-  const phrase = add(card, "div", "ausbildung-phrase");
-  add(phrase, "strong", "", step.phrase);
-  add(phrase, "span", "", step.meaning);
-  const audio = add(phrase, "button", "holoy-audio-action", "🔊 شنیدن");
-  audio.type = "button";
-  audio.addEventListener("click", () => speakGerman(step.phrase));
-  add(card, "h4", "ausbildung-subhead", "واژگان این درس");
-  const words = add(card, "div", "ausbildung-vocab");
-  step.vocab.forEach(pair => {
-    const row = add(words, "div", "ausbildung-word");
-    add(row, "strong", "", pair[0]);
-    add(row, "span", "", pair[1]);
-    const play = add(row, "button", "ausbildung-word-audio", "🔊");
-    play.type = "button";
-    play.setAttribute("aria-label", "شنیدن " + pair[0]);
-    play.addEventListener("click", () => speakGerman(pair[0]));
-  });
-  const label = add(card, "label", "ausbildung-complete");
-  const checkbox = add(label, "input", "", "");
-  checkbox.type = "checkbox";
-  checkbox.checked = progress.includes(index);
-  add(label, "span", "", "این درس را یاد گرفتم");
-  checkbox.addEventListener("change", () => {
-    progress = progress.filter(n => n !== index);
-    if (checkbox.checked) progress.push(index);
-    try { localStorage.setItem("holoyAusbildungProgress", JSON.stringify(progress)); } catch (e) {}
-    updateProgress();
-  });
-  checklist.push(checkbox);
-});
-function updateProgress() {
-  const count = progress.length;
-  progressLabel.textContent = count + " از " + steps.length + " درس تکمیل شده";
-  progressFill.style.width = (count / steps.length * 100) + "%";
-}
-updateProgress();
-
-const choice = panel("رشته موردعلاقه من", "فعلاً فقط علاقه‌ات را ثبت کن؛ بعداً می‌توانی درباره وظایف و شرایط همان رشته بیشتر یاد بگیری.");
-const select = add(choice, "select", "ausbildung-select");
-select.setAttribute("aria-label", "انتخاب رشته موردعلاقه");
-[
-  ["","هنوز انتخاب نکرده‌ام"],
-  ["Industriemechaniker/in","مکانیک صنعتی"],
-  ["Mechatroniker/in","مکاترونیک"],
-  ["Elektroniker/in","برق صنعتی"],
-  ["Fachinformatiker/in","فناوری اطلاعات"],
-  ["Pflegefachkraft","مراقبت و پرستاری"],
-  ["Kaufmann/-frau","امور بازرگانی و اداری"],
-  ["Andere","رشته‌ای دیگر"]
-].forEach(([value,label]) => {
-  const option = add(select, "option", "", label);
-  option.value = value;
-});
-select.value = chosenProfession;
-const saved = add(choice, "p", "ausbildung-note", chosenProfession ? "انتخاب ذخیره‌شده: " + chosenProfession : "هنوز رشته‌ای انتخاب نشده است.");
-const saveChoice = add(choice, "button", "btn secondary", "ذخیره علاقه من");
-saveChoice.type = "button";
-saveChoice.addEventListener("click", () => {
-  chosenProfession = select.value;
-  try { localStorage.setItem("holoyAusbildungProfession", chosenProfession); } catch (e) {}
-  saved.textContent = chosenProfession ? "انتخاب ذخیره شد: " + chosenProfession : "انتخاب رشته پاک شد.";
-});
-
-const phrases = panel("۱۰ عبارت ساده برای شروع", "روی دکمه بزن تا عبارت آلمانی را بشنوی. معنی فارسی زیر هر عبارت آمده است.");
-[
- ["Ich heiße … .","اسم من ... است."],
- ["Ich komme aus … .","من اهل ... هستم."],
- ["Ich wohne in … .","من در ... زندگی می‌کنم."],
- ["Ich lerne Deutsch.","من آلمانی یاد می‌گیرم."],
- ["Ich suche einen Ausbildungsplatz.","من دنبال یک جایگاه آوسبیلدونگ هستم."],
- ["Ich interessiere mich für diesen Beruf.","من به این شغل علاقه دارم."],
- ["Können Sie mir bitte helfen?","ممکن است لطفاً به من کمک کنید؟"],
- ["Welche Unterlagen brauche ich?","به چه مدارکی نیاز دارم؟"],
- ["Wann beginnt die Ausbildung?","این دوره چه زمانی شروع می‌شود؟"],
- ["Vielen Dank für Ihre Zeit.","از وقتی که گذاشتید بسیار متشکرم."]
-].forEach(([de,fa]) => {
-  const row = add(phrases, "div", "ausbildung-phrase-row");
-  const textBox = add(row, "div", "");
-  add(textBox, "strong", "", de);
-  add(textBox, "span", "", fa);
-  const play = add(row, "button", "holoy-audio-action", "🔊");
-  play.type = "button";
-  play.addEventListener("click", () => speakGerman(de.replaceAll("…", " ")));
-});
-
-const quiz = panel("آزمون کوتاه پایان مسیر", "سه سؤال ساده؛ پاسخ را انتخاب کن و بازخورد را بخوان.");
-const questions = [
-  {q:"Ausbildung یعنی چه؟",a:["تعطیلات","آموزش حرفه‌ای","گواهینامه رانندگی"],correct:1,why:"Ausbildung به معنی آموزش حرفه‌ای است."},
-  {q:"در مدل دوگانه معمولاً چه چیزی ترکیب می‌شود؟",a:["شرکت و مدرسه حرفه‌ای","فقط آموزش آنلاین","فقط کلاس زبان"],correct:0,why:"در مدل دوگانه، آموزش عملی در شرکت و آموزش نظری در مدرسه حرفه‌ای ترکیب می‌شوند."},
-  {q:"Lebenslauf چیست؟",a:["رزومه","قرارداد اجاره","گواهی زبان"],correct:0,why:"Lebenslauf یعنی رزومه یا شرح سوابق."}
-];
-let score = 0;
-questions.forEach((q,i) => {
-  const item = add(quiz, "div", "ausbildung-question");
-  add(item, "strong", "", (i+1) + ". " + q.q);
-  const feedback = add(item, "p", "holoy-feedback", "");
-  q.a.forEach((answer,j) => {
-    const button = add(item, "button", "holoy-option", answer);
-    button.type = "button";
-    button.addEventListener("click", () => {
-      if (item.dataset.answered) return;
-      item.dataset.answered = "1";
-      item.querySelectorAll("button").forEach((b,k) => {
-        b.disabled = true;
-        if (k === q.correct) b.classList.add("correct");
-        if (k === j && j !== q.correct) b.classList.add("wrong");
-      });
-      if (j === q.correct) score++;
-      feedback.textContent = (j === q.correct ? "آفرین، درست است. " : "پاسخ درست: " + q.a[q.correct] + ". ") + q.why;
-      if (i === questions.length - 1) result.textContent = "نتیجه این تمرین: " + score + " از " + questions.length + " پاسخ درست.";
-    });
-  });
-});
-const result = add(quiz, "p", "ausbildung-result", "پس از پاسخ به سؤال‌ها، نتیجه اینجا نمایش داده می‌شود.");
-
-const footer = add(page, "p", "ausbildung-disclaimer", "یادآوری: این درس‌ها راهنمای آموزشی عمومی‌اند و جایگزین بررسی آگهی رسمی، مشاوره تخصصی یا اطلاعات مراجع مسئول نیستند.");
 })();
