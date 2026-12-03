@@ -17,14 +17,22 @@ function initAusbildung() {
     pages.id = "holoyPages";
     main.insertBefore(pages, nav.nextSibling);
   }
-  if (document.getElementById("holoyPageAusbildung")) return false;
-  const tab = document.createElement("button");
-  tab.type = "button"; tab.className = "holoy-tab"; tab.textContent = "آوسبیلدونگ";
-  tab.dataset.page = "holoyPageAusbildung";
-  const page = document.createElement("section");
-  page.className = "holoy-page"; page.id = "holoyPageAusbildung";
-  page.setAttribute("aria-label", "راهنمای جامع آوسبیلدونگ و مهاجرت کاری آلمان");
-  nav.appendChild(tab); pages.appendChild(page);
+  let tab = nav.querySelector('button[data-page="holoyPageAusbildung"]');
+  if (!tab) {
+    tab = document.createElement("button");
+    tab.type = "button"; tab.className = "holoy-tab"; tab.textContent = "آوسبیلدونگ";
+    tab.dataset.page = "holoyPageAusbildung";
+    nav.appendChild(tab);
+  }
+  let page = document.getElementById("holoyPageAusbildung");
+  if (!page) {
+    page = document.createElement("section");
+    page.className = "holoy-page"; page.id = "holoyPageAusbildung";
+    page.setAttribute("aria-label", "راهنمای جامع آوسبیلدونگ و مهاجرت کاری آلمان");
+    pages.appendChild(page);
+  }
+  if (page.dataset.ausbildungInitialized === "true") return true;
+  page.dataset.ausbildungInitialized = "true";
   const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
   const add=(parent,tag,cls,txt)=>{const x=el(tag,cls,txt);parent.appendChild(x);return x;};
   const card=(title,desc)=>{const c=add(page,"article","holoy-panel ausbildung-panel");add(c,"h3","",title);if(desc)add(c,"p","",desc);return c;};
