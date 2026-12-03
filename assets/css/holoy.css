@@ -113,3 +113,8 @@ body{background:radial-gradient(circle at 85% 0%,#d5eaff 0,transparent 38%),line
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#ffffffb8 0%,#ffffff70 48%,#e8f4ff99 100%)}
 .hero>*{position:relative;z-index:1}
 .hero-art{display:none!important}
+
+
+/* Holoy v29: richer but still matte/soft German flag */
+.hero:before{filter:blur(16px);opacity:.39;transform:scale(1.09)}
+.hero:after{background:linear-gradient(110deg,#ffffff99 0%,#ffffff55 48%,#e8f4ff70 100%)}
