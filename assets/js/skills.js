@@ -109,12 +109,72 @@ heading(pageMap.holoyPageVocabulary,"واژگان روزانه","واژه‌ها
 heading(pageMap.holoyPageExams,"آزمون و تمرین","آزمون روزانه و شبیه‌سازی مهارت‌های آزمون Goethe A1.");
 const vocab=document.getElementById("vocabCard");
 if(vocab){if(vocab.previousElementSibling)pageMap.holoyPageVocabulary.appendChild(vocab.previousElementSibling);pageMap.holoyPageVocabulary.appendChild(vocab);}
+
+(function(){
+ const page=pageMap.holoyPageVocabulary;
+ const bank=(typeof lessons!=="undefined"&&Array.isArray(lessons))?lessons.flatMap((lesson,lessonIndex)=>(lesson.words||[]).map(pair=>({de:pair[0],fa:pair[1],topic:lesson.title,lessonIndex}))):[];
+ const wrap=document.createElement("section");wrap.className="holoy-vocab-library";
+ const intro=document.createElement("p");intro.className="holoy-page-intro";intro.textContent="بانک جامع واژگان موضوعی A1؛ واژه‌ها را بر اساس درس یا معنی جست‌وجو کن، تلفظ را بشنو و مواردی را که یاد گرفته‌ای علامت بزن. آرتیکل اسم‌ها را همراه خود اسم حفظ کن.";wrap.appendChild(intro);
+ const toolbar=document.createElement("div");toolbar.className="holoy-vocab-toolbar";
+ const search=document.createElement("input");search.type="search";search.className="field";search.placeholder="جست‌وجوی واژه آلمانی یا معنی فارسی…";search.setAttribute("aria-label","جست‌وجوی واژگان");
+ const category=document.createElement("select");category.className="field";category.setAttribute("aria-label","دسته‌بندی واژگان");
+ const allOpt=document.createElement("option");allOpt.value="all";allOpt.textContent="همه موضوع‌ها";category.appendChild(allOpt);
+ (typeof lessons!=="undefined"?lessons:[]).forEach((l,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=(i+1)+". "+l.title;category.appendChild(o);});
+ toolbar.append(search,category);wrap.appendChild(toolbar);
+ const summary=document.createElement("p");summary.className="holoy-vocab-summary";wrap.appendChild(summary);
+ const grid=document.createElement("div");grid.className="holoy-vocab-grid";wrap.appendChild(grid);
+ const learnedKey="holoyVocabLearnedV1";let learned={};try{learned=JSON.parse(localStorage.getItem(learnedKey)||"{}")||{};}catch(e){}
+ function render(){
+  const q=search.value.trim().toLocaleLowerCase();const cat=category.value;
+  const filtered=bank.filter(w=>(cat==="all"||String(w.lessonIndex)===cat)&&(!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)||w.topic.toLocaleLowerCase().includes(q)));
+  grid.innerHTML="";
+  filtered.forEach(w=>{
+   const key=w.lessonIndex+"|"+w.de;const card=document.createElement("article");card.className="holoy-vocab-card";
+   const top=document.createElement("div");top.className="holoy-vocab-word";top.textContent=w.de;
+   const meaning=document.createElement("p");meaning.className="holoy-vocab-meaning";meaning.textContent=w.fa;
+   const topic=document.createElement("small");topic.textContent=w.topic;
+   const actions=document.createElement("div");actions.className="holoy-vocab-actions";
+   const audio=document.createElement("button");audio.type="button";audio.className="holoy-audio-action";audio.textContent="🔊 تلفظ";audio.addEventListener("click",()=>{if(typeof speak==="function")speak(w.de);});
+   const check=document.createElement("label");check.className="holoy-vocab-known";const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!learned[key];cb.addEventListener("change",()=>{learned[key]=cb.checked;try{localStorage.setItem(learnedKey,JSON.stringify(learned));}catch(e){}summary.textContent="نمایش "+grid.children.length+" واژه از "+bank.length+" واژه · یادگرفته‌شده: "+Object.values(learned).filter(Boolean).length;});check.append(cb,document.createTextNode(" یاد گرفتم"));
+   actions.append(audio,check);card.append(top,meaning,topic,actions);grid.appendChild(card);
+  });
+  summary.textContent="نمایش "+filtered.length+" واژه از "+bank.length+" واژه · یادگرفته‌شده: "+Object.values(learned).filter(Boolean).length;
+ }
+ search.addEventListener("input",render);category.addEventListener("change",render);render();page.appendChild(wrap);
+})();
 const quiz=document.getElementById("quizQuestion");
 if(quiz){const card=quiz.closest(".card");if(card){if(card.previousElementSibling)pageMap.holoyPageExams.appendChild(card.previousElementSibling);pageMap.holoyPageExams.appendChild(card);}}
 const writing=document.getElementById("writingAnswer");
 const speaking=document.querySelector(".speaking-checklist");
 if(writing&&writing.closest(".card"))pageMap.holoyPageWriting.appendChild(writing.closest(".card"));
 if(speaking&&speaking.closest(".card"))pageMap.holoyPageConversation.appendChild(speaking.closest(".card"));
+
+(function(){
+ const page=pageMap.holoyPageConversation;
+ const intro=document.createElement("section");intro.className="holoy-panel";intro.innerHTML="<h3>دوره مکالمه کاربردی A1</h3><p>هر موقعیت را مثل گفت‌وگوی واقعی تمرین کن: جمله آلمانی را بخوان، ترجمه را بفهم، تلفظ را گوش بده و سپس نقش خودت را با صدای بلند اجرا کن. در موقعیت رسمی از Sie و در موقعیت دوستانه از du استفاده کن.</p>";page.appendChild(intro);
+ const units=[
+ ["۱. سلام و احوال‌پرسی","شروع و پایان مکالمه و پرسیدن حال.",[["Guten Morgen! Wie geht es Ihnen?","صبح بخیر! حال شما چطور است؟"],["Danke, gut. Und Ihnen?","ممنون، خوبم. شما چطور؟"],["Auch gut, danke. Wie heißen Sie?","من هم خوبم، ممنون. نام شما چیست؟"],["Ich heiße Amir. Freut mich.","اسم من امیر است. خوشوقتم."],["Freut mich auch. Auf Wiedersehen!","من هم خوشوقتم. خداحافظ!"]],"یک گفت‌وگوی کوتاه رسمی بساز: سلام، احوال‌پرسی، معرفی و خداحافظی."],
+ ["۲. معرفی خود و خانواده","نام، سن، کشور، شهر، زبان و اعضای خانواده.",[["Ich heiße Sara und ich bin 24 Jahre alt.","اسم من سارا است و ۲۴ سال دارم."],["Woher kommen Sie?","اهل کجا هستید؟"],["Ich komme aus dem Iran und wohne in Kassel.","اهل ایران هستم و در کاسل زندگی می‌کنم."],["Welche Sprachen sprechen Sie?","به چه زبان‌هایی صحبت می‌کنید؟"],["Ich spreche Persisch und ein bisschen Deutsch.","فارسی و کمی آلمانی صحبت می‌کنم."],["Haben Sie Geschwister?","خواهر یا برادر دارید؟"],["Ja, ich habe einen Bruder und eine Schwester.","بله، یک برادر و یک خواهر دارم."]],"خودت را در ۶ جمله معرفی کن و دو جمله درباره خانواده بگو."],
+ ["۳. کافه و رستوران","سفارش غذا و نوشیدنی، قیمت و صورتحساب.",[["Was möchten Sie?","چه میل دارید؟"],["Ich möchte einen Kaffee und ein Wasser, bitte.","یک قهوه و یک آب می‌خواهم، لطفاً."],["Möchten Sie auch etwas essen?","چیزی برای خوردن هم میل دارید؟"],["Ein Käsebrötchen, bitte.","یک نان پنیر لطفاً."],["Das macht sechs Euro fünfzig.","روی هم شش یورو و پنجاه سنت می‌شود."],["Kann ich mit Karte bezahlen?","می‌توانم با کارت پرداخت کنم؟"],["Die Rechnung, bitte.","صورتحساب لطفاً."]],"نقش مشتری را بازی کن و نوشیدنی، خوراکی و روش پرداخت را سفارش بده."],
+ ["۴. خرید و فروشگاه","قیمت، رنگ، اندازه و پرداخت.",[["Wie viel kostet diese Jacke?","این کت چقدر قیمت دارد؟"],["Sie kostet 49 Euro.","۴۹ یورو قیمت دارد."],["Haben Sie Größe M?","سایز M دارید؟"],["Kann ich sie anprobieren?","می‌توانم آن را پرو کنم؟"],["Natürlich. Die Umkleidekabine ist dort.","البته. اتاق پرو آنجاست."],["Ich nehme sie. Kann ich mit Karte zahlen?","آن را می‌خرم. می‌توانم با کارت پرداخت کنم؟"]],"قیمت و سایز یک کالا را بپرس و خرید را تمام کن."],
+ ["۵. مسیر و حمل‌ونقل","پرسیدن آدرس، ایستگاه و ساعت حرکت.",[["Wie komme ich zum Bahnhof?","چطور به ایستگاه قطار بروم؟"],["Gehen Sie geradeaus und dann links.","مستقیم بروید و سپس به چپ بپیچید."],["Ist der Bahnhof weit?","ایستگاه دور است؟"],["Nein, fünf Minuten zu Fuß.","نه، پنج دقیقه پیاده."],["Wann fährt der nächste Zug nach Frankfurt?","قطار بعدی به فرانکفورت چه زمانی حرکت می‌کند؟"],["Um 14 Uhr 20 von Gleis drei.","ساعت ۱۴:۲۰ از سکوی سه."]],"مسیر و ساعت حرکت قطار یا اتوبوس را بپرس."],
+ ["۶. قرار ملاقات","پیشنهاد زمان و پذیرفتن یا رد مؤدبانه.",[["Hast du am Samstag Zeit?","شنبه وقت داری؟"],["Ja, am Nachmittag bin ich frei.","بله، بعدازظهر آزادم."],["Wollen wir uns um drei Uhr treffen?","ساعت سه همدیگر را ببینیم؟"],["Gern. Wo treffen wir uns?","با کمال میل. کجا همدیگر را ببینیم؟"],["Vor dem Bahnhof.","جلوی ایستگاه قطار."],["Ich komme zehn Minuten später.","ده دقیقه دیرتر می‌رسم."]],"برای روز، ساعت و مکان مشخص قرار بگذار."],
+ ["۷. خانه و اجاره","توصیف خانه، اجاره و امکانات.",[["Ich interessiere mich für die Wohnung.","به این آپارتمان علاقه‌مندم."],["Die Wohnung hat zwei Zimmer und eine Küche.","آپارتمان دو اتاق و یک آشپزخانه دارد."],["Wie hoch ist die Miete?","اجاره چقدر است؟"],["Die Kaltmiete beträgt 650 Euro.","اجاره پایه ۶۵۰ یورو است."],["Sind die Nebenkosten inklusive?","هزینه‌های جانبی شامل می‌شود؟"],["Wann kann ich die Wohnung besichtigen?","چه زمانی می‌توانم آپارتمان را بازدید کنم؟"]],"درباره تعداد اتاق، اجاره و زمان بازدید سؤال کن."],
+ ["۸. محل کار و همکاران","معرفی شغل، ساعت کاری و درخواست کمک.",[["Was machen Sie beruflich?","شغل شما چیست؟"],["Ich arbeite in der Produktion.","من در بخش تولید کار می‌کنم."],["Wann beginnt Ihre Schicht?","شیفت شما چه زمانی شروع می‌شود؟"],["Meine Schicht beginnt um sechs Uhr.","شیفت من ساعت شش شروع می‌شود."],["Können Sie mir bitte helfen?","ممکن است لطفاً کمکم کنید؟"],["Natürlich. Was brauchen Sie?","البته. چه چیزی لازم دارید؟"]],"شغلت و ساعت شروع کار را معرفی کن و درخواست کمک کن."],
+ ["۹. دکتر و داروخانه","شرح ساده مشکل و درخواست وقت.",[["Ich brauche einen Termin beim Arzt.","به وقت دکتر نیاز دارم."],["Was fehlt Ihnen?","چه مشکلی دارید؟"],["Ich habe seit gestern Kopfschmerzen.","از دیروز سردرد دارم."],["Haben Sie auch Fieber?","تب هم دارید؟"],["Nein, ich habe kein Fieber.","نه، تب ندارم."],["Bitte bringen Sie Ihre Versicherungskarte mit.","لطفاً کارت بیمه‌تان را همراه بیاورید."]],"با دو جمله مشکل را توضیح بده و برای وقت دکتر درخواست کن."],
+ ["۱۰. تلفن و پیام","شروع تماس، معرفی خود و درخواست تکرار.",[["Hier ist Amir. Spreche ich mit Frau Müller?","امیر هستم. با خانم مولر صحبت می‌کنم؟"],["Ja, am Apparat. Was kann ich für Sie tun?","بله، خودم هستم. چه کمکی می‌توانم بکنم؟"],["Könnten Sie bitte langsamer sprechen?","ممکن است لطفاً آهسته‌تر صحبت کنید؟"],["Ich wiederhole die Information.","اطلاعات را تکرار می‌کنم."],["Könnten Sie mir bitte eine E-Mail schicken?","ممکن است لطفاً برایم ایمیل بفرستید؟"]],"در یک تماس از طرف مقابل بخواه آهسته‌تر صحبت کند و اطلاعات را ایمیل کند."],
+ ["۱۱. کلاس زبان","پرسیدن تکلیف، زمان کلاس و درخواست توضیح.",[["Welche Hausaufgabe haben wir?","تکلیف ما چیست؟"],["Bitte lesen Sie die Seiten 20 und 21.","لطفاً صفحه‌های ۲۰ و ۲۱ را بخوانید."],["Wann beginnt der Unterricht morgen?","کلاس فردا چه زمانی شروع می‌شود؟"],["Um neun Uhr im Raum fünf.","ساعت نه در کلاس شماره پنج."],["Können Sie das bitte erklären?","ممکن است لطفاً این را توضیح دهید؟"]],"از معلم درباره تکلیف و زمان کلاس سؤال کن."],
+ ["۱۲. مصاحبه اولیه Ausbildung","بیان انگیزه، نقاط قوت و پرسیدن سؤال.",[["Warum möchten Sie diese Ausbildung machen?","چرا می‌خواهید این دوره را انجام دهید؟"],["Ich interessiere mich für Technik und praktische Arbeit.","به فناوری و کار عملی علاقه دارم."],["Was sind Ihre Stärken?","نقاط قوت شما چیست؟"],["Ich bin zuverlässig, motiviert und lerne schnell.","قابل اعتماد، باانگیزه و سریع‌آموز هستم."],["Warum möchten Sie bei uns arbeiten?","چرا می‌خواهید در شرکت ما کار کنید؟"],["Wie sieht ein typischer Arbeitstag aus?","یک روز کاری معمول چگونه است؟"]],"برای سه پرسش انگیزه، نقاط قوت و دلیل انتخاب شرکت پاسخ شخصی آماده کن."]
+ ];
+ units.forEach(unit=>{
+  const card=document.createElement("article");card.className="holoy-dialogue-card";
+  const h=document.createElement("h3");h.textContent=unit[0];card.appendChild(h);
+  const goal=document.createElement("p");goal.className="holoy-dialogue-goal";goal.textContent=unit[1];card.appendChild(goal);
+  const lines=document.createElement("div");lines.className="holoy-dialogue-lines";
+  unit[2].forEach((line,i)=>{const row=document.createElement("div");row.className="holoy-dialogue-line";const de=document.createElement("strong");de.dir="ltr";de.textContent=(i%2===0?"A: ":"B: ")+line[0];const fa=document.createElement("span");fa.textContent=line[1];const audio=document.createElement("button");audio.type="button";audio.className="holoy-audio-action";audio.textContent="🔊";audio.addEventListener("click",()=>{if(typeof speak==="function")speak(line[0]);});row.append(de,fa,audio);lines.appendChild(row);});
+  card.appendChild(lines);const task=document.createElement("div");task.className="holoy-dialogue-task";task.textContent="تمرین تو: "+unit[3];card.appendChild(task);page.appendChild(card);
+ });
+})();
 heading(pageMap.holoyPageGrammar,"گرامر آلمانی A1","آموزش مرحله‌ای قواعد، مثال‌ها و تمرین‌های گرامری.");
 const grammarHeadOriginal=document.getElementById("grammarSection");
 const grammarIntro=grammarHeadOriginal&&grammarHeadOriginal.nextElementSibling;
