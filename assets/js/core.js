@@ -258,6 +258,7 @@ function addAudioToGrammar(html){return html.replace(/<p\s+dir="ltr">([^<]+)<\/p
 function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>آموزش گرامر و جمله‌سازی از پایه</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌ها و مکالمه‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
 let activeSpeechAudio=null;
+let activeSpeechUtterance=null;
 let speechRequestId=0;
 function speakText(text,language){
  const requestId=++speechRequestId;
@@ -269,66 +270,77 @@ function speakText(text,language){
  if(activeSpeechAudio){try{activeSpeechAudio.pause();activeSpeechAudio.removeAttribute("src");activeSpeechAudio.load();}catch(e){}activeSpeechAudio=null;}
  const synth=("speechSynthesis" in window)?window.speechSynthesis:null;
  if(synth){try{synth.cancel();}catch(e){}}
+ activeSpeechUtterance=null;
  const locale=language||"de-DE";
  const shortLang=locale.toLowerCase().startsWith("fa")?"fa":locale.toLowerCase().startsWith("en")?"en":"de";
  const label=shortLang==="fa"?"فارسی":shortLang==="en"?"انگلیسی":"آلمانی";
- let settled=false;
- const useDeviceVoice=async()=>{
-  if(settled||requestId!==speechRequestId)return;
-  if(!synth||!("SpeechSynthesisUtterance" in window)){
-   sayStatus("پخش صدا در این مرورگر فعال نیست؛ موتور Text-to-speech گوشی را بررسی کن.");return;
-  }
-  try{
-   sayStatus("در حال آماده‌سازی صدای "+label+" گوشی…");
-   let voices=synth.getVoices?synth.getVoices():[];
-   if(!voices.length){
-    await new Promise(resolve=>{
-     let done=false;
-     const finish=()=>{if(done)return;done=true;try{synth.removeEventListener("voiceschanged",finish);}catch(e){}resolve();};
-     try{synth.addEventListener("voiceschanged",finish,{once:true});}catch(e){}
-     setTimeout(finish,1400);
-    });
-    voices=synth.getVoices?synth.getVoices():[];
-   }
-   if(requestId!==speechRequestId)return;
-   const prefix=locale.split("-")[0].toLowerCase();
-   const matches=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
-   const exact=matches.find(v=>(v.lang||"").toLowerCase()===locale.toLowerCase());
-   const utterance=new SpeechSynthesisUtterance(value);
-   utterance.lang=locale;utterance.rate=0.88;utterance.pitch=1;utterance.volume=1;
-   if(exact||matches[0])utterance.voice=exact||matches[0];
-   utterance.onstart=()=>{settled=true;sayStatus("صدای "+label+" از موتور گوشی در حال پخش است.");};
-   utterance.onend=()=>sayStatus("پخش "+label+" تمام شد.");
-   utterance.onerror=e=>{settled=true;sayStatus("موتور صدای گوشی خطا داد ("+(e.error||"نامشخص")+"). زبان "+label+" را در تنظیمات Text-to-speech نصب یا فعال کن.");};
-   if(!matches.length)sayStatus("صدای اختصاصی "+label+" پیدا نشد؛ صدای پیش‌فرض گوشی را امتحان می‌کنم…");
-   synth.resume();synth.speak(utterance);
-   setTimeout(()=>{if(!settled&&requestId===speechRequestId)sayStatus("اگر صدا پخش نشد، زبان "+label+" را در موتور گفتار گوشی نصب کن.");},1800);
-  }catch(e){sayStatus("اجرای صدای گوشی ناموفق بود؛ تنظیمات Text-to-speech را بررسی کن.");}
- };
- const urls=[
-  "https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl="+shortLang+"&q="+encodeURIComponent(value.slice(0,180)),
-  "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+shortLang+"&q="+encodeURIComponent(value.slice(0,180))
- ];
+ let deviceStarted=false;
+ let onlineStarted=false;
+ let audio=null;
  let attempt=0;
- const tryOnline=()=>{
-  if(requestId!==speechRequestId)return;
-  if(attempt>=urls.length){useDeviceVoice();return;}
+ const stopOnline=()=>{if(audio){try{audio.pause();audio.removeAttribute("src");audio.load();}catch(e){}audio=null;activeSpeechAudio=null;}};
+ const stopDevice=()=>{if(synth){try{synth.cancel();}catch(e){}}activeSpeechUtterance=null;};
+ const playOnline=()=>{
+  if(requestId!==speechRequestId||deviceStarted||attempt>=2)return;
+  const urls=[
+   "https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl="+shortLang+"&q="+encodeURIComponent(value.slice(0,180)),
+   "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+shortLang+"&q="+encodeURIComponent(value.slice(0,180))
+  ];
   const url=urls[attempt++];
-  const audio=new Audio();activeSpeechAudio=audio;audio.preload="auto";audio.volume=1;
+  audio=new Audio();activeSpeechAudio=audio;audio.preload="auto";audio.volume=1;
   let advanced=false;
-  const fallback=()=>{if(advanced||requestId!==speechRequestId)return;advanced=true;clearTimeout(timer);try{audio.pause();}catch(e){}tryOnline();};
-  const timer=setTimeout(fallback,4200);
-  audio.onplaying=()=>{if(requestId!==speechRequestId)return;advanced=true;clearTimeout(timer);settled=true;sayStatus("صدای "+label+" در حال پخش است.");};
-  audio.onended=()=>sayStatus("پخش "+label+" تمام شد.");
+  const fallback=()=>{
+   if(advanced||requestId!==speechRequestId||deviceStarted)return;
+   advanced=true;
+   try{audio.pause();}catch(e){}
+   if(attempt<2)playOnline();
+  };
+  audio.onplaying=()=>{
+   if(requestId!==speechRequestId)return;
+   onlineStarted=true;advanced=true;stopDevice();
+   sayStatus("صدای "+label+" در حال پخش است.");
+  };
+  audio.onended=()=>{if(requestId===speechRequestId)sayStatus("پخش "+label+" تمام شد.");};
   audio.onerror=fallback;
   audio.src=url;
   try{
    const play=audio.play();
    if(play&&typeof play.catch==="function")play.catch(fallback);
   }catch(e){fallback();}
+  setTimeout(()=>{if(requestId===speechRequestId&&!onlineStarted&&!deviceStarted&&attempt>=2)sayStatus("صدای آنلاین در دسترس نیست؛ موتور گفتار و زبان "+label+" را در تنظیمات گوشی بررسی کن.");},9500);
  };
- sayStatus("در حال اتصال به صدای "+label+"…");
- tryOnline();
+ sayStatus("در حال آماده‌سازی صدای "+label+"…");
+ // Start the device voice immediately inside the user's tap. Waiting for voiceschanged
+ // first can lose the browser's user-activation permission on some mobile browsers.
+ if(synth&&("SpeechSynthesisUtterance" in window)){
+  try{
+   const voices=synth.getVoices?synth.getVoices():[];
+   const prefix=locale.split("-")[0].toLowerCase();
+   const matches=voices.filter(v=>(v.lang||"").toLowerCase().startsWith(prefix));
+   const exact=matches.find(v=>(v.lang||"").toLowerCase()===locale.toLowerCase());
+   const utterance=new SpeechSynthesisUtterance(value);
+   utterance.lang=locale;utterance.rate=0.88;utterance.pitch=1;utterance.volume=1;
+   if(exact||matches[0])utterance.voice=exact||matches[0];
+   utterance.onstart=()=>{
+    if(requestId!==speechRequestId)return;
+    deviceStarted=true;
+    stopOnline();
+    sayStatus("صدای "+label+" از موتور گفتار دستگاه در حال پخش است.");
+   };
+   utterance.onend=()=>{if(requestId===speechRequestId&&!onlineStarted)sayStatus("پخش "+label+" تمام شد.");};
+   utterance.onerror=e=>{
+    if(requestId===speechRequestId&&!onlineStarted&&!deviceStarted)
+     sayStatus("موتور گفتار دستگاه صدای "+label+" را اجرا نکرد ("+(e.error||"خطای نامشخص")+"). مسیر آنلاین را امتحان می‌کنم…");
+   };
+   activeSpeechUtterance=utterance;
+   synth.resume();
+   synth.speak(utterance);
+  }catch(e){sayStatus("موتور گفتار دستگاه آماده نشد؛ مسیر آنلاین را امتحان می‌کنم…");}
+ }
+ // Start the online audio in the same tap as a cross-device fallback.
+ playOnline();
+ if(!synth||!("SpeechSynthesisUtterance" in window))
+  sayStatus("صدای دستگاه در دسترس نیست؛ در حال امتحان صدای آنلاین "+label+"…");
 }
 function speak(t){speakText(t,"de-DE")}
 function speakFa(t){speakText(t,"fa-IR")}
