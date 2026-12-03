@@ -54,7 +54,7 @@ function heading(page,title,desc){
  if(desc){const p=document.createElement("p");p.className="holoy-page-intro";p.textContent=desc;page.appendChild(p);}
 }
 function move(id,page){
- const el=document.getElementById(id);
+ const el=legacy.querySelector("#"+id)||document.getElementById(id);
  if(el)page.appendChild(el);
  return el;
 }
@@ -107,7 +107,7 @@ move("lessons",pageMap.holoyPageConversation);
 move("lessonPanel",pageMap.holoyPageConversation);
 heading(pageMap.holoyPageVocabulary,"واژگان روزانه","واژه‌ها را با معنی و تلفظ تمرین کن؛ این بخش همیشه در نوار دسته‌بندی‌ها در دسترس است.");
 heading(pageMap.holoyPageExams,"آزمون و تمرین","آزمون روزانه و شبیه‌سازی مهارت‌های آزمون Goethe A1.");
-const vocab=document.getElementById("vocabCard");
+const vocab=legacy.querySelector("#vocabCard")||document.getElementById("vocabCard");
 if(vocab){if(vocab.previousElementSibling)pageMap.holoyPageVocabulary.appendChild(vocab.previousElementSibling);pageMap.holoyPageVocabulary.appendChild(vocab);}
 
 (function(){
@@ -142,10 +142,10 @@ if(vocab){if(vocab.previousElementSibling)pageMap.holoyPageVocabulary.appendChil
  }
  search.addEventListener("input",render);category.addEventListener("change",render);render();page.appendChild(wrap);
 })();
-const quiz=document.getElementById("quizQuestion");
+const quiz=legacy.querySelector("#quizQuestion")||document.getElementById("quizQuestion");
 if(quiz){const card=quiz.closest(".card");if(card){if(card.previousElementSibling)pageMap.holoyPageExams.appendChild(card.previousElementSibling);pageMap.holoyPageExams.appendChild(card);}}
-const writing=document.getElementById("writingAnswer");
-const speaking=document.querySelector(".speaking-checklist");
+const writing=legacy.querySelector("#writingAnswer")||document.getElementById("writingAnswer");
+const speaking=legacy.querySelector(".speaking-checklist")||document.querySelector(".speaking-checklist");
 if(writing&&writing.closest(".card"))pageMap.holoyPageWriting.appendChild(writing.closest(".card"));
 if(speaking&&speaking.closest(".card"))pageMap.holoyPageConversation.appendChild(speaking.closest(".card"));
 
@@ -176,22 +176,22 @@ if(speaking&&speaking.closest(".card"))pageMap.holoyPageConversation.appendChild
  });
 })();
 heading(pageMap.holoyPageGrammar,"گرامر آلمانی A1","آموزش مرحله‌ای قواعد، مثال‌ها و تمرین‌های گرامری.");
-const grammarHeadOriginal=document.getElementById("grammarSection");
+const grammarHeadOriginal=legacy.querySelector("#grammarSection")||document.getElementById("grammarSection");
 const grammarIntro=grammarHeadOriginal&&grammarHeadOriginal.nextElementSibling;
 move("grammarSection",pageMap.holoyPageGrammar);
 if(grammarIntro)pageMap.holoyPageGrammar.appendChild(grammarIntro);
 move("grammarLab",pageMap.holoyPageGrammar);
 heading(pageMap.holoyPageDictionary,"دیکشنری آلمانی–فارسی","جست‌وجوی واژه‌ها، صرف فعل‌ها، آرتیکل اسم‌ها و تلفظ.");
-const dictionaryHeadOriginal=document.getElementById("dictionarySection");
+const dictionaryHeadOriginal=legacy.querySelector("#dictionarySection")||document.getElementById("dictionarySection");
 const dictionaryCard=dictionaryHeadOriginal&&dictionaryHeadOriginal.nextElementSibling;
 move("dictionarySection",pageMap.holoyPageDictionary);
 if(dictionaryCard)pageMap.holoyPageDictionary.appendChild(dictionaryCard);
-const examHeadOriginal=document.getElementById("examSection");
+const examHeadOriginal=legacy.querySelector("#examSection")||document.getElementById("examSection");
 const examCard=examHeadOriginal&&examHeadOriginal.nextElementSibling;
 move("examSection",pageMap.holoyPageExams);
 if(examCard)pageMap.holoyPageExams.appendChild(examCard);
 heading(pageMap.holoyPageProgress,"کارنامه و روند پیشرفت","نتیجه آزمون‌ها و سنجش مسیر یادگیری.");
-const reportHeadOriginal=document.getElementById("reportSection");
+const reportHeadOriginal=legacy.querySelector("#reportSection")||document.getElementById("reportSection");
 const reportCard=reportHeadOriginal&&reportHeadOriginal.nextElementSibling;
 move("reportSection",pageMap.holoyPageProgress);
 if(reportCard)pageMap.holoyPageProgress.appendChild(reportCard);
