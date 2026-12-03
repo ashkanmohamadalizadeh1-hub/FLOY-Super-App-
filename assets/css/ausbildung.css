@@ -42,3 +42,18 @@
 .ausbildung-question button.correct{border-color:#3a9b70;background:#e8f7ef;color:#17633f}
 .ausbildung-question button.wrong{border-color:#cf6d6d;background:#fff0f0;color:#9c3333}
 .ausbildung-question .holoy-feedback{font-size:12px;line-height:1.7;color:#46637d}
+
+.ausbildung-sim-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ausbildung-sim-clock{font-weight:800;font-size:20px;color:#245f91;background:#eaf4ff;padding:12px;border-radius:12px;text-align:center;direction:ltr}
+.ausbildung-sim-progress{font-size:13px;color:#4b6c88;margin:10px 0}
+.ausbildung-sim-question{padding:13px;margin:12px 0;border:1px solid #d3e4f2;border-radius:13px;background:#f8fbff}
+.ausbildung-sim-question>strong{display:block;color:#245d8c}
+.ausbildung-sim-stem{direction:ltr;text-align:left;line-height:1.7;font-weight:600}
+.ausbildung-sim-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ausbildung-sim-option{border:1px solid #cbdff0;background:white;color:#315d7d;border-radius:10px;padding:10px;text-align:right;font:inherit;cursor:pointer}
+.ausbildung-sim-option.selected{background:#e2f1ff;border-color:#3688c1;color:#174e7a}
+.ausbildung-sim-option:disabled{opacity:1}
+.ausbildung-sim-result{margin-top:14px;padding:14px;border-radius:13px;background:#eef7ff;border:1px solid #c9e0f3}
+.ausbildung-sim-explain{font-size:13px;color:#47647d}
+.sim-correct{border-color:#6ab58e;background:#f0faf4}.sim-wrong{border-color:#d79a9a;background:#fff5f5}
+@media(max-width:560px){.ausbildung-sim-options{grid-template-columns:1fr}.ausbildung-sim-controls>*{width:100%}}
