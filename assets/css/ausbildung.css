@@ -1,0 +1,31 @@
+/* Holoy Ausbildung beginner module */
+.ausbildung-panel{display:flex;flex-direction:column;gap:9px}
+.ausbildung-note,.ausbildung-disclaimer{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px}
+.ausbildung-progress-label{font-size:13px;color:var(--mint)}
+.ausbildung-progress-track{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.ausbildung-progress-fill{display:block;width:0;height:100%;background:var(--mint);transition:width .2s ease}
+.ausbildung-lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ausbildung-lesson summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:bold;color:var(--text)}
+.ausbildung-level{font-size:10px;font-weight:normal;color:var(--muted);background:var(--panel2);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ausbildung-lesson p{font-size:13px}
+.ausbildung-phrase{display:flex;flex-direction:column;gap:5px;padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:11px}
+.ausbildung-phrase strong{direction:ltr;text-align:left;color:var(--gold);font-size:16px}
+.ausbildung-phrase span{font-size:12px;color:var(--muted)}
+.ausbildung-phrase .holoy-audio-action{align-self:flex-start}
+.ausbildung-subhead{font-size:13px;margin:8px 0 2px;color:var(--gold)}
+.ausbildung-vocab{display:flex;flex-direction:column;gap:5px}
+.ausbildung-word{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ausbildung-word strong{direction:ltr;text-align:left;font-size:13px}
+.ausbildung-word span{font-size:12px;color:var(--muted)}
+.ausbildung-word-audio{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:5px}
+.ausbildung-complete{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--mint)}
+.ausbildung-complete input{width:18px;height:18px;accent-color:var(--mint)}
+.ausbildung-select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit}
+.ausbildung-phrase-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ausbildung-phrase-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ausbildung-phrase-row strong{direction:ltr;text-align:left;font-size:13px}
+.ausbildung-phrase-row span{font-size:12px;color:var(--muted)}
+.ausbildung-question{padding:10px 0;border-bottom:1px solid var(--line)}
+.ausbildung-question>strong{display:block;margin-bottom:8px}
+.ausbildung-result{font-weight:bold;color:var(--mint)}
+@media(max-width:420px){.ausbildung-lesson summary{align-items:flex-start;flex-direction:column}.ausbildung-word{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}}
