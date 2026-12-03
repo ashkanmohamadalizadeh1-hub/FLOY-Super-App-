@@ -105,6 +105,7 @@ move("lessonsSection",pageMap.holoyPageConversation);
 move("lessons",pageMap.holoyPageConversation);
 move("lessonPanel",pageMap.holoyPageConversation);
 heading(pageMap.holoyPageVocabulary,"واژگان روزانه","واژه‌ها را با معنی و تلفظ تمرین کن؛ این بخش همیشه در نوار دسته‌بندی‌ها در دسترس است.");
+heading(pageMap.holoyPageExams,"آزمون و تمرین","آزمون روزانه و شبیه‌سازی مهارت‌های آزمون Goethe A1.");
 const vocab=document.getElementById("vocabCard");
 if(vocab){if(vocab.previousElementSibling)pageMap.holoyPageVocabulary.appendChild(vocab.previousElementSibling);pageMap.holoyPageVocabulary.appendChild(vocab);}
 const quiz=document.getElementById("quizQuestion");
@@ -124,7 +125,6 @@ const dictionaryHeadOriginal=document.getElementById("dictionarySection");
 const dictionaryCard=dictionaryHeadOriginal&&dictionaryHeadOriginal.nextElementSibling;
 if(dictionaryCard)pageMap.holoyPageDictionary.appendChild(dictionaryCard);
 move("dictionarySection",pageMap.holoyPageDictionary);
-heading(pageMap.holoyPageExams,"آزمون و تمرین","آزمون روزانه و شبیه‌سازی مهارت‌های آزمون Goethe A1.");
 const examHeadOriginal=document.getElementById("examSection");
 const examCard=examHeadOriginal&&examHeadOriginal.nextElementSibling;
 if(examCard)pageMap.holoyPageExams.appendChild(examCard);
