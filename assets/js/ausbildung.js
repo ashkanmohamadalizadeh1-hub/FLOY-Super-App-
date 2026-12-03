@@ -180,7 +180,70 @@ function initAusbildung() {
   stories.forEach((s,i)=>{const d=add(interview,"details","ausbildung-lesson");if(i===0)d.open=true;add(d,"summary","",s[0]);para(d,s[1]);link(d,"خواندن مصاحبه / گزارش اصلی",s[2]);});
   para(interview,"نکته تحلیلی مشترک: زبان کاربردی، درخواست مستقیم و هدفمند، نشان دادن انگیزه، انعطاف در انتخاب شهر/رشته، دوره آزمایشی یا حمایت آموزشی و پیگیری مدارک، در چند روایت تکرار می‌شود. اما هیچ‌کدام تضمین نمی‌کند همان نتیجه برای متقاضی دیگری تکرار شود.");
 
-  add(page,"p","ausbildung-disclaimer","این راهنما اطلاعات عمومی آموزشی است، نه مشاوره حقوقی یا تضمین مهاجرت. تصمیم ویزا فقط با مرجع رسمی است؛ برای هر پرونده، ملیت، محل اقامت، مدارک، تاریخ درخواست و مقررات روز باید جداگانه بررسی شود.");
+
+  // Timed Ausbildung aptitude-test simulator
+  const simulator=card("شبیه‌ساز آزمون ورودی Ausbildung","آزمون زمان‌دار تمرینی با سؤال‌های عمومی و تخصصی؛ ۱۲ سؤال، ۱۲ دقیقه و کارنامه با تحلیل پاسخ‌ها. این شبیه‌ساز رسمیِ هیچ شرکت یا نهاد آلمانی نیست.");
+  const examBank=[
+   {cat:"عمومی",q:"Sie kommen um 8:00 Uhr zur Arbeit. Der Arbeitsbeginn ist um 8:15 Uhr. Wie viel Zeit bleibt?",o:["۵ دقیقه","۱۵ دقیقه","۳۰ دقیقه","۴۵ دقیقه"],a:1,e:"از ۸:۰۰ تا ۸:۱۵ پانزده دقیقه فاصله است."},
+   {cat:"عمومی",q:"Welche Zahl setzt die Reihe fort? 3 – 6 – 12 – 24 – …",o:["۳۰","۳۶","۴۸","۵۴"],a:2,e:"هر عدد دو برابر قبلی است؛ ۲۴ × ۲ = ۴۸."},
+   {cat:"عمومی",q:"Was bedeutet „zuverlässig“?",o:["قابل اعتماد","بی‌حوصله","پرسرعت","پر سر و صدا"],a:0,e:"zuverlässig یعنی قابل اعتماد و مسئولیت‌پذیر."},
+   {cat:"فنی",q:"Eine Zeichnung zeigt 4 Bohrungen mit je 5 mm Durchmesser. Was beschreibt die Angabe 5 mm?",o:["عمق قطعه","قطر هر سوراخ","طول کل قطعه","وزن قطعه"],a:1,e:"Durchmesser یعنی قطر؛ این عدد برای هر سوراخ است."},
+   {cat:"فنی",q:"Welche Einheit misst elektrische Spannung?",o:["Ampere","Volt","Kilogramm","Liter"],a:1,e:"واحد اندازه‌گیری ولتاژ Volt است."},
+   {cat:"فنی",q:"Eine Anlage zeigt eine Störung. Was ist der erste sinnvolle Schritt?",o:["نادیده گرفتن هشدار","بازکردن دستگاه بدون مجوز","ایمن‌سازی و گزارش طبق دستورالعمل","ادامه کار با هر شرایطی"],a:2,e:"ابتدا ایمنی را رعایت کن و طبق دستورالعمل به مسئول مربوط اطلاع بده."},
+   {cat:"پرستاری",q:"Ein Patient berichtet über starke Schmerzen. Was tun Sie?",o:["گوش‌دادن، ارزیابی و اطلاع به پرستار مسئول","نادیده گرفتن","دادن دارو بدون مجوز","گفتن اینکه صبر کند"],a:0,e:"درد باید جدی گرفته و در محدوده صلاحیت به مسئول گزارش شود."},
+   {cat:"پرستاری",q:"Was bedeutet Schweigepflicht im Pflegeberuf?",o:["انتشار اطلاعات بیمار","حفظ محرمانگی اطلاعات بیمار","صحبت با دوستان درباره بیمار","ارسال پرونده در پیام‌رسان شخصی"],a:1,e:"اطلاعات بیمار محرمانه است و فقط در چارچوب مجاز به اشتراک گذاشته می‌شود."},
+   {cat:"IT",q:"Was ist ein Betriebssystem?",o:["مدیریت‌کننده منابع رایانه","نوعی کابل شبکه","برنامه طراحی لوگو","قطعه سخت‌افزاری"],a:0,e:"سیستم‌عامل منابع سخت‌افزاری و اجرای برنامه‌ها را مدیریت می‌کند."},
+   {cat:"IT",q:"Welche Maßnahme verbessert die Kontosicherheit?",o:["استفاده از یک رمز برای همه سایت‌ها","رمز کوتاه و ساده","رمز منحصربه‌فرد و احراز هویت دومرحله‌ای","ارسال رمز برای همکار"],a:2,e:"رمز منحصربه‌فرد و احراز هویت دومرحله‌ای امنیت حساب را بهتر می‌کند."},
+   {cat:"اداری",q:"Welche E-Mail ist professionell?",o:["بدون موضوع و سلام","موضوع روشن، سلام و متن محترمانه","تمام متن با حروف بزرگ","پیام مبهم و بدون امضا"],a:1,e:"ایمیل حرفه‌ای موضوع روشن، خطاب محترمانه و متن دقیق دارد."},
+   {cat:"اداری",q:"Ein Kunde ist verärgert. Wie reagieren Sie am besten?",o:["قطع صحبت مشتری","بحث و جدل","گوش‌دادن آرام و بررسی راه‌حل","نادیده گرفتن درخواست"],a:2,e:"گوش‌دادن فعال و بررسی راه‌حل مطابق مقررات شرکت رویکرد حرفه‌ای است."},
+   {cat:"لجستیک",q:"Im Lager liegen 150 Kartons. 48 werden versendet. Wie viele bleiben?",o:["۹۲","۱۰۲","۱۱۲","۱۲۲"],a:1,e:"۱۵۰ − ۴۸ = ۱۰۲ کارتن."},
+   {cat:"لجستیک",q:"Warum wird eine Lieferung kontrolliert?",o:["برای تطبیق کالا و تعداد با اسناد","برای تغییر قیمت دلخواه","برای حذف برچسب‌ها","برای تأخیر عمدی"],a:0,e:"کنترل تحویل برای تطبیق نوع، تعداد و وضعیت کالا با اسناد است."},
+   {cat:"هتلداری",q:"Ein Gast fragt nach einem Gericht ohne Nüsse. Was ist richtig?",o:["حدس‌زدن ترکیبات","بررسی مواد و احتمال تماس متقاطع با مسئول آشپزخانه","قول‌دادن بدون بررسی","نادیده گرفتن حساسیت"],a:1,e:"حساسیت غذایی جدی است؛ مواد و آلودگی متقاطع باید بررسی شود."},
+   {cat:"هتلداری",q:"Was bedeutet „Reservierung“?",o:["شکایت","صورتحساب","رزرو","مرخصی"],a:2,e:"Reservierung یعنی رزرو میز، اتاق یا خدمات."}
+  ];
+  const controls=add(simulator,"div","ausbildung-sim-controls");
+  const category=add(controls,"select","ausbildung-select");category.setAttribute("aria-label","دسته آزمون");
+  ["ترکیبی","عمومی","فنی","پرستاری","IT","اداری","لجستیک","هتلداری"].forEach((v,i)=>{const op=add(category,"option","",v);op.value=i===0?"ترکیبی":v;});
+  const startBtn=add(controls,"button","btn","شروع آزمون ۱۲ دقیقه‌ای");startBtn.type="button";
+  const clock=add(simulator,"div","ausbildung-sim-clock","زمان باقی‌مانده: ۱۲:۰۰");
+  const progressLine=add(simulator,"div","ausbildung-sim-progress","");
+  const examArea=add(simulator,"div","ausbildung-sim-questions","");
+  const result=add(simulator,"div","ausbildung-sim-result","");
+  const history=add(simulator,"p","small","کارنامه‌های قبلی این شبیه‌ساز روی همین دستگاه ذخیره می‌شوند.");
+  let active=[],answers={},seconds=720,tick=null,finished=true;
+  const renderHistory=()=>{let h=[];try{h=JSON.parse(localStorage.getItem("holoyAusbildungExamHistory")||"[]");}catch(e){}history.textContent=h.length?"آخرین نتیجه‌ها: "+h.slice(-5).reverse().map(x=>x.score+"٪ ("+x.date+")").join(" · "):"هنوز آزمونی ثبت نشده است.";};
+  const draw=()=>{
+   examArea.innerHTML="";
+   active.forEach((q,i)=>{
+    const item=add(examArea,"div","ausbildung-sim-question");add(item,"strong","","سؤال "+(i+1)+" از "+active.length+" · "+q.cat);
+    add(item,"p","ausbildung-sim-stem",q.q);
+    const opts=add(item,"div","ausbildung-sim-options");
+    q.o.forEach((v,j)=>{const b=add(opts,"button","ausbildung-sim-option",String.fromCharCode(65+j)+" ـ "+v);b.type="button";b.disabled=finished;b.classList.toggle("selected",answers[i]===j);b.addEventListener("click",()=>{if(finished)return;answers[i]=j;draw();});});
+   });
+   progressLine.textContent="پاسخ داده‌شده: "+Object.keys(answers).length+" از "+active.length;
+  };
+  const finish=(timeout=false)=>{
+   if(finished)return;finished=true;if(tick)clearInterval(tick);
+   let correct=0;examArea.innerHTML="";
+   active.forEach((q,i)=>{const ok=answers[i]===q.a;if(ok)correct++;const item=add(examArea,"div","ausbildung-sim-question "+(ok?"sim-correct":"sim-wrong"));add(item,"strong","","سؤال "+(i+1)+" · "+(ok?"پاسخ درست":"پاسخ نادرست"));add(item,"p","ausbildung-sim-stem",q.q);add(item,"p","small","پاسخ شما: "+(answers[i]===undefined?"بدون پاسخ":q.o[answers[i]]));add(item,"p","small","پاسخ صحیح: "+q.o[q.a]);add(item,"p","ausbildung-sim-explain",q.e);});
+   const score=Math.round(correct/active.length*100);const title=score>=80?"عملکرد عالی":score>=60?"نتیجه قابل قبول؛ ادامه تمرین":"نیاز به تمرین بیشتر";
+   add(result,"h3","","نتیجه: "+score+" از ۱۰۰ · "+title);
+   add(result,"p","","پاسخ صحیح: "+correct+" از "+active.length+" · پاسخ غلط یا بی‌پاسخ: "+(active.length-correct)+(timeout?" · زمان آزمون تمام شد.":""));
+   add(result,"p","small","این نتیجه فقط عملکرد همین تمرین را نشان می‌دهد و معیار رسمی پذیرش شرکت‌ها نیست.");
+   try{const h=JSON.parse(localStorage.getItem("holoyAusbildungExamHistory")||"[]");h.push({score,correct,total:active.length,date:new Date().toLocaleDateString("fa-IR")});localStorage.setItem("holoyAusbildungExamHistory",JSON.stringify(h.slice(-30)));}catch(e){}
+   renderHistory();const again=add(result,"button","btn secondary","آزمون جدید");again.type="button";again.addEventListener("click",begin);
+  };
+  const begin=()=>{
+   if(tick)clearInterval(tick);const c=category.value;
+   let pool=examBank.filter(q=>c==="ترکیبی"||q.cat===c);
+   if(c==="ترکیبی")pool=examBank.slice();
+   active=pool.sort(()=>Math.random()-.5).slice(0,Math.min(12,pool.length));answers={};seconds=720;finished=false;result.innerHTML="";
+   clock.textContent="زمان باقی‌مانده: ۱۲:۰۰";draw();
+   tick=setInterval(()=>{seconds--;clock.textContent="زمان باقی‌مانده: "+Math.floor(seconds/60).toString().padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");if(seconds<=0)finish(true);},1000);
+   const submit=add(simulator,"button","btn","پایان آزمون و دریافت کارنامه");submit.type="button";submit.addEventListener("click",()=>finish(false));
+  };
+  startBtn.addEventListener("click",begin);renderHistory();
+\n  add(page,"p","ausbildung-disclaimer","این راهنما اطلاعات عمومی آموزشی است، نه مشاوره حقوقی یا تضمین مهاجرت. تصمیم ویزا فقط با مرجع رسمی است؛ برای هر پرونده، ملیت، محل اقامت، مدارک، تاریخ درخواست و مقررات روز باید جداگانه بررسی شود.");
   try{if(sessionStorage.getItem("holoyActivePage")==="holoyPageAusbildung")show();}catch(e){}
   return true;
 }
