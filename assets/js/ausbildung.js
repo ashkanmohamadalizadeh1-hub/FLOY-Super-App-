@@ -108,6 +108,78 @@ function initAusbildung() {
   link(sources,"Make it in Germany – شرایط ورود به Ausbildung","https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany/requirements");
   link(sources,"آژانس فدرال کار – وضعیت بازار آموزش ۲۰۲۵/۲۶","https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Fachstatistiken/Ausbildungsmarkt/Online-KV/Situation-Ausbildungsmarkt.html");
   link(sources,"آژانس فدرال کار – تحلیل کمبود نیروی متخصص ۲۰۲۵","https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Fachkraeftebedarf/Fachkraefteengpassanalyse/Fachkraefteengpassanalyse.html");
+
+  const testInfo=card("آزمون ورودی و استخدام Ausbildung؛ دقیقاً چه چیزهایی ممکن است؟","آزمون سراسری و یکسانی برای همه رشته‌ها وجود ندارد. نوع ارزیابی را کارفرما، مدرسه، ایالت و حرفه تعیین می‌کنند. اینجا با شکل‌های رایج و تمرین‌های نمونه آشنا شو؛ سؤال‌های زیر تمرینی‌اند و سؤال محرمانه یا تضمینی هیچ شرکت نیستند.");
+  list(testInfo,[
+   "مرحله ۱ – بررسی درخواست: رزومه، مدرک تحصیلی، نمره‌ها، سطح زبان و کامل بودن مدارک بررسی می‌شود.",
+   "مرحله ۲ – آزمون آنلاین یا حضوری (Einstellungstest): ممکن است ریاضی پایه، درصد و تناسب، درک متن آلمانی، املا، منطق، تمرکز، اطلاعات عمومی و درک فنی داشته باشد. زمان محدود است.",
+   "مرحله ۳ – مصاحبه (Vorstellungsgespräch): معرفی خود، انگیزه انتخاب رشته و شرکت، شناخت شغل، نقاط قوت و ضعف، تجربه‌های قبلی و برنامه آینده.",
+   "مرحله ۴ – Assessment-Center: بیشتر در شرکت‌های بزرگ و برخی مشاغل اداری؛ کار گروهی، حل مسئله، ارائه کوتاه، اولویت‌بندی یا ایفای نقش.",
+   "مرحله ۵ – Probearbeiten / Hospitation: حضور کوتاه در محیط کار برای مشاهده تناسب عملی؛ به‌ویژه در حرفه‌های دستی، مراقبتی و خدماتی.",
+   "مرحله ۶ – ارزیابی زبان یا مصاحبه تخصصی: ممکن است بخواهند یک دستورالعمل را بخوانی، درباره ایمنی حرف بزنی یا موقعیت کاری را به آلمانی توضیح بدهی."
+  ]);
+  para(testInfo,"نمونه ساختار آزمون: شرکت ممکن است یک آزمون ۳۰ تا ۹۰ دقیقه‌ای آنلاین بدهد، اما این زمان قانون ثابت نیست. بعضی کارفرماها فقط مصاحبه و روز آزمایشی دارند؛ بعضی‌ها چند مرحله انتخاب دارند. دعوت‌نامه و ایمیل شرکت را دقیق بخوان.");
+  link(testInfo,"راهنمای رسمی آژانس کار آلمان درباره مصاحبه و آزمون‌های انتخاب","https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/bewerbungstraining/vorstellungsgespraech-und-auswahltests");
+  link(testInfo,"راهنمای رسمی آزمون و گفت‌وگوی استخدامی به زبان ساده","https://web.arbeitsagentur.de/bildung/einfach-erklaert/bewerbungsgespraeche-einfach");
+  link(testInfo,"نمونه روند انتخاب شهر Kassel: غربالگری، آزمون و مصاحبه","https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/ausbildung/unser-bewerbungsverfahren.php");
+  const bank=card("بانک تمرین آزمون؛ دسته‌بندی بر اساس رشته","هر دسته را باز کن و سؤال‌ها را جواب بده. برای هر سؤال بازخورد می‌بینی. سطح این بانک مقدماتی تا متوسط است و باید با آگهی واقعی شرکت تطبیق داده شود.");
+  const banks=[
+   ["مشترک همه رشته‌ها – زبان، ریاضی و منطق",[
+    ["Eine Maschine produziert 12 Teile in 3 Minuten. Wie viele Teile produziert sie in 15 Minuten bei gleicher Geschwindigkeit?",["30","45","60","75"],2,"در هر دقیقه ۴ قطعه؛ در ۱۵ دقیقه ۶۰ قطعه."],
+    ["Was bedeutet „pünktlich“?",["با تأخیر","وقت‌شناس","خسته","گرسنه"],1,"pünktlich یعنی به‌موقع و وقت‌شناس."],
+    ["Welche Zahl passt? 2 – 4 – 8 – 16 – ?",["18","24","30","32"],3,"هر بار عدد دو برابر می‌شود؛ پاسخ ۳۲ است."]
+   ]],
+   ["مکانیک و تولید – Industriemechaniker / Zerspanung",[
+    ["Wozu dient eine technische Zeichnung?",["برای برنامه مرخصی","برای نمایش اندازه و شکل قطعه","برای ثبت حقوق","برای سفارش غذا"],1,"نقشه فنی شکل، اندازه، تلرانس و مشخصات قطعه را نشان می‌دهد."],
+    ["Was ist bei einer rotierenden Maschine besonders wichtig?",["لباس گشاد","حذف حفاظ","رعایت حفاظ و دستور ایمنی","عجله کردن"],2,"ایمنی و حفاظ دستگاه اولویت دارد؛ لباس گشاد نزدیک قطعات چرخان خطرناک است."],
+    ["Ein Werkstück ist 50 mm lang. Es wird um 2 mm gekürzt. Wie lang ist es?",["48 mm","50 mm","52 mm","58 mm"],0,"۵۰ منهای ۲ برابر ۴۸ میلی‌متر است."]
+   ]],
+   ["برق و مکاترونیک – Elektroniker / Mechatroniker",[
+    ["Welche Einheit wird für elektrische Spannung verwendet?",["Ampere","Volt","Watt","Meter"],1,"واحد اختلاف پتانسیل الکتریکی ولت (Volt) است."],
+    ["Was bedeutet eine Warnleuchte an einer Maschine?",["می‌توان آن را نادیده گرفت","باید طبق دستورالعمل بررسی شود","باید سریع دستگاه را باز کرد","همیشه خطای بی‌اهمیت است"],1,"چراغ هشدار باید طبق دستورالعمل ایمنی بررسی و به مسئول مربوط گزارش شود."],
+    ["Welche Aufgabe hat ein Sensor?",["اندازه‌گیری یا تشخیص وضعیت","افزایش حقوق","تمیزکردن کف","چاپ قرارداد"],0,"سنسور کمیت یا وضعیت را تشخیص می‌دهد و سیگنال می‌فرستد."]
+   ]],
+   ["پرستاری و مراقبت – Pflegefachfrau / Pflegefachmann",[
+    ["Was ist bei der Händehygiene wichtig?",["فقط آخر شیفت","قبل و بعد از تماس طبق دستورالعمل بهداشت","فقط وقتی دست کثیف دیده شود","نیازی نیست"],1,"بهداشت دست طبق موقعیت‌های تعیین‌شده و دستورالعمل مرکز انجام می‌شود."],
+    ["Ein Patient hat Schmerzen. Was tun Sie zuerst?",["نادیده گرفتن","گوش دادن، ارزیابی و اطلاع به پرستار مسئول","دادن دارو بدون اجازه","ترک اتاق"],1,"درد باید جدی گرفته، ارزیابی و در چارچوب صلاحیت به مسئول گزارش شود."],
+    ["Was bedeutet Schweigepflicht?",["انتشار اطلاعات بیمار","حفظ محرمانگی اطلاعات بیمار","صحبت درباره بیمار در شبکه اجتماعی","دادن پرونده به دوستان"],1,"اطلاعات بیمار محرمانه است و فقط در چارچوب مجاز به اشتراک گذاشته می‌شود."]
+   ]],
+   ["فناوری اطلاعات – Fachinformatiker",[
+    ["Was ist ein Betriebssystem?",["نرم‌افزار مدیریت منابع رایانه","نوعی کابل","صفحه‌کلید","چاپگر"],0,"سیستم‌عامل سخت‌افزار و منابع رایانه را مدیریت می‌کند."],
+    ["Was macht ein sicheres Passwort aus?",["نام کوچک","123456","ترکیب طولانی و منحصربه‌فرد","یک رمز برای همه حساب‌ها"],2,"رمز طولانی، منحصربه‌فرد و ترجیحاً همراه با مدیریت امن رمز مناسب‌تر است."],
+    ["Was bedeutet Fehleranalyse?",["حذف تصادفی فایل‌ها","بررسی منظم علت خطا","خاموش کردن همه سیستم‌ها","تغییر رمز دیگران"],1,"تحلیل خطا یعنی بررسی شواهد و یافتن علت اصلی مشکل."]
+   ]],
+   ["فروش و امور اداری – Einzelhandel / Büromanagement",[
+    ["Ein Kunde ist unzufrieden. Wie reagieren Sie?",["بحث و جدل","گوش دادن محترمانه و بررسی راه‌حل","نادیده گرفتن","قطع مکالمه"],1,"گوش دادن فعال، آرامش و بررسی راه‌حل مطابق مقررات شرکت."],
+    ["Was gehört zu einer guten E-Mail?",["موضوع روشن و لحن محترمانه","فقط حروف بزرگ","بدون سلام","اطلاعات ناقص"],0,"موضوع روشن، سلام، متن دقیق و امضای مناسب."],
+    ["Ein Produkt kostet 80 Euro und hat 25 Prozent Rabatt. Wie viel kostet es?",["20 یورو","55 یورو","60 یورو","65 یورو"],2,"۲۵ درصد ۸۰ برابر ۲۰ است؛ قیمت نهایی ۶۰ یورو می‌شود."]
+   ]],
+   ["لجستیک و انبار – Fachlagerist / Lagerlogistik",[
+    ["Was bedeutet „Bestandskontrolle“?",["کنترل موجودی کالا","تمیزکردن دفتر","مصاحبه شغلی","برنامه تعطیلات"],0,"کنترل موجودی یعنی تطبیق موجودی واقعی و ثبت‌شده."],
+    ["Warum ist Ladungssicherung wichtig?",["برای زیبایی","برای جلوگیری از جابه‌جایی و حادثه","برای افزایش وزن","برای سرعت بیشتر"],1,"مهار بار از سقوط، جابه‌جایی و تصادف جلوگیری می‌کند."],
+    ["Im Lager sind 120 Kartons. 35 werden versendet. Wie viele bleiben?",["75","80","85","95"],2,"۱۲۰ منهای ۳۵ برابر ۸۵ کارتن است."]
+   ]],
+   ["هتل، رستوران و آشپزی – Hotelfach / Koch",[
+    ["Was ist bei der Arbeit mit Lebensmitteln besonders wichtig?",["بهداشت و نگهداری درست","استفاده از مواد تاریخ‌گذشته","بی‌توجهی به دما","عدم شست‌وشوی دست"],0,"بهداشت مواد غذایی، دمای مناسب و جلوگیری از آلودگی متقاطع ضروری است."],
+    ["Ein Gast fragt nach einem Gericht ohne Nüsse. Was tun Sie?",["حدس زدن","بررسی مواد و خطر آلودگی و پرسش از مسئول آشپزخانه","قول قطعی بدون بررسی","نادیده گرفتن حساسیت"],1,"حساسیت غذایی جدی است؛ مواد و احتمال تماس متقاطع باید بررسی شود."],
+    ["Was bedeutet Reservierung?",["صورتحساب","رزرو","شکایت","مرخصی"],1,"Reservierung یعنی رزرو میز یا اتاق."]
+   ]]
+  ];
+  banks.forEach((group,gi)=>{const d=add(bank,"details","ausbildung-lesson");if(gi===0)d.open=true;add(d,"summary","",group[0]);group[1].forEach((q,qi)=>{const item=add(d,"div","ausbildung-question");add(item,"strong","",(qi+1)+". "+q[0]);const fb=add(item,"p","holoy-feedback","");q[1].forEach((answer,ai)=>{const b=add(item,"button","holoy-option",answer);b.type="button";b.addEventListener("click",()=>{if(item.dataset.done)return;item.dataset.done="1";item.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("correct");if(k===ai&&ai!==q[2])x.classList.add("wrong");});fb.textContent=(ai===q[2]?"آفرین، درست است. ":"پاسخ درست: "+q[1][q[2]]+". ")+q[3];});});});});
+  const interview=card("تجربه ایرانی‌هایی که مسیر Ausbildung را طی کرده‌اند","این‌ها روایت‌ها و گزارش‌های منتشرشده توسط مراکز آموزشی، نهادهای رسمی یا رسانه‌ها هستند. همه‌شان الزاماً مهاجرت مستقیم از ایران با ویزای Ausbildung نبوده‌اند؛ مسیر هر نفر را جداگانه مشخص کرده‌ایم تا تجربه‌ها با هم اشتباه نشوند.");
+  const stories=[
+   ["صنعت و برق – امیر، Siemens","در روایت Einfach Zukunft، امیر ۳۳ ساله و اهل ایران معرفی شده؛ در ایران مهندسی برق خوانده و پس از ورود به آلمان در Siemens دوره Elektroniker für Betriebstechnik را گذرانده/می‌گذراند. در بخش‌های مختلف از جمله نگهداری، الکترونیک و مکاترونیک کار کرده و از تعمیر و ساخت تجهیزات و بررسی ایمنی گفته است. گزارش می‌گوید از سال ۲۰۱۴ در آلمان بوده؛ پس این نمونه مسیر مهاجرت مستقیم از بیرون آلمان با قرارداد Ausbildung را ثابت نمی‌کند.","https://www.einfachzukunft.de/en/amir/"],
+   ["IT و برنامه‌نویسی – نسیم شهبازی","گزارش رسانه‌ای با همکاری IHK Rems-Murr می‌گوید نسیم شهبازی در فوریه ۲۰۲۰ از ایران وارد آلمان شد؛ در ایران کارشناسی فیزیک و کارشناسی ارشد مکانیک داشت و سابقه مهندسی داشت. پس از چالش یادگیری زبان و دشواری ورود به کار، با پشتیبانی مشاوران ادغام IHK وارد Ausbildung به‌عنوان Fachinformatikerin für Anwendungsentwicklung شد. این نمونه نشان می‌دهد تغییر مسیر حرفه‌ای ممکن است، اما زمان و پشتیبانی می‌خواهد.","https://www.bkz.de/nachrichten/wie-aus-fluechtlingen-fachkraefte-werden-175485.html"],
+   ["پرستاری – شادنام کفاش و آیدا کرم‌وند","طبق گزارش رسمی Klinikum Landsberg، این دو ایرانی از اوت ۲۰۲۴ در آلمان بودند و از اول سپتامبر همان سال دوره سه‌ساله Pflegefachfrau را آغاز کردند. هر دو جداگانه به‌صورت آنلاین درخواست داده بودند و پس از ورود در همان مرکز با هم آشنا شدند. این یک نمونه مشخص از پذیرش در آموزش پرستاری است؛ جزئیات ویزا و سطح زبان در گزارش ذکر نشده است.","https://www.klinikum-landsberg.de/iran/"],
+   ["دستیار دندان‌پزشکی – شانیه اشنا","مصاحبه JAzA با شانیه اشنا می‌گوید او ایرانی است، برای تحصیل به اوکراین رفته بود و پس از شروع جنگ به آلمان آمد. حدود ۹ ماه پس از ورود، Ausbildung دستیار دندان‌پزشکی (ZFA) را آغاز کرد و با نتیجه بسیار خوب به پایان رساند. این مسیر پس از ورود به آلمان بوده، نه نمونه مهاجرت مستقیم از ایران با ویزای Ausbildung.","https://www.jaza.berlin/news/artikel/stimme-aus-der-praxis-shania-ashna.html"],
+   ["دستیار دندان‌پزشکی در مونیخ – نگین تخشا","وزارت اقتصاد ایالت بایرن در ویدئوی منتشرشده در ژانویه ۲۰۲۶ مسیر نگین تخشا را روایت می‌کند: او در ایران حقوق خوانده و سپس از طریق آموزش دوگانه وارد حرفه دستیار دندان‌پزشکی در مونیخ شده است. در مصاحبه از مانع زبان و نقش صبر و حمایت همکارانش می‌گوید. جزئیات دقیق نوع اقامت در این معرفی ذکر نشده است.","https://www.stmwi.bayern.de/mediathek/videos/56988-courage-for-a-new-start-negins-path-as-a-dental-assistant/"],
+   ["خدمات و استخر – آرمین نصیرزاد","در مصاحبه IHK Hannover آمده آرمین نصیرزاد دو سال پیش از ایران به آلمان آمده، در ایران غواص حرفه‌ای بوده و مدرک کارشناسی داشته است. در Hann. Münden دوره Fachangestellter für Bäderbetriebe را می‌گذراند و به‌دلیل عملکرد آموزشی خوب، امکان کوتاه‌کردن دوره به میزان یک سال برایش فراهم شده؛ حمایت زبانی اختصاصی هم نقش داشته است.","https://www.ihk.de/hannover/hauptnavigation/ausbildung-und-weiterbildung/fachkraefte/welcome-business-center-ihk/nuif-regionalbotschafter-iv-6837182"],
+   ["بانکداری – امیررضا چشمی","گزارش آژانس فدرال کار در فوریه ۲۰۲۶ می‌گوید امیررضا چشمی، ۲۵ ساله و اهل ایران، پس از یک دوره دو هفته‌ای آشنایی/کارآموزی در بانک VR-Bank در آگوست ۲۰۲۴ Ausbildung بانکداری (Bankkaufmann) را آغاز کرد. این تجربه اهمیت فرصت آزمایشی و نشان دادن انگیزه در محیط واقعی کار را نشان می‌دهد.","https://www.arbeitsagentur.de/faktor-a/mitarbeiter-finden/vom-praktikum-zur-ausbildung-so-funktioniert-es"],
+   ["شیمی و صنعت – سومور عباسی","گزارش IHK Nord Westfalen از سومور عباسی، ۲۴ ساله از تهران، می‌گوید با علاقه به شیمی و علوم طبیعی برای فعالیت در یک شرکت تولید پوشش و رنگ صنعتی انتخاب شد. گزارش بیشتر درباره جذب نیروی متخصص و روند اداری تسریع‌شده است؛ آن را نمونه موفق مسیر Ausbildung معرفی نمی‌کنیم، بلکه نمونه ورود ایرانی متخصص به صنعت و نقش پشتیبانی IHK می‌دانیم.","https://www.ihk.de/nordwestfalen/wirtschaftsspiegel-online/im-fokus/fachkraefte-aus-der-ferne-5664430"]
+  ];
+  stories.forEach((s,i)=>{const d=add(interview,"details","ausbildung-lesson");if(i===0)d.open=true;add(d,"summary","",s[0]);para(d,s[1]);link(d,"خواندن مصاحبه / گزارش اصلی",s[2]);});
+  para(interview,"نکته تحلیلی مشترک: زبان کاربردی، درخواست مستقیم و هدفمند، نشان دادن انگیزه، انعطاف در انتخاب شهر/رشته، دوره آزمایشی یا حمایت آموزشی و پیگیری مدارک، در چند روایت تکرار می‌شود. اما هیچ‌کدام تضمین نمی‌کند همان نتیجه برای متقاضی دیگری تکرار شود.");
+
   add(page,"p","ausbildung-disclaimer","این راهنما اطلاعات عمومی آموزشی است، نه مشاوره حقوقی یا تضمین مهاجرت. تصمیم ویزا فقط با مرجع رسمی است؛ برای هر پرونده، ملیت، محل اقامت، مدارک، تاریخ درخواست و مقررات روز باید جداگانه بررسی شود.");
   try{if(sessionStorage.getItem("holoyActivePage")==="holoyPageAusbildung")show();}catch(e){}
   return true;
