@@ -1,5 +1,5 @@
-const CACHE='holoy-a1-v38';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./assets/css/holoy.css?v=29','./assets/js/core.js?v=24','./assets/js/dictionary.js?v=23','./assets/js/grammar.js?v=23','./assets/js/exams.js?v=23','./assets/js/init.js?v=23','./assets/js/skills.js?v=27','./assets/js/personal.js?v=1','./assets/js/ausbildung.js?v=6','./assets/css/ausbildung.css?v=5'];
+const CACHE='holoy-a1-v39';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./assets/css/holoy.css?v=29','./assets/js/core.js?v=24','./assets/js/dictionary.js?v=23','./assets/js/grammar.js?v=23','./assets/js/exams.js?v=23','./assets/js/init.js?v=23','./assets/js/skills.js?v=28','./assets/js/personal.js?v=1','./assets/js/ausbildung.js?v=6','./assets/css/ausbildung.css?v=5'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('holoy-a1-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
