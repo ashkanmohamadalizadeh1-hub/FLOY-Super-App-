@@ -123,8 +123,8 @@ function initAusbildung() {
    ["آیا کمبود نیرو در یک حرفه، قرارداد و ویزا را تضمین می‌کند؟",["بله","خیر"],1,"خیر؛ باید موقعیت واقعی، شرایط شرکت و شرایط ویزا را جداگانه احراز کنی."]
   ];
   let score=0,answered=0;
-  qs.forEach((q,i)=>{const item=add(quiz,"div","ausbildung-question");add(item,"strong","",(i+1)+". "+q[0]);const fb=add(item,"p","holoy-feedback","");q[1].forEach((a,j)=>{const b=add(item,"button","holoy-option",a);b.type="button";b.addEventListener("click",()=>{if(item.dataset.done)return;item.dataset.done="1";answered++;if(j===q[2])score++;item.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("correct");if(k===j&&j!==q[2])x.classList.add("wrong");});fb.textContent=(j===q[2]?"درست است. ":"پاسخ درست: "+q[1][q[2]]+". ")+q[3];if(answered===qs.length)result.textContent="نتیجه: "+score+" از "+qs.length+" پاسخ درست.";});});});
-  const result=add(quiz,"p","ausbildung-result","بعد از پاسخ به همه سؤال‌ها، نتیجه اینجا نمایش داده می‌شود.");
+  qs.forEach((q,i)=>{const item=add(quiz,"div","ausbildung-question");add(item,"strong","",(i+1)+". "+q[0]);const fb=add(item,"p","holoy-feedback","");q[1].forEach((a,j)=>{const b=add(item,"button","holoy-option",a);b.type="button";b.addEventListener("click",()=>{if(item.dataset.done)return;item.dataset.done="1";answered++;if(j===q[2])score++;item.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("correct");if(k===j&&j!==q[2])x.classList.add("wrong");});fb.textContent=(j===q[2]?"درست است. ":"پاسخ درست: "+q[1][q[2]]+". ")+q[3];if(answered===qs.length)quizResult.textContent="نتیجه: "+score+" از "+qs.length+" پاسخ درست.";});});});
+  const quizResult=add(quiz,"p","ausbildung-result","بعد از پاسخ به همه سؤال‌ها، نتیجه اینجا نمایش داده می‌شود.");
   const sources=card("منابع رسمی برای بررسی اطلاعات به‌روز","محتوای این راهنما بر اساس منابع رسمی زیر تدوین شده است. مقررات و مبالغ ممکن است به‌روزرسانی شوند.");
   link(sources,"Make it in Germany – ویزای آموزش حرفه‌ای","https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training");
   link(sources,"Make it in Germany – شرایط ورود به Ausbildung","https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany/requirements");
@@ -265,7 +265,8 @@ function initAusbildung() {
    const submit=add(simulator,"button","btn","پایان آزمون و دریافت کارنامه");submit.type="button";submit.addEventListener("click",()=>finish(false));
   };
   startBtn.addEventListener("click",begin);renderHistory();
-\n  add(page,"p","ausbildung-disclaimer","این راهنما اطلاعات عمومی آموزشی است، نه مشاوره حقوقی یا تضمین مهاجرت. تصمیم ویزا فقط با مرجع رسمی است؛ برای هر پرونده، ملیت، محل اقامت، مدارک، تاریخ درخواست و مقررات روز باید جداگانه بررسی شود.");
+
+  add(page,"p","ausbildung-disclaimer","این راهنما اطلاعات عمومی آموزشی است، نه مشاوره حقوقی یا تضمین مهاجرت. تصمیم ویزا فقط با مرجع رسمی است؛ برای هر پرونده، ملیت، محل اقامت، مدارک، تاریخ درخواست و مقررات روز باید جداگانه بررسی شود.");
   try{if(sessionStorage.getItem("holoyActivePage")==="holoyPageAusbildung")show();}catch(e){}
   return true;
 }
