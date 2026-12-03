@@ -27,7 +27,8 @@ const defs=[
  ["Dictionary","دیکشنری","holoyPageDictionary"],
  ["Exams","آزمون‌ها","holoyPageExams"],
  ["Progress","کارنامه","holoyPageProgress"],
- ["Extras","بیشتر","holoyPageExtras"]
+ ["Extras","بیشتر","holoyPageExtras"],
+ ["Ausbildung","آوسبیلدونگ","holoyPageAusbildung"]
 ];
 const pageMap={};
 defs.forEach((d,i)=>{
