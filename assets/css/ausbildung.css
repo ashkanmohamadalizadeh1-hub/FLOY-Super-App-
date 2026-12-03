@@ -1,0 +1,44 @@
+/* Holoy Ausbildung: expanded guide */
+.ausbildung-panel{display:flex;flex-direction:column;gap:9px}
+.ausbildung-note,.ausbildung-disclaimer{font-size:12px;color:#52708b;background:#eef6ff;border:1px solid #cfe2f5;border-radius:11px;padding:11px}
+.ausbildung-progress-label{font-size:13px;color:#2678b6}
+.ausbildung-progress-track{height:10px;border-radius:99px;background:#dcebf8;overflow:hidden}
+.ausbildung-progress-fill{display:block;width:0;height:100%;background:#4b9bcf;transition:width .2s ease}
+.ausbildung-lesson{background:#f8fbff;border:1px solid #d0e2f2;border-radius:14px;padding:13px;margin:9px 0}
+.ausbildung-lesson summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:bold;color:#245b8b}
+.ausbildung-lesson p{font-size:13px;color:#46637d}
+.ausbildung-complete{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:#2678a8}
+.ausbildung-complete input{width:18px;height:18px;accent-color:#328bc2}
+.ausbildung-list{padding-right:22px;margin:4px 0}
+.ausbildung-list li{margin:7px 0;color:#3e5e79;font-size:13px}
+.ausbildung-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ausbildung-fact{display:flex;flex-direction:column;gap:7px;padding:12px;background:#edf6ff;border:1px solid #cfe2f5;border-radius:13px}
+.ausbildung-fact strong{font-size:24px;color:#287bb8;direction:ltr;text-align:right}
+.ausbildung-fact span{font-size:12px;color:#4f6b85}
+.ausbildung-link{display:block;color:#176ca9;text-decoration:underline;text-underline-offset:3px;padding:7px 0;font-size:13px;overflow-wrap:anywhere}
+.ausbildung-visa-route{padding:13px;margin:10px 0;background:#f2f8ff;border:1px solid #cbdff2;border-radius:13px}
+.ausbildung-visa-route h4{margin:0;color:#226da7}
+.ausbildung-rating{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #d9e7f4;font-size:13px}
+.ausbildung-rating span{flex:1}
+.ausbildung-select{min-width:120px;padding:9px;border:1px solid #c6dced;border-radius:10px;background:#fff;color:#254d70;font:inherit}
+.ausbildung-phrase-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #d9e7f4}
+.ausbildung-phrase-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ausbildung-phrase-row strong{direction:ltr;text-align:left;font-size:13px;color:#246da5}
+.ausbildung-phrase-row span{font-size:12px;color:#58738c}
+.ausbildung-question{padding:11px 0;border-bottom:1px solid #d9e7f4}
+.ausbildung-question>strong{display:block;margin-bottom:8px}
+.ausbildung-result{font-weight:bold;color:#2678a8}
+@media(max-width:600px){.ausbildung-facts{grid-template-columns:1fr}.ausbildung-rating{align-items:flex-start;flex-direction:column}.ausbildung-lesson summary{align-items:flex-start;flex-direction:column}}
+/* Soft German flag wash in the actual top brand header */
+.top{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:14px 18px 22px;margin-bottom:12px;background:#edf6ff;border:1px solid #d7e8f7}
+.top:before{content:"";position:absolute;inset:-20px;z-index:-2;background:linear-gradient(to bottom,#17191f 0 33.333%,#d63843 33.333% 66.666%,#edc34d 66.666% 100%);filter:blur(19px);opacity:.30;transform:scale(1.08)}
+.top:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#ffffffd9 0%,#ffffffb8 45%,#e8f4ffce 100%)}
+.top>*{position:relative;z-index:1}
+
+.ausbildung-question{margin:9px 0;padding:12px;background:#f8fbff;border:1px solid #d5e6f4;border-radius:12px}
+.ausbildung-question>strong{display:block;margin-bottom:9px;direction:ltr;text-align:left;line-height:1.6}
+.ausbildung-question button{display:block;width:100%;text-align:right;margin:5px 0;padding:9px 11px;border:1px solid #cbdff0;border-radius:9px;background:#fff;color:#315d7d;font:inherit;font-size:13px}
+.ausbildung-question button:disabled{opacity:.9}
+.ausbildung-question button.correct{border-color:#3a9b70;background:#e8f7ef;color:#17633f}
+.ausbildung-question button.wrong{border-color:#cf6d6d;background:#fff0f0;color:#9c3333}
+.ausbildung-question .holoy-feedback{font-size:12px;line-height:1.7;color:#46637d}
