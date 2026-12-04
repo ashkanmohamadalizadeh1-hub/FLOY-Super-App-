@@ -14,7 +14,143 @@
 
 /* FLOY v3 learning lab */
 .lab-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab-topic{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px}.lab-topic.active{background:var(--gold);color:#182438;font-weight:bold}.lab-example{background:#0d192b;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.lab-example b{color:var(--gold)}.lab-question{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:12px}.lab-answer{display:block;width:100%;text-align:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}.lab-answer:disabled{opacity:.8}.lab-search{width:100%;background:#0d192b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.lab-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lab-result strong{direction:ltr;unicode-bidi:plaintext}.lab-note{color:var(--muted);font-size:13px}.audio-btn{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;margin:3px 5px;border:1px solid #4774a0;border-radius:10px;background:linear-gradient(135deg,#294b70,#1b3454);color:#eaf4ff;font-size:16px;box-shadow:0 2px 8px #0003;vertical-align:middle}.audio-btn:active{transform:scale(.96)}.sentence-line{display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}.score-bars{display:flex;align-items:flex-end;gap:8px;min-height:150px;padding:12px 4px 4px;border-bottom:1px solid var(--line);overflow-x:auto}.score-bar-item{min-width:42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:138px}.score-bar-fill{width:24px;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,var(--mint),#318e77)}.score-bar-item small{font-size:10px;color:var(--muted)}.score-candles{overflow-x:auto;padding:8px 0}.score-candles svg{display:block;min-width:320px;width:100%;height:auto}.score-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:4px 0 12px}.score-legend span{display:inline-flex;align-items:center;gap:5px}.score-dot{width:9px;height:9px;border-radius:2px;display:inline-block}.lesson-teaching{margin:12px 0}.lesson-teaching h4{color:var(--gold);margin:12px 0 5px}.lesson-teaching table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.lesson-teaching td,.lesson-teaching th{border:1px solid var(--line);padding:7px;text-align:center}.lesson-teaching th{color:var(--gold);background:#17263d}.lesson-teaching .example-pair{background:#0d192b;border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0}
-.dict-entry{padding:13px 0;border-bottom:1px solid var(--line)}.dict-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.dict-head strong{display:block;color:var(--gold);font-size:19px}.dict-head small{display:block;color:var(--muted)}.dict-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.dict-forms>div{background:#0d192b;border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}.dict-forms b{display:block;color:var(--mint);font-size:11px}.dict-forms span{display:block;direction:ltr;text-align:left;font-size:13px;overflow-wrap:anywhere}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.bottom-nav button{border:1px solid #49698c;background:#1b3454;color:#fff;border-radius:14px;padding:8px 22px;display:flex;align-items:center;gap:9px;font-weight:bold}.bottom-nav button span:first-child{font-size:20px}.footer{padding-bottom:90px}@media(max-width:600px){.dict-forms{grid-template-columns:1fr}}
+.dict-entry{padding:13px 0;border-bottom:1px solid var(--line)}.dict-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.dict-head strong{display:block;color:var(--gold);font-size:19px}.dict-head small{display:block;color:var(--muted)}.dict-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.dict-forms>div{background:#0d192b;border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}.dict-forms b{display:block;color:var(--mint);font-size:11px}.dict-form-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.dict-form-head .audio-btn{flex:0 0 auto;width:30px;height:28px;padding:2px;font-size:13px;margin:0}.dict-forms span{margin-top:5px;line-height:1.75;unicode-bidi:isolate}.dict-forms span{display:block;direction:ltr;text-align:left;font-size:13px;overflow-wrap:anywhere}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.bottom-nav button{border:1px solid #49698c;background:#1b3454;color:#fff;border-radius:14px;padding:8px 22px;display:flex;align-items:center;gap:9px;font-weight:bold}.bottom-nav button span:first-child{font-size:20px}.footer{padding-bottom:90px}@media(max-width:600px){.dict-forms{grid-template-columns:1fr}}
+
+/* Holoy Smart UI — unified visual system */
+:root{
+ --bg:#081321;--panel:#111f33;--panel2:#182b43;--line:#2b4562;
+ --text:#f2f6fc;--muted:#a9bbd0;--gold:#f3c96f;--mint:#76dfba;
+ --blue:#91bcf4;--red:#ff929b;--surface-shadow:0 14px 36px #02091455;
+ --radius-lg:22px;--radius-md:15px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+ background:
+ radial-gradient(ellipse at 12% 18%,#203c5a66 0,transparent 34%),
+ radial-gradient(ellipse at 92% 45%,#1a345044 0,transparent 32%),
+ linear-gradient(160deg,#081321 0%,#0b1728 52%,#0a1422 100%);
+}
+.wrap{max-width:1180px;padding:22px 24px 36px}
+.top{position:relative;padding:14px 2px 25px}
+.brand{gap:13px}
+.logo{width:50px;height:50px;border-radius:17px;box-shadow:0 7px 20px #e6b95a30;letter-spacing:-1px}
+.brand b{font-size:22px;font-weight:800;letter-spacing:.2px}
+.pill,.tag{border-color:#3a5675;background:#162941;color:#f5d58c}
+.hero{
+ position:relative;overflow:hidden;isolation:isolate;
+ background:linear-gradient(115deg,#1d3a5b 0%,#142a45 58%,#1b304a 100%);
+ border:1px solid #456585;border-radius:28px;padding:clamp(23px,4vw,38px);
+ box-shadow:var(--surface-shadow);
+}
+.hero:after{content:"";position:absolute;z-index:-1;width:270px;height:270px;border:1px solid #ffffff12;border-radius:50%;left:-85px;bottom:-170px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.hero h1{font-weight:850;letter-spacing:-.6px}
+.hero p{max-width:620px;line-height:2}
+.hero-art{font-size:clamp(66px,9vw,100px)}
+.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;box-shadow:0 5px 15px #e2b65b20}
+.btn:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 9px 22px #0004}
+.btn.secondary{box-shadow:none}
+.card,.stat{
+ background:linear-gradient(150deg,#14243a 0%,#101d30 100%);
+ border:1px solid #2c4562;border-radius:var(--radius-lg);
+ box-shadow:0 8px 25px #02091426;
+}
+.card{padding:clamp(15px,2.4vw,21px)}
+.stat{position:relative;overflow:hidden;padding:17px}
+.stat:after{content:"";position:absolute;width:72px;height:72px;border-radius:50%;background:#f3c96f0b;left:-23px;bottom:-35px}
+.stat strong{font-size:clamp(21px,3vw,26px);font-weight:800}
+.section-head{margin:27px 0 13px;gap:12px}
+.section-head h2{font-size:clamp(17px,2.5vw,20px);font-weight:800;letter-spacing:-.2px}
+.progress{height:9px;background:#263b55;border:1px solid #324c68}
+.progress span{background:linear-gradient(90deg,#61cda5,#a4edcf);border-radius:99px;box-shadow:0 0 12px #76dfba55}
+.tabs,.lab-topics{scrollbar-width:thin}
+.tab,.lab-topic{transition:all .16s ease}
+.tab:hover,.lab-topic:hover{border-color:#7698bb;color:#fff;transform:translateY(-1px)}
+.tab.active,.lab-topic.active{background:linear-gradient(135deg,#f3d58f,#e7b958);border-color:#f6d995;color:#17263a;box-shadow:0 5px 15px #e6b95a22}
+.grid{gap:15px}
+.lesson{background:linear-gradient(145deg,#172b44,#122239);border:1px solid #304b68;border-radius:17px;padding:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.lesson:hover{transform:translateY(-2px);border-color:#6484a5;box-shadow:0 10px 24px #02091444}
+.lesson .num{background:linear-gradient(145deg,#2c4969,#203954);border:1px solid #496789}
+.lesson h3{font-weight:750}
+.quiz-option,.lab-answer,.daily-task,.exam-module,.grammar-box,.lab-example,.dict-forms>div{
+ border-color:#304a67;background:linear-gradient(145deg,#192d46,#14243a);
+ border-radius:var(--radius-md);
+}
+.quiz-option,.lab-answer{transition:border-color .15s,background .15s,transform .15s}
+.quiz-option:hover,.lab-answer:hover{border-color:#e8c575;transform:translateX(-2px)}
+.grammar-box{padding:17px}
+.grammar-box h4,.lesson-teaching h4{font-weight:800}
+.field,.lab-search{background:#0b1829;border-color:#38536f;transition:border-color .15s,box-shadow .15s}
+.field:focus,.lab-search:focus{outline:none;border-color:#8db7e7;box-shadow:0 0 0 3px #8db7e722}
+.audio-btn{border-color:#547ca4;background:linear-gradient(135deg,#31577d,#1d3a5b);border-radius:11px}
+.daily-task{padding:12px 14px}
+.daily-task.done{background:#153a34;border-color:#4fbd98}
+.exam-module{padding:17px}
+.exam-module>b{font-size:15px}
+.lab-question{border-color:#38536f;background:#101f33}
+.lab-result{padding:13px 3px}
+.dict-entry{padding:16px 3px}
+.dict-head strong{font-size:20px}
+.score-bars{border-color:#3a526e}
+.bottom-nav{background:#091523eF;border-top-color:#30445e;box-shadow:0 -8px 28px #02091455}
+.bottom-nav button{background:linear-gradient(135deg,#294b70,#1a3452);border-color:#6487ad;box-shadow:0 4px 16px #0004}
+.footer{color:#8ea4bd}
+button:focus-visible{outline:2px solid #f3c96f;outline-offset:3px}
+@media(min-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{gap:14px}
+ .panel{margin-top:17px}
+}
+@media(max-width:700px){
+ .wrap{padding:12px 13px 28px}
+ .top{padding:10px 1px 18px}
+ .logo{width:44px;height:44px;border-radius:14px}
+ .brand b{font-size:20px}
+ .hero{border-radius:22px;padding:22px 19px}
+ .hero h1{font-size:clamp(25px,7vw,34px)}
+ .stats{gap:9px;margin:13px 0 20px}
+ .stat{border-radius:16px}
+ .section-head{margin-top:23px}
+ .lesson{padding:12px}
+ .bottom-nav{padding-left:10px;padding-right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Brand header lock: keep the approved Holoy identity unchanged */
+.top{padding:12px 0 24px}
+.top .brand{gap:12px}
+.top .logo{width:46px;height:46px;border-radius:15px;box-shadow:none;letter-spacing:normal}
+.top .brand b{font-size:20px;font-weight:700;letter-spacing:.3px}
+.top .brand small{font-size:11px;color:var(--muted)}
+.top .brand .owner{font-size:9px;color:#8195b0;line-height:1.35;margin-top:1px;letter-spacing:.15px}
+@media(max-width:700px){
+ .top{padding:10px 1px 18px}
+ .top .logo{width:44px;height:44px;border-radius:14px}
+ .top .brand b{font-size:20px}
+}
+@media(max-width:560px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero-art{font-size:64px}
+}
+
+
+/* Collapsible learning folders */
+.section-folder{margin:14px 0;border:1px solid #38536f;border-radius:18px;background:linear-gradient(145deg,#13243a,#0f1d30);overflow:hidden;box-shadow:0 8px 22px #02091426}
+.section-folder>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;color:var(--text);font-weight:800;min-height:58px}
+.section-folder>summary::-webkit-details-marker{display:none}
+.section-folder>summary:after{content:"باز کردن";margin-right:auto;color:var(--mint);font-size:11px;font-weight:600}
+.section-folder[open]>summary:after{content:"بستن"}
+.folder-chevron{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#294665;color:var(--gold);font-size:20px;transition:transform .18s}
+.section-folder[open] .folder-chevron{transform:rotate(180deg)}
+.section-folder> :not(summary){margin-left:12px;margin-right:12px}
+.section-folder> :last-child{margin-bottom:13px}
+.section-folder .section-head{margin:12px 0}
+.section-folder[open]>summary{border-bottom:1px solid #304a67;background:#192d46}
+@media(max-width:600px){.section-folder>summary{padding:13px;font-size:14px}.section-folder> :not(summary){margin-left:9px;margin-right:9px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">H</div><div><b>Holoy</b><small>by FLOY</small><small class="owner">Ashkan Mohamad Alizadeh</small></div></div><span class="pill">سطح A1 · مبتدی</span></header>
@@ -162,6 +298,114 @@ const dictionaryWords=[
 {de:"schön",fa:"زیبا",type:"صفت",kind:"adj",compare:"schön → schöner → am schönsten"},
 {de:"teuer",fa:"گران",type:"صفت",kind:"adj",compare:"teuer → teurer → am teuersten"},
 {de:"kalt",fa:"سرد",type:"صفت",kind:"adj",compare:"kalt → kälter → am kältesten"}
+,
+{de:"die Mutter",fa:"مادر",type:"اسم",kind:"noun",article:"die",plural:"die Mütter",example:"Meine Mutter ist nett."},
+{de:"der Vater",fa:"پدر",type:"اسم",kind:"noun",article:"der",plural:"die Väter",example:"Mein Vater arbeitet."},
+{de:"das Kind",fa:"کودک",type:"اسم",kind:"noun",article:"das",plural:"die Kinder",example:"Das Kind spielt."},
+{de:"der Bruder",fa:"برادر",type:"اسم",kind:"noun",article:"der",plural:"die Brüder",example:"Mein Bruder ist hier."},
+{de:"die Schwester",fa:"خواهر",type:"اسم",kind:"noun",article:"die",plural:"die Schwestern",example:"Meine Schwester lernt Deutsch."},
+{de:"der Mann",fa:"مرد؛ شوهر",type:"اسم",kind:"noun",article:"der",plural:"die Männer",example:"Der Mann kommt heute."},
+{de:"die Frau",fa:"زن؛ همسر",type:"اسم",kind:"noun",article:"die",plural:"die Frauen",example:"Die Frau spricht Deutsch."},
+{de:"der Name",fa:"نام",type:"اسم",kind:"noun",article:"der",plural:"die Namen",example:"Wie ist dein Name?"},
+{de:"die Adresse",fa:"نشانی",type:"اسم",kind:"noun",article:"die",plural:"die Adressen",example:"Wie ist Ihre Adresse?"},
+{de:"die Telefonnummer",fa:"شماره تلفن",type:"اسم",kind:"noun",article:"die",plural:"die Telefonnummern",example:"Meine Telefonnummer ist neu."},
+{de:"das Zimmer",fa:"اتاق",type:"اسم",kind:"noun",article:"das",plural:"die Zimmer",example:"Das Zimmer ist hell."},
+{de:"die Küche",fa:"آشپزخانه",type:"اسم",kind:"noun",article:"die",plural:"die Küchen",example:"Die Küche ist sauber."},
+{de:"das Bad",fa:"حمام",type:"اسم",kind:"noun",article:"das",plural:"die Bäder",example:"Das Bad ist klein."},
+{de:"die Tür",fa:"در",type:"اسم",kind:"noun",article:"die",plural:"die Türen",example:"Die Tür ist offen."},
+{de:"das Fenster",fa:"پنجره",type:"اسم",kind:"noun",article:"das",plural:"die Fenster",example:"Das Fenster ist groß."},
+{de:"der Schlüssel",fa:"کلید",type:"اسم",kind:"noun",article:"der",plural:"die Schlüssel",example:"Wo ist der Schlüssel?"},
+{de:"der Tisch",fa:"میز",type:"اسم",kind:"noun",article:"der",plural:"die Tische",example:"Der Tisch ist neu."},
+{de:"der Stuhl",fa:"صندلی",type:"اسم",kind:"noun",article:"der",plural:"die Stühle",example:"Der Stuhl ist bequem."},
+{de:"das Bett",fa:"تخت",type:"اسم",kind:"noun",article:"das",plural:"die Betten",example:"Das Bett ist bequem."},
+{de:"die Lampe",fa:"چراغ",type:"اسم",kind:"noun",article:"die",plural:"die Lampen",example:"Die Lampe ist an."},
+{de:"das Brot",fa:"نان",type:"اسم",kind:"noun",article:"das",plural:"die Brote",example:"Ich kaufe Brot."},
+{de:"der Apfel",fa:"سیب",type:"اسم",kind:"noun",article:"der",plural:"die Äpfel",example:"Ich esse einen Apfel."},
+{de:"die Banane",fa:"موز",type:"اسم",kind:"noun",article:"die",plural:"die Bananen",example:"Die Banane ist gelb."},
+{de:"die Milch",fa:"شیر",type:"اسم",kind:"noun",article:"die",plural:"— (غیرقابل‌شمارش)",example:"Ich trinke Milch."},
+{de:"der Tee",fa:"چای",type:"اسم",kind:"noun",article:"der",plural:"die Tees",example:"Möchtest du einen Tee?"},
+{de:"der Saft",fa:"آب‌میوه",type:"اسم",kind:"noun",article:"der",plural:"die Säfte",example:"Der Saft ist kalt."},
+{de:"das Frühstück",fa:"صبحانه",type:"اسم",kind:"noun",article:"das",plural:"die Frühstücke",example:"Das Frühstück ist fertig."},
+{de:"das Mittagessen",fa:"ناهار",type:"اسم",kind:"noun",article:"das",plural:"die Mittagessen",example:"Das Mittagessen ist um zwölf."},
+{de:"das Abendessen",fa:"شام",type:"اسم",kind:"noun",article:"das",plural:"die Abendessen",example:"Das Abendessen ist lecker."},
+{de:"der Supermarkt",fa:"سوپرمارکت",type:"اسم",kind:"noun",article:"der",plural:"die Supermärkte",example:"Der Supermarkt ist geöffnet."},
+{de:"das Geld",fa:"پول",type:"اسم",kind:"noun",article:"das",plural:"— (غیرقابل‌شمارش)",example:"Ich habe kein Geld."},
+{de:"die Rechnung",fa:"صورتحساب",type:"اسم",kind:"noun",article:"die",plural:"die Rechnungen",example:"Die Rechnung, bitte."},
+{de:"die Jacke",fa:"کاپشن؛ ژاکت",type:"اسم",kind:"noun",article:"die",plural:"die Jacken",example:"Die Jacke ist warm."},
+{de:"der Schuh",fa:"کفش",type:"اسم",kind:"noun",article:"der",plural:"die Schuhe",example:"Der Schuh ist schwarz."},
+{de:"der Arzt",fa:"پزشک مرد",type:"اسم",kind:"noun",article:"der",plural:"die Ärzte",example:"Der Arzt ist heute da."},
+{de:"die Ärztin",fa:"پزشک زن",type:"اسم",kind:"noun",article:"die",plural:"die Ärztinnen",example:"Die Ärztin arbeitet heute."},
+{de:"die Apotheke",fa:"داروخانه",type:"اسم",kind:"noun",article:"die",plural:"die Apotheken",example:"Wo ist die Apotheke?"},
+{de:"der Kopf",fa:"سر",type:"اسم",kind:"noun",article:"der",plural:"die Köpfe",example:"Mein Kopf tut weh."},
+{de:"die Hand",fa:"دست",type:"اسم",kind:"noun",article:"die",plural:"die Hände",example:"Meine Hand ist kalt."},
+{de:"der Bus",fa:"اتوبوس",type:"اسم",kind:"noun",article:"der",plural:"die Busse",example:"Der Bus kommt gleich."},
+{de:"das Fahrrad",fa:"دوچرخه",type:"اسم",kind:"noun",article:"das",plural:"die Fahrräder",example:"Ich fahre mit dem Fahrrad."},
+{de:"das Flugzeug",fa:"هواپیما",type:"اسم",kind:"noun",article:"das",plural:"die Flugzeuge",example:"Das Flugzeug ist schnell."},
+{de:"die Fahrkarte",fa:"بلیط",type:"اسم",kind:"noun",article:"die",plural:"die Fahrkarten",example:"Ich brauche eine Fahrkarte."},
+{de:"der Weg",fa:"راه؛ مسیر",type:"اسم",kind:"noun",article:"der",plural:"die Wege",example:"Der Weg ist kurz."},
+{de:"die Minute",fa:"دقیقه",type:"اسم",kind:"noun",article:"die",plural:"die Minuten",example:"Warte eine Minute."},
+{de:"die Stunde",fa:"ساعت",type:"اسم",kind:"noun",article:"die",plural:"die Stunden",example:"Eine Stunde hat sechzig Minuten."},
+{de:"der Monat",fa:"ماه",type:"اسم",kind:"noun",article:"der",plural:"die Monate",example:"Ein Monat hat viele Tage."},
+{de:"das Wetter",fa:"آب‌وهوا",type:"اسم",kind:"noun",article:"das",plural:"— (بدون جمع رایج)",example:"Das Wetter ist heute schön."},
+{de:"der Regen",fa:"باران",type:"اسم",kind:"noun",article:"der",plural:"— (غیرقابل‌شمارش)",example:"Der Regen ist stark."},
+{de:"die Sonne",fa:"خورشید",type:"اسم",kind:"noun",article:"die",plural:"die Sonnen",example:"Die Sonne scheint."},
+{de:"der Urlaub",fa:"تعطیلات",type:"اسم",kind:"noun",article:"der",plural:"die Urlaube",example:"Ich mache Urlaub."},
+{de:"das Hotel",fa:"هتل",type:"اسم",kind:"noun",article:"das",plural:"die Hotels",example:"Das Hotel ist zentral."},
+{de:"das Restaurant",fa:"رستوران",type:"اسم",kind:"noun",article:"das",plural:"die Restaurants",example:"Das Restaurant ist offen."},
+{de:"die E-Mail",fa:"ایمیل",type:"اسم",kind:"noun",article:"die",plural:"die E-Mails",example:"Ich schreibe eine E-Mail."},
+{de:"der Brief",fa:"نامه",type:"اسم",kind:"noun",article:"der",plural:"die Briefe",example:"Der Brief ist für dich."},
+{de:"das Handy",fa:"تلفن همراه",type:"اسم",kind:"noun",article:"das",plural:"die Handys",example:"Mein Handy ist neu."},
+{de:"der Computer",fa:"رایانه",type:"اسم",kind:"noun",article:"der",plural:"die Computer",example:"Der Computer ist schnell."},
+{de:"die Musik",fa:"موسیقی",type:"اسم",kind:"noun",article:"die",plural:"— (غیرقابل‌شمارش)",example:"Ich höre gern Musik."},
+{de:"das Buch",fa:"کتاب",type:"اسم",kind:"noun",article:"das",plural:"die Bücher",example:"Das Buch ist interessant."},
+{de:"die Zeitung",fa:"روزنامه",type:"اسم",kind:"noun",article:"die",plural:"die Zeitungen",example:"Ich lese die Zeitung."},
+{de:"der Film",fa:"فیلم",type:"اسم",kind:"noun",article:"der",plural:"die Filme",example:"Der Film beginnt um acht."},
+{de:"das Spiel",fa:"بازی",type:"اسم",kind:"noun",article:"das",plural:"die Spiele",example:"Das Spiel ist interessant."},
+{de:"der Park",fa:"پارک",type:"اسم",kind:"noun",article:"der",plural:"die Parks",example:"Der Park ist schön."},
+{de:"das Problem",fa:"مشکل",type:"اسم",kind:"noun",article:"das",plural:"die Probleme",example:"Ich habe ein Problem."},
+{de:"die Hilfe",fa:"کمک",type:"اسم",kind:"noun",article:"die",plural:"— (غیرقابل‌شمارش)",example:"Danke für die Hilfe."},
+{de:"der Geburtstag",fa:"روز تولد",type:"اسم",kind:"noun",article:"der",plural:"die Geburtstage",example:"Mein Geburtstag ist im Mai."},
+{de:"das Wochenende",fa:"آخر هفته",type:"اسم",kind:"noun",article:"das",plural:"die Wochenenden",example:"Am Wochenende habe ich Zeit."},
+{de:"spielen",fa:"بازی کردن",type:"فعل",kind:"verb",present:"ich spiele · du spielst · er/sie spielt",past:"ich spielte · du spieltest · er/sie spielte",perfect:"ich habe gespielt",future:"ich werde spielen"},
+{de:"hören",fa:"شنیدن؛ گوش دادن",type:"فعل",kind:"verb",present:"ich höre · du hörst · er/sie hört",past:"ich hörte · du hörtest · er/sie hörte",perfect:"ich habe gehört",future:"ich werde hören"},
+{de:"kochen",fa:"آشپزی کردن",type:"فعل",kind:"verb",present:"ich koche · du kochst · er/sie kocht",past:"ich kochte · du kochtest · er/sie kochte",perfect:"ich habe gekocht",future:"ich werde kochen"},
+{de:"putzen",fa:"تمیز کردن",type:"فعل",kind:"verb",present:"ich putze · du putzt · er/sie putzt",past:"ich putzte · du putztest · er/sie putzte",perfect:"ich habe geputzt",future:"ich werde putzen"},
+{de:"öffnen",fa:"باز کردن",type:"فعل",kind:"verb",present:"ich öffne · du öffnest · er/sie öffnet",past:"ich öffnete · du öffnetest · er/sie öffnete",perfect:"ich habe geöffnet",future:"ich werde öffnen"},
+{de:"schließen",fa:"بستن",type:"فعل",kind:"verb",present:"ich schließe · du schließt · er/sie schließt",past:"ich schloss · du schlossest · er/sie schloss",perfect:"ich habe geschlossen",future:"ich werde schließen"},
+{de:"warten",fa:"منتظر ماندن",type:"فعل",kind:"verb",present:"ich warte · du wartest · er/sie wartet",past:"ich wartete · du wartetest · er/sie wartete",perfect:"ich habe gewartet",future:"ich werde warten"},
+{de:"suchen",fa:"جست‌وجو کردن",type:"فعل",kind:"verb",present:"ich suche · du suchst · er/sie sucht",past:"ich suchte · du suchtest · er/sie suchte",perfect:"ich habe gesucht",future:"ich werde suchen"},
+{de:"besuchen",fa:"دیدار کردن؛ سر زدن",type:"فعل",kind:"verb",present:"ich besuche · du besuchst · er/sie besucht",past:"ich besuchte · du besuchtest · er/sie besuchte",perfect:"ich habe besucht",future:"ich werde besuchen"},
+{de:"bestellen",fa:"سفارش دادن",type:"فعل",kind:"verb",present:"ich bestelle · du bestellst · er/sie bestellt",past:"ich bestellte · du bestelltest · er/sie bestellte",perfect:"ich habe bestellt",future:"ich werde bestellen"},
+{de:"erklären",fa:"توضیح دادن",type:"فعل",kind:"verb",present:"ich erkläre · du erklärst · er/sie erklärt",past:"ich erklärte · du erklärtest · er/sie erklärte",perfect:"ich habe erklärt",future:"ich werde erklären"},
+{de:"verstehen",fa:"فهمیدن",type:"فعل",kind:"verb",present:"ich verstehe · du verstehst · er/sie versteht",past:"ich verstand · du verstandest · er/sie verstand",perfect:"ich habe verstanden",future:"ich werde verstehen"},
+{de:"vergessen",fa:"فراموش کردن",type:"فعل",kind:"verb",present:"ich vergesse · du vergisst · er/sie vergisst",past:"ich vergaß · du vergaßest · er/sie vergaß",perfect:"ich habe vergessen",future:"ich werde vergessen"},
+{de:"beginnen",fa:"شروع کردن",type:"فعل",kind:"verb",present:"ich beginne · du beginnst · er/sie beginnt",past:"ich begann · du begannst · er/sie begann",perfect:"ich habe begonnen",future:"ich werde beginnen"},
+{de:"bleiben",fa:"ماندن",type:"فعل",kind:"verb",present:"ich bleibe · du bleibst · er/sie bleibt",past:"ich blieb · du bliebst · er/sie blieb",perfect:"ich bin geblieben",future:"ich werde bleiben"},
+{de:"bringen",fa:"آوردن",type:"فعل",kind:"verb",present:"ich bringe · du bringst · er/sie bringt",past:"ich brachte · du brachtest · er/sie brachte",perfect:"ich habe gebracht",future:"ich werde bringen"},
+{de:"laufen",fa:"دویدن؛ راه رفتن",type:"فعل",kind:"verb",present:"ich laufe · du läufst · er/sie läuft",past:"ich lief · du liefst · er/sie lief",perfect:"ich bin gelaufen",future:"ich werde laufen"},
+{de:"reisen",fa:"سفر کردن",type:"فعل",kind:"verb",present:"ich reise · du reist · er/sie reist",past:"ich reiste · du reistest · er/sie reiste",perfect:"ich bin gereist",future:"ich werde reisen"},
+{de:"feiern",fa:"جشن گرفتن",type:"فعل",kind:"verb",present:"ich feiere · du feierst · er/sie feiert",past:"ich feierte · du feiertest · er/sie feierte",perfect:"ich habe gefeiert",future:"ich werde feiern"},
+{de:"duschen",fa:"دوش گرفتن",type:"فعل",kind:"verb",present:"ich dusche · du duschst · er/sie duscht",past:"ich duschte · du duschtest · er/sie duschte",perfect:"ich habe geduscht",future:"ich werde duschen"},
+{de:"tragen",fa:"پوشیدن؛ حمل کردن",type:"فعل",kind:"verb",present:"ich trage · du trägst · er/sie trägt",past:"ich trug · du trugst · er/sie trug",perfect:"ich habe getragen",future:"ich werde tragen"},
+{de:"treffen",fa:"ملاقات کردن",type:"فعل",kind:"verb",present:"ich treffe · du triffst · er/sie trifft",past:"ich traf · du trafst · er/sie traf",perfect:"ich habe getroffen",future:"ich werde treffen"},
+{de:"bekommen",fa:"دریافت کردن؛ گرفتن",type:"فعل",kind:"verb",present:"ich bekomme · du bekommst · er/sie bekommt",past:"ich bekam · du bekamst · er/sie bekam",perfect:"ich habe bekommen",future:"ich werde bekommen"},
+{de:"neu",fa:"جدید",type:"صفت",kind:"adj",compare:"neu → neuer → am neuesten"},
+{de:"alt",fa:"قدیمی؛ پیر",type:"صفت",kind:"adj",compare:"alt → älter → am ältesten"},
+{de:"jung",fa:"جوان",type:"صفت",kind:"adj",compare:"jung → jünger → am jüngsten"},
+{de:"schnell",fa:"سریع",type:"صفت",kind:"adj",compare:"schnell → schneller → am schnellsten"},
+{de:"langsam",fa:"آهسته",type:"صفت",kind:"adj",compare:"langsam → langsamer → am langsamsten"},
+{de:"billig",fa:"ارزان",type:"صفت",kind:"adj",compare:"billig → billiger → am billigsten"},
+{de:"warm",fa:"گرم",type:"صفت",kind:"adj",compare:"warm → wärmer → am wärmsten"},
+{de:"müde",fa:"خسته",type:"صفت",kind:"adj",compare:"müde → müder → am müdsten"},
+{de:"freundlich",fa:"مهربان؛ خوش‌برخورد",type:"صفت",kind:"adj",compare:"freundlich → freundlicher → am freundlichsten"},
+{de:"wichtig",fa:"مهم",type:"صفت",kind:"adj",compare:"wichtig → wichtiger → am wichtigsten"},
+{de:"einfach",fa:"آسان",type:"صفت",kind:"adj",compare:"einfach → einfacher → am einfachsten"},
+{de:"schwer",fa:"سنگین؛ دشوار",type:"صفت",kind:"adj",compare:"schwer → schwerer → am schwersten"},
+{de:"leicht",fa:"سبک؛ آسان",type:"صفت",kind:"adj",compare:"leicht → leichter → am leichtesten"},
+{de:"interessant",fa:"جالب",type:"صفت",kind:"adj",compare:"interessant → interessanter → am interessantesten"},
+{de:"glücklich",fa:"خوشحال",type:"صفت",kind:"adj",compare:"glücklich → glücklicher → am glücklichsten"},
+{de:"krank",fa:"بیمار",type:"صفت",kind:"adj",compare:"krank → kränker → am kränksten"},
+{de:"gesund",fa:"سالم",type:"صفت",kind:"adj",compare:"gesund → gesünder → am gesündesten"}
 ];
 
 const allWords=lessons.flatMap((l,i)=>l.words.map(w=>({...{de:w[0],fa:w[1]},lesson:i})));
@@ -401,30 +645,76 @@ const grammarNotes=[
 '<h4>هوا و علاقه‌ها</h4><p dir="ltr">Heute ist es kalt. Ich spiele gern Fußball.</p><p>gern علاقه به انجام کار را نشان می‌دهد و معمولاً پس از فعل می‌آید. kalt یعنی سرد و warm یعنی گرم.</p>'
 ];
 function audioButton(t){return '<button type="button" class="audio-btn" data-audio="'+String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" onclick="speak(this.dataset.audio)" aria-label="شنیدن جمله">🔊</button>'}
+function audioButtonFa(t){return '<button type="button" class="audio-btn" data-audio-fa="'+String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'" onclick="speakPersian(this.getAttribute('data-audio-fa'))" aria-label="شنیدن ترجمه فارسی">🇮🇷 🔊</button>'}
 function addAudioToGrammar(html){return html.replace(/<p\s+dir="ltr">([^<]+)<\/p>/gi,(m,t)=>'<p dir="ltr">'+t+' '+audioButton(t)+'</p>')}
-function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>آموزش گرامر و جمله‌سازی از پایه</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌ها و مکالمه‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span></p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function openLesson(i){let l=lessons[i];document.getElementById("lessonPanel").innerHTML='<div class="muted">درس '+fa(i+1)+' از '+fa(lessons.length)+'</div><h2>'+l.title+'</h2><p>'+l.goal+'</p><h3>واژگان مهم</h3>'+l.words.map(w=>'<div class="wordrow"><span class="word">'+w[0]+'</span><span>'+w[1]+'</span><button class="tab" onclick="speak(\''+w[0].replace(/'/g,"\\'")+'\')">🔊</button></div>').join("")+'<h3>آموزش گرامر و جمله‌سازی از پایه</h3><div class="grammar-box">'+addAudioToGrammar(grammarNotes[i])+'</div><h3>جمله‌ها و مکالمه‌های کاربردی</h3>'+l.examples.map(e=>'<p class="sentence-line"><b dir="ltr">'+e[0]+'</b>'+audioButton(e[0])+'<br><span class="muted">'+e[1]+'</span> '+audioButtonFa(e[1])+'</p>').join("")+'<p class="tag">نکته: '+l.tip+'</p><br><button class="btn" onclick="completeLesson('+i+')">'+(state.done.includes(i)?"درس تکمیل شده ✓":"علامت‌گذاری به‌عنوان تکمیل‌شده")+'</button><div class="grammar-box"><h3>آزمون پایان درس</h3><div id="lessonQuizArea"></div></div>';renderLessonQuiz(i);document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function completeLesson(i){if(!state.done.includes(i))state.done.push(i);save();renderLessons();openLesson(i)}
 function speak(t){
  const status=document.getElementById("speechStatus");
  const sayStatus=m=>{if(status)status.textContent=m};
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("این مرورگر قابلیت پخش گفتار را ندارد. لطفاً از Chrome یا مرورگر به‌روز استفاده کن.");return}
+ const textToSpeak=String(t||"").trim();
+ if(!textToSpeak){sayStatus("متن واژه برای پخش پیدا نشد.");return}
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){sayStatus("مرورگر این دستگاه از پخش گفتار پشتیبانی نمی‌کند. لطفاً Chrome را به‌روز کن.");return}
+ const synth=window.speechSynthesis;
  try{
-  const synth=window.speechSynthesis;
-  synth.cancel();
-  const u=new SpeechSynthesisUtterance(String(t));
-  u.lang="de-DE";u.rate=.88;u.pitch=1.02;u.volume=1;
-  const voices=synth.getVoices();
-  const germanVoices=voices.filter(v=>/^de([-_]|$)/i.test(v.lang)||/german|deutsch/i.test(v.name));
-  const german=germanVoices.find(v=>/^de-DE$/i.test(v.lang))||germanVoices.find(v=>/google|natural|premium|neural/i.test(v.name))||germanVoices[0];
+  // On Android Chrome, cancelling an idle synthesizer and speaking immediately can
+  // silently discard the utterance. Only cancel when something is actually queued.
+  if(synth.speaking||synth.pending)synth.cancel();
+  const u=new SpeechSynthesisUtterance(textToSpeak);
+  u.lang="de-DE";u.rate=.86;u.pitch=1;u.volume=1;
+  const chooseGermanVoice=()=>{
+   const voices=synth.getVoices()||[];
+   const germanVoices=voices.filter(v=>/^de([-_]|$)/i.test(v.lang)||/german|deutsch/i.test(v.name));
+   return germanVoices.find(v=>/^de[-_]DE$/i.test(v.lang))||germanVoices.find(v=>/google|natural|premium|neural/i.test(v.name))||germanVoices[0]||null;
+  };
+  const german=chooseGermanVoice();
   if(german)u.voice=german;
-  u.onstart=()=>sayStatus("در حال پخش تلفظ آلمانی…");
+  let started=false;
+  u.onstart=()=>{started=true;sayStatus("در حال پخش تلفظ آلمانی…")};
   u.onend=()=>sayStatus("پخش تلفظ تمام شد. برای شنیدن دوباره روی بلندگو بزن.");
-  u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای مرورگر")+"). صدای گوشی، اینترنت و مجوزهای مرورگر را بررسی کن و دوباره بزن.");
-  synth.resume();synth.speak(u);
-  sayStatus(german?"صدای آلمانی انتخاب شد: "+german.name:"صدای پیش‌فرض آلمانی مرورگر در حال استفاده است. برای کیفیت بهتر، صدای German (Germany) را در تنظیمات گفتار گوشی نصب کن.");
+  u.onerror=e=>sayStatus("پخش صدا انجام نشد ("+(e.error||"خطای موتور گفتار")+"). موتور تبدیل متن به گفتار گوشی را بررسی کن.");
+  // Speak in the same click flow first; resume afterwards for Android devices
+  // whose speech engine starts in a paused state.
+  synth.speak(u);
+  synth.resume();
+  sayStatus(german?"در حال آماده‌سازی صدای آلمانی: "+german.name:"در حال آماده‌سازی تلفظ آلمانی…");
+  // Some Android builds expose their voices only after the first request.
+  // If the first request never starts, retry once after voices have initialized.
+  setTimeout(()=>{
+   if(!started&&!synth.speaking){
+    const refreshed=chooseGermanVoice();
+    if(refreshed)u.voice=refreshed;
+    try{synth.cancel();synth.speak(u);synth.resume()}catch(e){}
+   }
+  },900);
  }catch(e){sayStatus("مرورگر نتوانست صدا را پخش کند. صفحه را تازه‌سازی کن و دوباره امتحان کن.")}
 }
-let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
+function speakPersian(t){
+ const status=document.getElementById("speechStatus"),sayStatus=m=>{if(status)status.textContent=m};
+ const textToSpeak=String(t||"").trim();
+ if(!textToSpeak){sayStatus("متن فارسی برای پخش پیدا نشد.");return}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){sayStatus("این مرورگر قابلیت تبدیل متن به گفتار ندارد؛ Chrome را به‌روز کن.");return}
+ const synth=window.speechSynthesis;
+ try{
+  synth.cancel();
+  const voices=synth.getVoices()||[],faVoices=voices.filter(v=>/^fa([-_]|$)/i.test(v.lang)||/persian|farsi/i.test(v.name));
+  const voice=faVoices.find(v=>/^fa[-_]IR$/i.test(v.lang))||faVoices[0]||null;
+  const u=new SpeechSynthesisUtterance(textToSpeak);u.lang=voice?voice.lang:"fa-IR";u.rate=.86;u.pitch=1;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>sayStatus("صدای فارسی در حال پخش است"+(voice?" · "+voice.name:"")+"…");
+  u.onend=()=>sayStatus("پخش معنی فارسی تمام شد.");
+  u.onerror=ev=>sayStatus("پخش فارسی ناموفق بود ("+(ev&&ev.error?ev.error:"خطای موتور گفتار")+"). بسته زبان فارسی را در تنظیمات Text-to-speech گوشی بررسی کن.");
+  sayStatus(voice?"در حال پخش با صدای فارسی: "+voice.name:"در حال تلاش برای پخش فارسی؛ اگر شروع نشد، صدای fa-IR را در گوشی نصب کن.");
+  synth.speak(u);synth.resume();
+  if(!voice)setTimeout(()=>{
+   if(!synth.speaking){
+    const fresh=(synth.getVoices()||[]).find(v=>/^fa([-_]|$)/i.test(v.lang)||/persian|farsi/i.test(v.name));
+    if(fresh){const retry=new SpeechSynthesisUtterance(textToSpeak);retry.voice=fresh;retry.lang=fresh.lang;retry.rate=.86;retry.onstart=()=>sayStatus("صدای فارسی در حال پخش است · "+fresh.name);retry.onend=()=>sayStatus("پخش معنی فارسی تمام شد.");retry.onerror=ev=>sayStatus("خطای پخش فارسی: "+(ev.error||"نامشخص"));synth.speak(retry);synth.resume();}
+    else sayStatus("صدای فارسی در گوشی پیدا نشد؛ موتور گفتار و بسته زبان fa-IR باید نصب باشد.");
+   }
+  },700);
+ }catch(err){sayStatus("پخش صدا با خطا روبه‌رو شد؛ صفحه را تازه‌سازی و دوباره امتحان کن.")}
+}
+let wi=0;function renderVocab(){let w=allWords[wi%allWords.length];document.getElementById("vocabCard").innerHTML='<div class="wordrow"><div><div class="word">'+w.de+'</div><div class="muted">'+w.fa+' '+audioButtonFa(w.fa)+'</div></div><button class="tab" onclick="speak(\''+w.de.replace(/'/g,"\\'")+'\')">🔊 تلفظ</button></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="markWord()">بلدم ✓</button><button class="btn secondary" onclick="nextWord()">واژه بعدی</button></div>'; }
 function markWord(){let id=allWords[wi%allWords.length].de;if(!state.seen.includes(id))state.seen.push(id);save();nextWord()}
 function nextWord(){wi++;renderVocab()}
 const questions=[{q:"معنی Hallo چیست؟",a:["خداحافظ","سلام","شب بخیر"],c:1,e:"Hallo یعنی سلام."},{q:"کدام جمله یعنی «اسم من علی است»؟",a:["Ich heiße Ali.","Ich bin Ali Jahre.","Ich komme Ali."],c:0,e:"Ich heiße Ali یعنی اسم من علی است."},{q:"معنی Danke چیست؟",a:["لطفاً","ببخشید","متشکرم"],c:2,e:"Danke یعنی متشکرم."},{q:"جای خالی را کامل کن: Ich ___ aus dem Iran.",a:["heiße","komme","wohne"],c:1,e:"Ich komme aus dem Iran یعنی من اهل ایران هستم."}];let qi=0,answered=false;
@@ -460,6 +750,36 @@ const grammarExtraQuestions = [[["در جمله Heute spiele ich Fußball فعل
 ];
 grammarUnits.forEach((u,i)=>{u.qs=u.qs.concat(grammarExtraQuestions[i]);Object.assign(u,grammarDeep[i]);});
 
+grammarUnits.push({
+ title:"جمله‌سازی از صفر تا جمله کامل (Satzbau)",
+ sub:"از واژه‌های جدا تا جمله درست",
+ body:"در این درس یاد می‌گیری چطور با چند واژه ساده یک جمله آلمانی بسازی؛ اول فاعل را پیدا می‌کنیم، بعد فعل را متناسب با فاعل صرف می‌کنیم و سپس اطلاعات دیگر را در جای درست می‌گذاریم.",
+ deep:"۱) اول مشخص کن چه کسی یا چه چیزی کار را انجام می‌دهد: ich، du، er/sie، wir یا یک اسم مثل Ali. این بخش فاعل (Subjekt) است.<br>۲) فعل را پیدا کن و با فاعل هماهنگ صرف کن: lernen → ich lerne، du lernst، er lernt. در جمله خبری ساده، فعل صرف‌شده جایگاه دوم (V2) را می‌گیرد.<br>۳) بقیه اطلاعات را اضافه کن: چه چیزی؟ کجا؟ چه زمانی؟ مثال: Ich lerne heute Deutsch zu Hause. یعنی من امروز در خانه آلمانی یاد می‌گیرم.<br>۴) اگر جمله را با زمان شروع کردی، فعل همچنان دوم می‌ماند و فاعل بعد از آن می‌آید: Heute lerne ich Deutsch. نه: Heute ich lerne Deutsch.<br>۵) جمله را با صدای بلند بخوان و بررسی کن: فاعل دارم؟ فعل صرف شده؟ فعل در جایگاه درست است؟",
+ structure:"الگوی پایه: فاعل + فعل صرف‌شده + بقیه جمله.<br>Ich + lerne + Deutsch. = من آلمانی یاد می‌گیرم.<br>با زمان در ابتدا: زمان + فعل صرف‌شده + فاعل + ادامه جمله.<br>Heute + lerne + ich + Deutsch. = امروز آلمانی یاد می‌گیرم.<br>با فعل مُدال: فاعل + فعل مُدال صرف‌شده + ادامه + مصدر در پایان: Ich kann Deutsch sprechen.",
+ compare:"در فارسی معمولاً می‌گوییم «من امروز آلمانی یاد می‌گیرم» و ترتیب فاعل، زمان و فعل می‌تواند با آلمانی فرق کند. آلمانی در جمله خبری اصلی قانون مهم V2 دارد: فعل صرف‌شده در جایگاه دوم است. اگر «امروز» را اول بیاوری، باید بگویی Heute lerne ich ...؛ فاعل بعد از فعل می‌آید.",
+ mistakes:"❌ Heute ich lerne Deutsch. → ✅ Heute lerne ich Deutsch. چون فعل باید دوم باشد.<br>❌ Ich lernen Deutsch. → ✅ Ich lerne Deutsch. چون فعل باید با ich صرف شود.<br>❌ Ich Deutsch lerne. → ✅ Ich lerne Deutsch. در جمله خبری اصلی فعل صرف‌شده جایگاه دوم دارد.<br>❌ Ich kann spreche Deutsch. → ✅ Ich kann Deutsch sprechen. بعد از فعل مُدال، فعل اصلی به صورت مصدر در پایان می‌آید.",
+ tip:"هر بار فقط یک جزء به جمله اضافه کن: Ich lerne. → Ich lerne Deutsch. → Ich lerne heute Deutsch. → Heute lerne ich Deutsch. این روش کمک می‌کند ترتیب جمله را مرحله‌به‌مرحله یاد بگیری.",
+ examples:[
+  ["Ich lerne.","من یاد می‌گیرم."],
+  ["Ich lerne Deutsch.","من آلمانی یاد می‌گیرم."],
+  ["Ich lerne heute Deutsch.","من امروز آلمانی یاد می‌گیرم."],
+  ["Heute lerne ich Deutsch.","امروز آلمانی یاد می‌گیرم."],
+  ["Ali arbeitet in Berlin.","علی در برلین کار می‌کند."],
+  ["Am Abend trinke ich Tee.","عصرها چای می‌نوشم."],
+  ["Wir spielen am Samstag Fußball.","ما شنبه فوتبال بازی می‌کنیم."],
+  ["Ich kann gut schwimmen.","من می‌توانم خوب شنا کنم."]
+ ],
+ qs:[
+  ["برای ساختن جمله «من آلمانی یاد می‌گیرم»، کدام درست است؟",["Ich lerne Deutsch.","Ich lernen Deutsch.","Ich Deutsch lerne."],0,"فاعل ich است؛ فعل lernen برای ich به lerne تبدیل می‌شود و در جایگاه دوم قرار می‌گیرد."],
+  ["کدام جمله با Heute درست ساخته شده است؟",["Heute ich lerne Deutsch.","Heute lerne ich Deutsch.","Heute Deutsch lerne ich."],1,"وقتی Heute را اول می‌آوریم، فعل lerne در جایگاه دوم و فاعل ich پس از آن می‌آید."],
+  ["جای خالی را کامل کن: Du ___ in Berlin.",["wohne","wohnst","wohnt"],1,"برای du، فعل wohnen به wohnst صرف می‌شود: Du wohnst in Berlin."],
+  ["کدام جمله می‌گوید «من می‌توانم آلمانی صحبت کنم»؟",["Ich kann Deutsch sprechen.","Ich kann Deutsch spreche.","Ich Deutsch kann sprechen."],0,"فعل مُدال kann صرف شده و فعل اصلی sprechen به صورت مصدر در انتهای جمله آمده است."],
+  ["کدام ترتیب برای جمله خبری اصلی درست است؟",["فاعل + فعل صرف‌شده + ادامه","فاعل + ادامه + فعل صرف‌شده","فعل مصدر + فاعل + ادامه"],0,"در جمله خبری ساده، الگوی پایه فاعل + فعل صرف‌شده + ادامه است؛ اگر بخش دیگری اول بیاید، فعل همچنان جایگاه دوم را حفظ می‌کند."]
+ ]
+});
+grammarUnits.unshift(grammarUnits.pop());
+
+
 let grammarUnitIndex=0,grammarQuestionIndex=0,grammarCorrect=0,grammarAnswered=false;
 let grammarSessionOpen=0,grammarSessionHigh=0,grammarSessionLow=100,grammarAttemptSaved=false;
 function resetGrammarAttempt(){
@@ -470,7 +790,7 @@ function resetGrammarAttempt(){
 function renderGrammarUnit(){
  const u=grammarUnits[grammarUnitIndex];
  document.getElementById("grammarTopics").innerHTML=grammarUnits.map((x,i)=>'<button class="lab-topic '+(i===grammarUnitIndex?'active':'')+'" onclick="selectGrammarUnit('+i+')">'+x.title+'</button>').join("");
- document.getElementById("grammarLesson").innerHTML='<h3>'+u.title+'</h3><p>'+u.body+'</p><div class="grammar-box"><h4>آموزش عمیق قدم‌به‌قدم</h4><p>'+u.deep+'</p><h4>فرمول و ساختار</h4><p>'+u.structure+'</p><h4>مقایسه با زبان فارسی</h4><p>'+u.compare+'</p><h4>اشتباهات رایج فارسی‌زبان‌ها</h4><p>'+u.mistakes+'</p></div>'+u.examples.map(x=>'<div class="lab-example"><b dir="ltr">'+x[0]+'</b> '+audioButton(x[0])+'<br>'+x[1]+'</div>').join("")+'<p class="tag">نکته آموزشی: '+u.tip+'</p><p class="lab-note">این مبحث '+fa(u.qs.length)+' پرسش دارد. برای ثبت نتیجه، همه سؤال‌ها را یک دور پاسخ بده.</p>';
+ document.getElementById("grammarLesson").innerHTML='<h3>'+u.title+'</h3><p>'+u.body+'</p><div class="grammar-box"><h4>آموزش عمیق قدم‌به‌قدم</h4><p>'+u.deep+'</p><h4>فرمول و ساختار</h4><p>'+u.structure+'</p><h4>مقایسه با زبان فارسی</h4><p>'+u.compare+'</p><h4>اشتباهات رایج فارسی‌زبان‌ها</h4><p>'+u.mistakes+'</p></div>'+u.examples.map(x=>'<div class="lab-example"><b dir="ltr">'+x[0]+'</b> '+audioButton(x[0])+'<br>'+x[1]+' '+audioButtonFa(x[1])+'</div>').join("")+'<p class="tag">نکته آموزشی: '+u.tip+'</p><p class="lab-note">این مبحث '+fa(u.qs.length)+' پرسش دارد. برای ثبت نتیجه، همه سؤال‌ها را یک دور پاسخ بده.</p>';
  renderGrammarQuestion();
 }
 function selectGrammarUnit(i){
@@ -531,17 +851,29 @@ function searchWords(query){
  const q=(query||"").trim().toLocaleLowerCase();
  const pool=[...dictionaryWords,...allWords.map(w=>({de:w.de,fa:w.fa,type:"واژه",kind:"simple"}))];
  const unique=[...new Map(pool.map(w=>[w.de,w])).values()];
- const found=unique.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,60);
+ const found=unique.filter(w=>!q||w.de.toLocaleLowerCase().includes(q)||w.fa.toLocaleLowerCase().includes(q)).slice(0,180);
  el.innerHTML=found.length?found.map(w=>{
   let details="";
-  if(w.kind==="verb")details='<div class="dict-forms"><div><b>حال · Präsens</b><span dir="ltr">'+w.present+'</span></div><div><b>گذشته ساده · Präteritum</b><span dir="ltr">'+w.past+'</span></div><div><b>گذشته کامل · Perfekt</b><span dir="ltr">'+w.perfect+'</span></div><div><b>آینده · Futur I</b><span dir="ltr">'+w.future+'</span></div></div>';
-  else if(w.kind==="noun")details='<div class="dict-forms"><div><b>حرف تعریف و جمع</b><span dir="ltr">'+w.article+' '+w.de+' → '+w.plural+'</span></div><div><b>مثال</b><span dir="ltr">'+w.example+'</span></div></div>';
-  else if(w.kind==="adj")details='<div class="dict-forms"><div><b>مقایسه</b><span dir="ltr">'+w.compare+'</span></div></div>';
-  return '<article class="dict-entry"><div class="dict-head"><div><strong dir="ltr">'+w.de+'</strong><small>'+w.fa+' · '+w.type+'</small></div><div><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>'+details+'</article>';
+  if(w.kind==="verb")details='<div class="dict-forms"><div><div class="dict-form-head"><b>زمان حال · Präsens</b>'+audioButton(w.present)+'</div><span dir="ltr">'+w.present+'</span></div><div><div class="dict-form-head"><b>گذشته ساده · Präteritum</b>'+audioButton(w.past)+'</div><span dir="ltr">'+w.past+'</span></div><div><div class="dict-form-head"><b>گذشته کامل · Perfekt</b>'+audioButton(w.perfect)+'</div><span dir="ltr">'+w.perfect+'</span></div><div><div class="dict-form-head"><b>آینده · Futur I</b>'+audioButton(w.future)+'</div><span dir="ltr">'+w.future+'</span></div></div>';
+  else if(w.kind==="noun")details='<div class="dict-forms"><div><div class="dict-form-head"><b>حرف تعریف و جمع</b>'+audioButton(w.article+" "+w.de+" "+w.plural)+'</div><span dir="ltr">'+w.article+' '+w.de+' → '+w.plural+'</span></div><div><div class="dict-form-head"><b>مثال</b>'+audioButton(w.example)+'</div><span dir="ltr">'+w.example+'</span></div></div>';
+  else if(w.kind==="adj")details='<div class="dict-forms"><div><div class="dict-form-head"><b>مقایسه</b>'+audioButton(w.compare)+'</div><span dir="ltr">'+w.compare+'</span></div></div>';
+  return '<article class="dict-entry"><div class="dict-head"><div><strong dir="ltr">'+w.de+'</strong><small>'+w.fa+' '+audioButtonFa(w.fa)+' · '+w.type+'</small></div><div><button class="tab" onclick="speak('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">🔊</button><button class="tab" onclick="markDictionaryWord('+JSON.stringify(w.de).replace(/</g,'\\u003c')+')">مرور ✓</button></div></div>'+details+'</article>';
  }).join(""):'<p class="muted">واژه‌ای پیدا نشد. املای دیگری را امتحان کن.</p>';
 }
 function markDictionaryWord(word){if(!state.seen.includes(word))state.seen.push(word);save();searchWords(document.getElementById("wordSearch").value)}
 
+function organizeLearningSections(){
+ const main=document.querySelector("main.wrap");if(!main||main.dataset.organized==="yes")return;main.dataset.organized="yes";
+ const headings=Array.from(main.querySelectorAll(":scope > .section-head"));
+ headings.forEach(heading=>{
+  const folder=document.createElement("details");folder.className="section-folder";if(heading.id)folder.id=heading.id;
+  const summary=document.createElement("summary");summary.innerHTML='<span class="folder-chevron">⌄</span><span>'+heading.innerHTML+'</span>';
+  folder.appendChild(summary);main.insertBefore(folder,heading);let node=heading.nextElementSibling;heading.remove();
+  while(node&&!node.classList.contains("section-head")){const next=node.nextElementSibling;folder.appendChild(node);node=next;}
+ });
+}
+
+organizeLearningSections();
 renderGrammarUnit();searchWords('');
 renderStats();renderLessons();renderVocab();renderQuiz();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
